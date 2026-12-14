@@ -1,0 +1,1 @@
+Map of native or registered extension component id to {css, enabled?}. Read inspect_theme component for verified root and actual CSS-module selectors. CSS is full rules.

@@ -1,0 +1,1 @@
+With no chat and no character_id, bind {{char}} to the focused character. Defaults to true.

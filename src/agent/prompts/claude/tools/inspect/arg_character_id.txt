@@ -1,0 +1,1 @@
+For rx/wb container forms only, defaults to focus. On a leaf path use char/<id>/<field> instead.

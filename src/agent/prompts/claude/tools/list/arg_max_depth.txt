@@ -1,0 +1,1 @@
+Extension recursion depth, default 4 (1 at the char/extensions root). Grows exponentially, so raise it on a subtree only.

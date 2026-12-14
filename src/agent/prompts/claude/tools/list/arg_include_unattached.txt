@@ -1,0 +1,1 @@
+path='wb' only, with a focused character: list every owned world book, not just the attached ones. Not needed with query or with no focused character, which already cover the whole library.

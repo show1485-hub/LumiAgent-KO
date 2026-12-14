@@ -1,0 +1,5 @@
+# Additional tools
+
+Common workflows are already loaded. Use tool_search only for the additional tools below or to look up a schema. Select exact names with query="select:<name>[,<name>...]", or search by capability. Results are available on the next model step in this response.
+
+{{TOOL_LIST}}

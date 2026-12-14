@@ -1,0 +1,1 @@
+Connection id to assemble with. Leave empty for the chat's own connection.

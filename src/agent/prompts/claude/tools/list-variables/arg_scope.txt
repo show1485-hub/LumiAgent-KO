@@ -1,0 +1,1 @@
+all (default), chat, global or local.

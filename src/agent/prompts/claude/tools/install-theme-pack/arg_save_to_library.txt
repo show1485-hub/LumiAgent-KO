@@ -1,0 +1,1 @@
+Save the authored result to My Themes. Default false. Applied edits create a separate recovery backup regardless of this option.

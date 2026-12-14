@@ -1,0 +1,1 @@
+Extra JavaScript regex flags (i/m/s/u). g is implied. Inline flag groups like (?i) are not valid JS regex, use this or case_insensitive.

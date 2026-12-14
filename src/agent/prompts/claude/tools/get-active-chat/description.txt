@@ -1,0 +1,1 @@
+Get the chat the user has open in Lumiverse right now. It can differ from the pinned chat, which is the one this agent session was pointed at. Returns null if no chat is open. Chat tools already fall back to this chat when nothing is pinned, so call this only to learn which chat that is.

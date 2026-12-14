@@ -1,0 +1,3 @@
+Read the account base theme and saved native theme state, including CSS, component overrides, backup IDs and revision. Persistent state is read through the backend without a browser. Device-local controls, resolved system mode and transient extension overlays are not part of this snapshot.
+
+include_catalog adds the first component page and variable defaults when the host supports build references. Use inspect_theme for further pages, source and guide reads, and component classSelectors. Rendered selector checks require a connected browser. Missing host capabilities are reported explicitly.

@@ -1,0 +1,93 @@
+import { z } from "zod";
+import { defineTool } from "./_framework";
+import { listScopeLedgers, type ScopedLedger } from "../../state/ledger";
+import description from "../prompts/claude/tools/list-session-edits/description.txt";
+import argScope from "../prompts/claude/tools/list-session-edits/arg_scope.txt";
+
+const inputSchema = z.object({
+  scope: z.enum(["current_message", "current_session", "all_sessions"]).optional().describe("current_message: just this response. current_session: every edit made in this session across all targets. all_sessions: every agent-authored edit across the library. Default current_message."),
+  include_reverted: z.boolean().optional().describe("Include already-reverted edits. Default false."),
+  limit: z.number().int().positive().max(500).optional(),
+}).strict();
+
+export const listSessionEditsTool = defineTool({
+  name: "list_session_edits",
+  description,
+  inputSchema,
+  jsonSchema: {
+    type: "object",
+    properties: {
+      scope: { type: "string", enum: ["current_message", "current_session", "all_sessions"], description: argScope },
+      include_reverted: { type: "boolean" },
+      limit: { type: "integer", minimum: 1, maximum: 500 },
+    },
+    additionalProperties: false,
+  },
+  requiresCharacter: false,
+  execute: async (input, ctx) => {
+    const scope = input.scope ?? "current_message";
+    const includeReverted = input.include_reverted ?? false;
+    const out: Array<Record<string, unknown>> = [];
+
+    const collect = (ledger: ScopedLedger): void => {
+      for (const f of ledger.files) {
+        for (const p of f.patches) {
+          if (p.author !== "agent") continue;
+          if (scope !== "all_sessions" && p.sessionId !== ctx.sessionId) continue;
+          if (scope === "current_message" && p.assistantMessageId !== ctx.assistantMessageId) continue;
+          if (!includeReverted && p.reverted) continue;
+          out.push({
+            edit_id: p.id,
+            scope_kind: ledger.scope.kind,
+            scope_id: ledger.scope.id,
+            op: "edit",
+            surface: f.key.surface,
+            surface_id: f.key.surfaceId,
+            surface_label: f.surfaceLabel,
+            field: f.key.field,
+            ts: p.ts,
+            tool: p.toolName ?? null,
+            reverted: p.reverted,
+            sealed: p.sealed === true,
+            session_id: p.sessionId,
+            is_current_session: p.sessionId === ctx.sessionId,
+            message_id: p.assistantMessageId ?? null,
+          });
+        }
+      }
+      // Structural ops (op:create / op:delete) live alongside field patches. Without
+      // this the agent can't see, let alone revert, its own create/delete actions
+      // on alternate_greetings, alternate_field_variants, world books, personas,
+      // presets, or preset blocks. They lack assistantMessageId, so current_message
+      // scope can't isolate them; surface them at current_session and above.
+      for (const sp of ledger.structural) {
+        if (sp.author !== "agent") continue;
+        if (scope === "current_message") continue;
+        if (scope !== "all_sessions" && sp.sessionId !== ctx.sessionId) continue;
+        if (!includeReverted && sp.reverted) continue;
+        out.push({
+          edit_id: sp.id,
+          scope_kind: ledger.scope.kind,
+          scope_id: ledger.scope.id,
+          op: sp.op,
+          surface: sp.surface,
+          surface_id: sp.surfaceId,
+          surface_label: sp.surfaceLabel,
+          field: null,
+          ts: sp.ts,
+          tool: sp.toolCallId ? sp.op : null,
+          reverted: sp.reverted,
+          sealed: false,
+          session_id: sp.sessionId,
+          is_current_session: sp.sessionId === ctx.sessionId,
+          message_id: null,
+        });
+      }
+    };
+
+    for (const { ledger } of await listScopeLedgers(ctx.spindle, ctx.userId)) collect(ledger);
+    out.sort((a, b) => (a["ts"] as number) - (b["ts"] as number));
+    const limited = input.limit !== undefined ? out.slice(0, input.limit) : out;
+    return { content: JSON.stringify({ scope, count: limited.length, total: out.length, edits: limited }) };
+  },
+});

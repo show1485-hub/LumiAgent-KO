@@ -1,0 +1,5 @@
+Create or update the session's visible task list. Use it for 4+ distinct steps, long tool runs, or a list the user gave. Skip it for short, trivial or conversational requests: every update is a full call.
+
+- Items: `content` (imperative), `activeForm` (present continuous), `status` (pending | in_progress | completed).
+- Each call replaces the whole list. Omit items that no longer apply.
+- At most one item in_progress. Complete one and start the next in the same call.

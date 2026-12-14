@@ -1,0 +1,1 @@
+List a chat's character or group, persona, chat, and global world books. With no chat, returns persona and global books only.

@@ -1,0 +1,11 @@
+node_modules/
+*.tsbuildinfo
+.DS_Store
+local/
+/tmp*.txt
+tmp/
+CLAUDE.md
+src/generated/
+
+# Expression source masters (generated art, 300+ MB); processed copies live in assets/branding/expressions
+assets/expressions/

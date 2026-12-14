@@ -1,0 +1,1 @@
+Character for char/rx/wb paths, defaults to focus. Never put the id in the path.
