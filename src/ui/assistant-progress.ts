@@ -22,8 +22,8 @@ export function mountAssistantProgress(reasoning: ReturnType<typeof createActivi
     const elapsed = activity.reasoningMs + (activity.thinkingSince === undefined ? 0 : Math.max(0, now - activity.thinkingSince));
     const waiting = active && activity.phase !== "tools" && silence >= 30000;
     reasoning.root.classList.toggle("is-thinking", thinking && !waiting);
-    reasoning.setLabel(waiting && thinking ? `Waiting for model · ${duration(silence)}` : thinking ? `Thinking for ${duration(elapsed)}` : elapsed > 0 ? `Thought for ${duration(elapsed)}` : "Reasoning");
-    summary.title = active ? `Last update ${duration(silence)} ago` : "Reasoning and tool history";
+    reasoning.setLabel(waiting && thinking ? `Waiting for model · ${duration(silence)}` : thinking ? `Thinking for ${duration(elapsed)}` : elapsed > 0 ? `Thought for ${duration(elapsed)}` : "추론");
+    summary.title = active ? `Last update ${duration(silence)} ago` : "추론 및 도구 기록";
     showWaiting?.(activity.phase === "waiting" ? `Waiting for model${silence >= 1000 ? ` · ${duration(silence)}` : "…"}` : waiting && !thinking ? `Waiting for model · ${duration(silence)}` : null);
   };
   onDispose(summary, stop);

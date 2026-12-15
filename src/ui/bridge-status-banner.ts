@@ -127,7 +127,7 @@ export function setupBridgeStatusBanner(opts: {
       } satisfies Partial<CSSStyleDeclaration>);
       const dismiss = document.createElement("button");
       dismiss.type = "button";
-      dismiss.textContent = "Dismiss";
+      dismiss.textContent = "닫기";
       Object.assign(dismiss.style, {
         background: "transparent",
         color: "var(--lumiverse-text-secondary, #aaa)",

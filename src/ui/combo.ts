@@ -62,7 +62,7 @@ export function mountCombo(root: HTMLElement): ComboHandle {
   const search = document.createElement("input");
   search.className = "la-combo-search";
   search.type = "text";
-  search.placeholder = "Search...";
+  search.placeholder = "검색...";
   const list = el("div", "la-combo-list");
   pop.append(search, list);
 
@@ -88,7 +88,7 @@ export function mountCombo(root: HTMLElement): ComboHandle {
     list.innerHTML = "";
     rowEls = [];
     if (filtered.length === 0) {
-      list.appendChild(el("div", "la-combo-empty", q ? "No matches" : "No items"));
+      list.appendChild(el("div", "la-combo-empty", q ? "일치 없음" : "항목 없음"));
       activeIndex = -1;
       return;
     }

@@ -2,24 +2,14 @@
 import { pickLoaderVariant } from "./loaders";
 
 const WORDS: readonly string[] = [
-  "Accomplishing", "Actioning", "Actualizing", "Baking", "Booping", "Brewing",
-  "Calculating", "Cerebrating", "Channelling", "Churning", "Clauding",
-  "Coalescing", "Cogitating", "Combobulating", "Computing", "Concocting",
-  "Conjuring", "Considering", "Contemplating", "Cooking", "Crafting",
-  "Creating", "Crunching", "Deciphering", "Deliberating", "Determining",
-  "Discombobulating", "Divining", "Doing", "Effecting", "Elucidating",
-  "Enchanting", "Envisioning", "Finagling", "Flibbertigibbeting", "Forging",
-  "Forming", "Frolicking", "Generating", "Germinating", "Hatching",
-  "Herding", "Honking", "Hustling", "Ideating", "Imagining", "Incubating",
-  "Inferring", "Jiving", "Manifesting", "Marinating", "Meandering",
-  "Moseying", "Mulling", "Mustering", "Musing", "Noodling", "Percolating",
-  "Perusing", "Philosophising", "Pondering", "Pontificating", "Processing",
-  "Puttering", "Puzzling", "Reticulating", "Ruminating", "Scheming",
-  "Schlepping", "Shimmying", "Shucking", "Simmering", "Smooshing",
-  "Spelunking", "Spinning", "Stewing", "Sussing", "Synthesizing",
-  "Thinking", "Tinkering", "Transmuting", "Unfurling", "Unravelling",
-  "Vibing", "Wandering", "Whirring", "Wibbling", "Wizarding", "Working",
-  "Wrangling",
+  "궁리하는 중", "굽는 중", "끓이는 중", "빚는 중", "달이는 중", "우려내는 중",
+  "계산하는 중", "생각하는 중", "고민하는 중", "조물조물", "주무르는 중", "반죽하는 중",
+  "소환하는 중", "꿈꾸는 중", "그리는 중", "엮는 중", "짓는 중", "만드는 중",
+  "빚어내는 중", "뚝딱이는 중", "요리하는 중", "연산하는 중", "숙성하는 중", "발효하는 중",
+  "조립하는 중", "매만지는 중", "다듬는 중", "엿보는 중", "뚫어보는 중", "탐구하는 중",
+  "헤아리는 중", "두드리는 중", "부화시키는 중", "휘젓는 중", "빙글빙글", "꼬물꼬물",
+  "영차영차", "모으는 중", "자아내는 중", "풀어내는 중", "짜내는 중", "만지작거리는 중",
+  "뒹굴뒹굴", "흥얼거리는 중", "부리는 중", "마법 거는 중", "뜸 들이는 중", "굴리는 중",
 ];
 
 const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";

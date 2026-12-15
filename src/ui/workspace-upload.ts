@@ -18,7 +18,7 @@ export class WorkspaceUploads {
 
   dispose(): void {
     for (const controller of this.active) controller.abort();
-    for (const id of this.pending.keys()) this.complete(id, "Upload interrupted: view closed");
+    for (const id of this.pending.keys()) this.complete(id, "업로드 중단: 창이 닫힘");
   }
 
   async upload(file: File, path: string, onProgress?: (fraction: number) => void, signal?: AbortSignal): Promise<void> {
@@ -35,11 +35,11 @@ export class WorkspaceUploads {
       });
       if (controller.signal.aborted) {
         this.send({ type: "ws_upload_discard", uploadId });
-        throw new DOMException("Upload cancelled", "AbortError");
+        throw new DOMException("업로드 취소됨", "AbortError");
       }
       const transferId = createUuid();
       await new Promise<void>((resolve, reject) => {
-        const timer = setTimeout(() => this.complete(transferId, "Saving the upload timed out. Check the workspace before retrying."), 30 * 60_000);
+        const timer = setTimeout(() => this.complete(transferId, "업로드 저장 시간 초과. 다시 시도하기 전에 워크스페이스를 확인하세요."), 30 * 60_000);
         this.pending.set(transferId, {
           resolve: () => { clearTimeout(timer); resolve(); },
           reject: error => { clearTimeout(timer); reject(error); },

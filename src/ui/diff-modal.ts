@@ -8,24 +8,24 @@ import { disposeTree } from "./dom-lifecycle";
 import { renderInlineFieldDiff, renderSideBySideDiff, renderUnifiedDiff, computeDiffStats, isShortField } from "./diff";
 
 const SURFACE_LABELS: Record<EditSurface, string> = {
-  variable: "Variables", active_persona: "Active persona", agent_macro: "Macros",
-  character_field: "Character",
-  alternate_greeting: "Alternate greetings",
-  alternate_field_variant: "Alternate field variants",
-  world_book_entry: "World book",
-  world_book: "World books",
-  regex_script: "Regex scripts",
-  extension: "Extensions",
-  persona_field: "Personas",
-  persona_addon: "Persona add-ons",
-  chat_message: "Chat messages",
-  preset_block: "Preset blocks",
-  preset: "Presets",
-  persona: "Personas",
-  global_addon: "Global add-ons",
-  memory_vault: "Memory vaults",
-  memory_link: "Memory links",
-  external: "Other changes",
+  variable: "변수", active_persona: "활성 페르소나", agent_macro: "매크로",
+  character_field: "캐릭터",
+  alternate_greeting: "대체 인사말",
+  alternate_field_variant: "대체 필드 변형",
+  world_book_entry: "월드북",
+  world_book: "월드북",
+  regex_script: "regex 스크립트",
+  extension: "확장",
+  persona_field: "페르소나",
+  persona_addon: "페르소나 애드온",
+  chat_message: "채팅 메시지",
+  preset_block: "프리셋 블록",
+  preset: "프리셋",
+  persona: "페르소나",
+  global_addon: "전역 애드온",
+  memory_vault: "메모리 보관함",
+  memory_link: "메모리 링크",
+  external: "기타 변경",
 };
 
 const SURFACE_ORDER: EditSurface[] = ["agent_macro", "variable", "active_persona", "character_field", "alternate_greeting", "alternate_field_variant", "world_book_entry", "world_book", "regex_script", "extension", "persona_field", "persona_addon", "chat_message", "preset_block", "preset", "persona", "global_addon", "memory_vault", "memory_link", "external"];
@@ -70,12 +70,12 @@ function isLumiverseKind(k: ScopeRef["kind"]): boolean {
 // Category header shown in the grouped Lumiverse selector, plus a stable
 // ordering so groups stay contiguous and consistent.
 const LUMI_CATEGORY: Partial<Record<ScopeRef["kind"], string>> = {
-  theme: "Themes", cortex: "Cortex", variables: "Variables", images: "Images", databank: "Databanks", global_addon: "Global add-ons", memory_vault: "Memory vaults", settings: "Settings",
-  persona: "Personas",
-  preset: "Presets",
-  world_book: "Lorebooks",
-  regex_script: "Regex scripts",
-  chat: "Chats",
+  theme: "테마", cortex: "Cortex", variables: "변수", images: "이미지", databank: "데이터뱅크", global_addon: "전역 애드온", memory_vault: "메모리 보관함", settings: "설정",
+  persona: "페르소나",
+  preset: "프리셋",
+  world_book: "로어북",
+  regex_script: "regex 스크립트",
+  chat: "채팅",
 };
 function lumiCategory(k: ScopeRef["kind"]): string {
   return LUMI_CATEGORY[k] ?? k;
@@ -147,7 +147,7 @@ export function openDiffModal(ctx: SpindleFrontendContext, deps: DiffModalDeps, 
   const maxH = computeModalMaxHeight();
   const rootH = Math.max(128, maxH - HOST_MODAL_CHROME_PX);
   const modal: SpindleModalHandle = ctx.ui.showModal({
-    title: "Workshop",
+    title: "작업실",
     width: computeModalWidth(),
     maxHeight: maxH,
   });
@@ -186,10 +186,10 @@ export function openDiffModal(ctx: SpindleFrontendContext, deps: DiffModalDeps, 
 
   // ── Tabs ──
   const tabs = el("div", "la-workshop-tabs");
-  tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "Workshop");
-  const charsTabBtn = el("button", "la-workshop-tab is-active", "Characters") as HTMLButtonElement;
+  tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "작업실");
+  const charsTabBtn = el("button", "la-workshop-tab is-active", "캐릭터") as HTMLButtonElement;
   const lumiTabBtn = el("button", "la-workshop-tab", "Lumiverse") as HTMLButtonElement;
-  const filesTabBtn = el("button", "la-workshop-tab", "Files") as HTMLButtonElement;
+  const filesTabBtn = el("button", "la-workshop-tab", "파일") as HTMLButtonElement;
   tabs.append(charsTabBtn, lumiTabBtn, filesTabBtn);
   for (const tab of [charsTabBtn, lumiTabBtn, filesTabBtn]) tab.setAttribute("role", "tab");
   if (!deps.filesPanel) filesTabBtn.style.display = "none";
@@ -199,18 +199,18 @@ export function openDiffModal(ctx: SpindleFrontendContext, deps: DiffModalDeps, 
   const selectGroup = el("div", "la-diff-toolbar-select");
   const comboRoot = el("div", "la-diff-scope-combo");
   const combo = mountCombo(comboRoot);
-  combo.setPlaceholder("No scopes");
+  combo.setPlaceholder("범위 없음");
   const stats = el("span", "la-diff-modal-stats");
   selectGroup.append(comboRoot, stats);
 
   const actions = el("div", "la-diff-modal-toolbar-actions");
   const viewToggle = el("div", "la-diff-view-toggle");
-  const byTimeBtn = el("button", "la-diff-view-tab is-active", "By time") as HTMLButtonElement;
-  const byFileBtn = el("button", "la-diff-view-tab", "By file") as HTMLButtonElement;
+  const byTimeBtn = el("button", "la-diff-view-tab is-active", "시간순") as HTMLButtonElement;
+  const byFileBtn = el("button", "la-diff-view-tab", "파일순") as HTMLButtonElement;
   viewToggle.append(byTimeBtn, byFileBtn);
-  const revertAllBtn = el("button", "la-btn la-btn-mini la-btn-danger", "Revert all") as HTMLButtonElement;
-  revertAllBtn.title = "Revert every live edit in the selected scope. Cascade-aware.";
-  const forgetBtn = el("button", "la-btn la-btn-mini la-btn-danger", "Forget changes") as HTMLButtonElement;
+  const revertAllBtn = el("button", "la-btn la-btn-mini la-btn-danger", "모두 되돌리기") as HTMLButtonElement;
+  revertAllBtn.title = "선택한 범위의 모든 수정을 되돌려요. 의존 관계까지 반영.";
+  const forgetBtn = el("button", "la-btn la-btn-mini la-btn-danger", "변경 잊기") as HTMLButtonElement;
   forgetBtn.title = "Clear the edit ledger for the selected scope. The underlying data is NOT touched.";
   actions.append(viewToggle, revertAllBtn, forgetBtn);
   toolbar.append(selectGroup, actions);
@@ -305,15 +305,15 @@ export function openDiffModal(ctx: SpindleFrontendContext, deps: DiffModalDeps, 
       // Classify each scope into a category. A world_book that a persona
       // attaches is bundled into the Personas group, sorted right after its
       // owning persona, so the persona's lorebook isn't a stray Lorebooks row.
-      const CAT_RANK: Record<string, number> = { Personas: 0, Presets: 1, Lorebooks: 2, "Regex scripts": 3, Chats: 4 };
+      const CAT_RANK: Record<string, number> = { Personas: 0, Presets: 1, Lorebooks: 2, "regex 스크립트": 3, Chats: 4 };
       type Cls = { cat: string; ownerKey: string; sub: number; display: string };
       const classify = (s: ScopeOption): Cls => {
         if (s.scope.kind === "persona") {
-          return { cat: "Personas", ownerKey: `${s.label}\u0000${s.scope.id}`, sub: 0, display: s.label };
+          return { cat: "페르소나", ownerKey: `${s.label}\u0000${s.scope.id}`, sub: 0, display: s.label };
         }
         if (s.scope.kind === "world_book" && s.attachedToPersona) {
           const o = s.attachedToPersona;
-          return { cat: "Personas", ownerKey: `${o.name}\u0000${o.id}`, sub: 1, display: `${o.name} ↳ ${s.label}` };
+          return { cat: "페르소나", ownerKey: `${o.name}\u0000${o.id}`, sub: 1, display: `${o.name} ↳ ${s.label}` };
         }
         const cat = lumiCategory(s.scope.kind);
         return { cat, ownerKey: s.label, sub: 0, display: s.label };
@@ -396,7 +396,7 @@ export function openDiffModal(ctx: SpindleFrontendContext, deps: DiffModalDeps, 
   const renderTree = (): void => {
     tree.innerHTML = "";
     if (edits.length === 0) {
-      tree.appendChild(el("div", "la-diff-tree-empty", loading ? "Loading…" : "No edits yet."));
+      tree.appendChild(el("div", "la-diff-tree-empty", loading ? "Loading…" : "아직 수정이 없어요."));
       return;
     }
     if (viewMode === "time") renderTreeByTime();
@@ -487,7 +487,7 @@ export function openDiffModal(ctx: SpindleFrontendContext, deps: DiffModalDeps, 
     }
     const target = currentEditId ? edits.find((e) => e.id === currentEditId) : edits[0];
     if (!target) {
-      pane.appendChild(el("div", "la-diff-pane-empty", "Select an edit on the left."));
+      pane.appendChild(el("div", "la-diff-pane-empty", "왼쪽에서 수정을 선택하세요."));
       return;
     }
     currentEditId = target.id;
@@ -501,10 +501,10 @@ export function openDiffModal(ctx: SpindleFrontendContext, deps: DiffModalDeps, 
     const meta = el("div", "la-diff-pane-meta", `Turn ${target.turn} · ${desc.statSummary} · tool ${target.toolName} · ${new Date(target.ts).toLocaleString()}`);
 
     const paneActions = el("div", "la-diff-pane-actions");
-    const revertBtn = el("button", `la-btn ${target.reverted ? "la-btn-disabled" : "la-btn-danger"}`, target.reverted ? "Reverted" : "Revert this edit") as HTMLButtonElement;
+    const revertBtn = el("button", `la-btn ${target.reverted ? "la-btn-disabled" : "la-btn-danger"}`, target.reverted ? "되돌림" : "이 수정 되돌리기") as HTMLButtonElement;
     revertBtn.disabled = !canRevertEdit(target);
     if (target.record.surface === "external" && target.record.op === "edit" && target.record.auditOnly) {
-      revertBtn.textContent = "History only";
+      revertBtn.textContent = "기록만";
       revertBtn.title = target.record.auditOnly;
     }
     revertBtn.addEventListener("click", async () => {
@@ -516,7 +516,7 @@ export function openDiffModal(ctx: SpindleFrontendContext, deps: DiffModalDeps, 
     });
     if (target.record.surface === "external" && target.record.op === "edit" && target.record.auditOnly) {
       const note = document.createElement("details"); note.className = "la-history-only";
-      note.append(el("summary", "", "History only"), el("p", "", target.record.auditOnly)); paneActions.append(note);
+      note.append(el("summary", "", "기록만"), el("p", "", target.record.auditOnly)); paneActions.append(note);
     } else paneActions.appendChild(revertBtn);
 
     paneToolbar.appendChild(heading);
@@ -536,13 +536,13 @@ export function openDiffModal(ctx: SpindleFrontendContext, deps: DiffModalDeps, 
           else {
             content.classList.add("la-long-diff");
             for (const [part, first] of [["before", before], ["after", after]] as const) {
-              const column = el("section"), value = el("div", "la-inline-content"); column.append(el("h4", "", part === "before" ? "Before" : "After"), value); content.append(column);
+              const column = el("section"), value = el("div", "la-inline-content"); column.append(el("h4", "", part === "before" ? "이전" : "이후"), value); content.append(column);
               mountInlineContent(value, offset => offset === 0 ? Promise.resolve(first) : deps.readEdit!(target, part, offset));
             }
           }
         } catch (error) {
           if (!open || version !== paneVersion) return;
-          const retry = el("button", "la-btn la-btn-mini", "Retry"); retry.onclick = () => void load();
+          const retry = el("button", "la-btn la-btn-mini", "다시 시도"); retry.onclick = () => void load();
           content.replaceChildren(el("p", "la-form-error", (error as Error).message), retry);
         }
       };

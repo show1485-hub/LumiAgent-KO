@@ -19,7 +19,7 @@ export function createActivitySummary(options: { label?: string; className?: str
   const chevron = document.createElement("span"); chevron.className = "la-activity-chevron"; chevron.setAttribute("aria-hidden", "true");
   chevron.innerHTML = ICON_CHEVRON_DOWN;
   summary.append(indicator, label, count, chevron);
-  const body = document.createElement("div"); body.className = "la-activity-scroll"; body.tabIndex = 0; body.setAttribute("aria-label", options.label ?? "Tool activity");
+  const body = document.createElement("div"); body.className = "la-activity-scroll"; body.tabIndex = 0; body.setAttribute("aria-label", options.label ?? "도구 활동");
   body.hidden = !!options.load;
   const status = document.createElement("div"); status.className = "la-activity-status"; status.setAttribute("role", "status");
   root.append(summary, status, body);
@@ -33,7 +33,7 @@ export function createActivitySummary(options: { label?: string; className?: str
   const refreshLabel = () => {
     const running = active ? steps.find(step => step.state === "running") : undefined, errors = steps.some(step => step.state === "error");
     root.dataset.state = running ? "running" : errors ? "error" : "done";
-    label.textContent = customLabel ?? running?.title ?? "Activity";
+    label.textContent = customLabel ?? running?.title ?? "활동";
     count.textContent = options.label ? "" : `${total} ${total === 1 ? "step" : "steps"}`;
   };
   const mount = () => {
@@ -86,7 +86,7 @@ export function createActivitySummary(options: { label?: string; className?: str
       if (destroyed) return;
       body.hidden = !virtualizer || steps.length === 0;
       status.textContent = (error as Error).message;
-      const retry = document.createElement("button"); retry.textContent = "Retry"; retry.onclick = () => void load(at, callId); status.append(retry);
+      const retry = document.createElement("button"); retry.textContent = "다시 시도"; retry.onclick = () => void load(at, callId); status.append(retry);
     } finally { busy = false; }
   };
   body.addEventListener("scroll", () => {

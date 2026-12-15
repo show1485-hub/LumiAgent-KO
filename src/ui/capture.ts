@@ -32,7 +32,7 @@ export async function captureUi(
   if (capturing) throw new Error("A UI capture is already running.");
   if (document.visibilityState === "hidden")
     throw new Error(
-      "The originating Lumiverse tab is hidden. Bring it into view and retry.",
+      "원본 Lumiverse 탭이 숨겨져 있어요. 보이게 한 뒤 다시 시도하세요.",
     );
   capturing = true;
   let renderer: Context | undefined;
@@ -42,14 +42,14 @@ export async function captureUi(
     const viewportWidth = Math.round(window.innerWidth),
       viewportHeight = Math.round(window.innerHeight);
     if (!viewportWidth || !viewportHeight)
-      throw new Error("The originating tab has no visible viewport.");
+      throw new Error("원본 탭에 보이는 뷰포트가 없어요.");
     const maxEdge = input.max_edge ?? 1600;
     if (!Number.isInteger(maxEdge) || maxEdge < 512 || maxEdge > 2048)
       throw new Error("max_edge must be between 512 and 2048.");
     let crop = { x: 0, y: 0, width: viewportWidth, height: viewportHeight };
     if (input.selector) {
       if (input.selector.length > 1000)
-        throw new Error("Capture selector is too long.");
+        throw new Error("캡처 선택자가 너무 길어요.");
       const nodes = document.querySelectorAll(input.selector);
       if (nodes.length !== 1)
         throw new Error(
@@ -57,7 +57,7 @@ export async function captureUi(
         );
       const node = nodes[0]!;
       if (node.closest(PRIVATE))
-        throw new Error("This element is excluded from UI captures.");
+        throw new Error("이 요소는 UI 캡처에서 제외돼요.");
       const rect = node.getBoundingClientRect();
       const x = Math.max(0, rect.x),
         y = Math.max(0, rect.y);
@@ -69,7 +69,7 @@ export async function captureUi(
       };
       if (crop.width <= 0 || crop.height <= 0)
         throw new Error(
-          "The selected element is outside the visible viewport. Open it before capturing.",
+          "선택한 요소가 보이는 영역 밖이에요. 캡처 전에 열어주세요.",
         );
     }
     const warnings = new Set([
@@ -104,7 +104,7 @@ export async function captureUi(
           url.origin === location.origin
         )
           return false;
-        warnings.add("Cross-origin images or fonts were omitted.");
+        warnings.add("교차 출처 이미지나 폰트는 생략됐어요.");
         return EMPTY_IMAGE;
       },
       filter: (node) =>
@@ -148,7 +148,7 @@ export async function captureUi(
     const context = output.getContext("2d");
     if (!context)
       throw new Error(
-        "Canvas rendering is unavailable. Attach a screenshot instead.",
+        "캔버스 렌더링을 쓸 수 없어요. 대신 스크린샷을 첨부하세요.",
       );
     context.drawImage(
       canvas,

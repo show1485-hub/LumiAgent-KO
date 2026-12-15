@@ -25,7 +25,7 @@ export function uploadFile(
       const id = uploadId();
       if (error || !id) {
         try { if (id) options.onDiscard(id); }
-        finally { reject(error ?? new Error("Upload returned an invalid file reference")); }
+        finally { reject(error ?? new Error("업로드가 잘못된 파일 참조를 반환했어요")); }
       } else resolve(id);
     };
     const upload = new Upload(file, {
@@ -38,7 +38,7 @@ export function uploadFile(
       onBeforeRequest: (request) => {
         const url = new URL(request.getURL(), location.href);
         if (url.origin !== location.origin || !url.pathname.startsWith("/api/v1/spindle-uploads")) {
-          throw new Error("Upload destination must be on this Lumiverse host");
+          throw new Error("업로드 대상은 이 Lumiverse 호스트여야 해요");
         }
         request.getUnderlyingObject().withCredentials = true;
       },
@@ -48,7 +48,7 @@ export function uploadFile(
     });
     const cancel = (): void => {
       void upload.abort().then(
-        () => finish(new DOMException("Upload cancelled", "AbortError")),
+        () => finish(new DOMException("업로드 취소됨", "AbortError")),
         (error: Error) => finish(error),
       );
     };

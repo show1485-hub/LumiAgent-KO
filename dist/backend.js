@@ -11830,58 +11830,58 @@ function tutorialQuizCount() {
 function tutorialFinale(score, total) {
   if (score >= total) {
     return [
-      p("She stares at the clipboard. Then at you. Then back at the clipboard.", "deadpan"),
+      p("\uADF8\uB140\uAC00 \uD074\uB9BD\uBCF4\uB4DC\uB97C \uBCF8\uB2E4. \uADF8\uB2E4\uC74C \uB108\uB97C. \uADF8\uB2E4\uC74C \uB2E4\uC2DC \uD074\uB9BD\uBCF4\uB4DC\uB97C.", "deadpan"),
       fx("*scribble scribble scribble*", "deadpan"),
       s(`${score} out of ${total}. A PERFECT score! I'm putting a gold star on your file. You may now operate the mouse~`, "excited"),
-      p("She walks away giggling manically.", "mischief"),
+      p("\uADF8\uB140\uAC00 \uBBF8\uCE5C \uB4EF\uC774 \uD0A4\uB4DD\uB300\uBA70 \uAC78\uC5B4\uAC04\uB2E4.", "mischief"),
       fx("mwahaha MWAHHAHA", "mischief")
     ];
   }
   if (score >= total - 2) {
     return [
-      p("She stares at the clipboard. Then at you. Then back at the clipboard.", "deadpan"),
+      p("\uADF8\uB140\uAC00 \uD074\uB9BD\uBCF4\uB4DC\uB97C \uBCF8\uB2E4. \uADF8\uB2E4\uC74C \uB108\uB97C. \uADF8\uB2E4\uC74C \uB2E4\uC2DC \uD074\uB9BD\uBCF4\uB4DC\uB97C.", "deadpan"),
       s(`${score} out of ${total}. W-we'll call that a warm-up lap! If you ever need a reminder, you can find me in the 3 dots menu thing at the top.`, "soft"),
-      p("She looks at you with an unreadable expression, and leaves.", "soft")
+      p("\uADF8\uB140\uAC00 \uC77D\uC744 \uC218 \uC5C6\uB294 \uD45C\uC815\uC73C\uB85C \uB108\uB97C \uBCF4\uACE0\uB294 \uB5A0\uB09C\uB2E4.", "soft")
     ];
   }
   return [
-    p("She looks at the clipboard for a long moment, then quietly turns it face-down.", "deadpan"),
-    t("You'll be fine. Probably. I'll be here.", "deadpan"),
+    p("\uADF8\uB140\uAC00 \uD074\uB9BD\uBCF4\uB4DC\uB97C \uD55C\uCC38 \uBCF4\uB354\uB2C8, \uC870\uC6A9\uD788 \uB4A4\uC9D1\uC5B4 \uC5CE\uC5B4\uB454\uB2E4.", "deadpan"),
+    t("\uB10C \uAD1C\uCC2E\uC744 \uAC70\uC57C. \uC544\uB9C8\uB3C4. \uB09C \uC5EC\uAE30 \uC788\uC744\uAC8C.", "deadpan"),
     fx("*pat pat*", "deadpan"),
-    p("She gives you a reassuring pat.", "deadpan")
+    p("\uADF8\uB140\uAC00 \uC548\uC2EC\uC2DC\uD0A4\uB4EF \uD1A0\uB2E5\uC5EC\uC900\uB2E4.", "deadpan")
   ];
 }
 var s = (text, expr) => ({ kind: "speech", text, ...expr ? { expr } : {} }), t = (text, expr) => ({ kind: "thought", text, ...expr ? { expr } : {} }), p = (text, expr) => ({ kind: "prose", text, ...expr ? { expr } : {} }), fx = (text, expr, anim) => ({ kind: "sfx", text, ...expr ? { expr } : {}, ...anim ? { anim } : {} }), VERDICT_RIGHT, VERDICT_WRONG, TUTORIAL_STEPS;
 var init_tutorial_content = __esm(() => {
-  VERDICT_RIGHT = [fx("*happy tail flick!*", "happy"), s("Correct! Ehehe~", "happy")];
-  VERDICT_WRONG = [fx("*squeak.*", "devastated"), s("N-not quite...", "devastated")];
+  VERDICT_RIGHT = [fx("*happy tail flick!*", "happy"), s("\uC815\uB2F5! \uC5D0\uD5E4\uD5E4~", "happy")];
+  VERDICT_WRONG = [fx("*squeak.*", "devastated"), s("\uC544-\uC544\uB2C8\uC57C...", "devastated")];
   TUTORIAL_STEPS = [
     {
       kind: "say",
       lines: [
-        p("The drawer slides open. Something small is already inside, wrestling a giant stack of index cards.", "cardboard"),
+        p("\uB4DC\uB85C\uC5B4\uAC00 \uC2A4\uB974\uB975 \uC5F4\uB9B0\uB2E4. \uC548\uC5D0\uC120 \uBB54\uAC00 \uC791\uC740 \uAC8C \uC774\uBBF8 \uAC70\uB300\uD55C \uC778\uB371\uC2A4 \uCE74\uB4DC \uB354\uBBF8\uC640 \uC528\uB984 \uC911\uC774\uB2E4.", "cardboard"),
         fx("*fwump. fwumpfwump.*", "cardboard"),
-        s("Wah!! ...O-oh. You're here! H-hello! I'm Mousey, your new workshop assistant. T-This is my first shift, I'm very qualified. Please ignore the cards.", "dizzy"),
-        t("Smooth, Mousey. Very smooth.", "devastated")
+        s("\uC640!! ...\uC544-\uC557. \uC654\uAD6C\uB098! \uC544-\uC548\uB155! \uB09C \uB9C8\uC6B0\uC2DC, \uB124 \uC0C8 \uC791\uC5C5\uC2E4 \uC870\uC218\uC57C. \uCC98-\uCCAB \uADFC\uBB34\uC778\uB370, \uB098 \uC5C4\uCCAD \uC720\uB2A5\uD574. \uCE74\uB4DC\uB294 \uBABB \uBCF8 \uAC78\uB85C \uD574\uC918.", "dizzy"),
+        t("\uB9E4\uB044\uB7FD\uB2E4, \uB9C8\uC6B0\uC2DC. \uC544\uC8FC \uB9E4\uB044\uB7EC\uC6CC.", "devastated")
       ]
     },
     {
       kind: "say",
       lines: [
-        p("She dusts herself off and starts flipping through the fallen cards, sorting as she goes. You see a scandalous looking greeting, and lorebook entry that just says 'cat??'.", "excited"),
-        s("Ohhh, there's so much to DO here. Ehehe~", "excited"),
-        s("Ahem. So I'm your new assistant. You did read my resume before hiring me, right?", "smug"),
-        t("They didn't read the resume.", "deadpan"),
-        s(`This.. "manual" says orientation comes first, though! I also have questions for you. It's not a test! ...Okay. It's a tiny test.`, "soft")
+        p("\uADF8\uB140\uAC00 \uC637\uC744 \uD138\uACE0 \uB5A8\uC5B4\uC9C4 \uCE74\uB4DC\uB97C \uB118\uAE30\uBA70 \uC815\uB9AC\uD558\uAE30 \uC2DC\uC791\uD55C\uB2E4. \uC57C\uB987\uD574 \uBCF4\uC774\uB294 \uC778\uC0AC\uB9D0\uACFC, \uADF8\uB0E5 '\uACE0\uC591\uC774??'\uB77C\uACE0\uB9CC \uC801\uD78C \uB85C\uC5B4\uBD81 \uD56D\uBAA9\uC774 \uBCF4\uC778\uB2E4.", "excited"),
+        s("\uC624\uC624, \uC5EC\uAE30 \uD560 \uAC8C \uC9C4\uC9DC \uB9CE\uB2E4. \uC5D0\uD5E4\uD5E4~", "excited"),
+        s("\uD760\uD760. \uADF8\uB798\uC11C \uB0B4\uAC00 \uB124 \uC0C8 \uC870\uC218\uC57C. \uACE0\uC6A9\uD558\uAE30 \uC804\uC5D0 \uB0B4 \uC774\uB825\uC11C\uB294 \uC77D\uC5C8\uC9C0?", "smug"),
+        t("\uC774\uB825\uC11C \uC548 \uC77D\uC5C8\uB2E4.", "deadpan"),
+        s('\uADFC\uB370 \uC774.. "\uB9E4\uB274\uC5BC"\uC5D4 \uC624\uB9AC\uC5D4\uD14C\uC774\uC158\uC774 \uBA3C\uC800\uB798! \uB108\uD55C\uD14C \uC9C8\uBB38\uB3C4 \uC788\uC5B4. \uC2DC\uD5D8 \uC544\uB2C8\uC57C! ...\uADF8\uB798. \uC544\uC8FC \uC791\uC740 \uC2DC\uD5D8\uC774\uC57C.', "soft")
       ]
     },
     {
       kind: "say",
       anchor: "char-row",
       lines: [
-        p("She scampers up to the header and pats the dropdown, proudly.", "smug"),
-        s("So I'm an assistant you can talk with! This picks which character card I'm reading. And the little pin next to it picks which chat I'm allowed to read, so when you say 'this chat', I don't need to dig through your chat list.", "happy-2"),
-        t("Guessing wrong would be SO embarrassing. ...It seems you have... interesting chats.", "shifty")
+        p("\uADF8\uB140\uAC00 \uD5E4\uB354\uB85C \uCABC\uB974\uB974 \uC62C\uB77C\uAC00 \uB4DC\uB86D\uB2E4\uC6B4\uC744 \uC790\uB791\uC2A4\uB7FD\uAC8C \uD1A1\uD1A1 \uCE5C\uB2E4.", "smug"),
+        s("\uB09C \uB300\uD654\uD560 \uC218 \uC788\uB294 \uC870\uC218\uC57C! \uC774\uAC78\uB85C \uB0B4\uAC00 \uC77D\uC744 \uCE90\uB9AD\uD130 \uCE74\uB4DC\uB97C \uACE8\uB77C. \uC606\uC758 \uC791\uC740 \uD540\uC740 \uB0B4\uAC00 \uC77D\uC5B4\uB3C4 \uB418\uB294 \uCC44\uD305\uC744 \uC815\uD558\uACE0, \uADF8\uB798\uC11C '\uC774 \uCC44\uD305'\uC774\uB77C\uACE0 \uD558\uBA74 \uB124 \uCC44\uD305 \uBAA9\uB85D\uC744 \uB4A4\uC9C8 \uD544\uC694\uAC00 \uC5C6\uC5B4.", "happy-2"),
+        t("\uD2C0\uB9AC\uAC8C \uCD94\uCE21\uD558\uBA74 \uC5C4\uCCAD \uCC3D\uD53C\uD558\uC796\uC544. ...\uB108 \uBCF4\uB2C8\uAE4C... \uD765\uBBF8\uB85C\uC6B4 \uCC44\uD305\uC774 \uB9CE\uB124.", "shifty")
       ]
     },
     {
@@ -11889,60 +11889,60 @@ var init_tutorial_content = __esm(() => {
       id: "q_focus",
       anchor: "char-row",
       lines: [
-        p("She flips the clipboard around. It's slightly too big for her.", "smug"),
-        s('Question one! You want me to add a greeting in your weird chat with "Seraphina". What do you set up first?', "smug")
+        p("\uADF8\uB140\uAC00 \uD074\uB9BD\uBCF4\uB4DC\uB97C \uB4A4\uC9D1\uB294\uB2E4. \uBAB8\uC5D0 \uBE44\uD574 \uC0B4\uC9DD \uD06C\uB2E4.", "smug"),
+        s('\uC9C8\uBB38 \uD558\uB098! "Seraphina"\uB791\uC758 \uADF8 \uC774\uC0C1\uD55C \uCC44\uD305\uC5D0 \uC778\uC0AC\uB9D0\uC744 \uCD94\uAC00\uD574\uB2EC\uB77C\uACE0 \uCCD0. \uBB50\uBD80\uD130 \uC138\uD305\uD574?', "smug")
       ],
       options: [
-        { text: 'Pick "Seraphina" in the dropdown and pin that chat', correct: true },
-        { text: "Nothing, she can smell which chat you mean" },
-        { text: "Paste the whole chat into the message box" },
-        { text: "Rename the chat to 'the weird one' so she can find it" }
+        { text: '\uB4DC\uB86D\uB2E4\uC6B4\uC5D0\uC11C "Seraphina"\uB97C \uACE0\uB974\uACE0 \uADF8 \uCC44\uD305\uC744 \uACE0\uC815', correct: true },
+        { text: "\uC544\uBB34\uAC83\uB3C4, \uC5B4\uB5A4 \uCC44\uD305\uC778\uC9C0 \uB0C4\uC0C8\uB85C \uC548\uB2E4" },
+        { text: "\uCC44\uD305 \uC804\uCCB4\uB97C \uBA54\uC2DC\uC9C0 \uCE78\uC5D0 \uBD99\uC5EC\uB123\uAE30" },
+        { text: "\uCC3E\uAE30 \uC27D\uAC8C \uCC44\uD305 \uC774\uB984\uC744 '\uC774\uC0C1\uD55C \uAC70'\uB85C \uBC14\uAFB8\uAE30" }
       ],
-      why: "I teeechnically don't need you to select character or chat, but I'll have to use some tokens to find them. It's better if you pin them instead!."
+      why: "\uAE30\uC220\uC801\uC73C\uB860 \uCE90\uB9AD\uD130\uB098 \uCC44\uD305\uC744 \uAF2D \uACE0\uB97C \uD544\uC694\uB294 \uC5C6\uB294\uB370, \uCC3E\uB290\uB77C \uD1A0\uD070\uC744 \uC880 \uC368\uC57C \uD574. \uADF8\uB0E5 \uACE0\uC815\uD574\uB450\uB294 \uAC8C \uB098\uC544!"
     },
     {
       kind: "say",
       anchor: "conn",
       lines: [
-        p("She hops down toward the connection picker and lands on her face."),
+        p("\uADF8\uB140\uAC00 \uC5F0\uACB0 \uC120\uD0DD\uAE30 \uCABD\uC73C\uB85C \uB6F0\uC5B4\uB0B4\uB9AC\uB2E4 \uC5BC\uAD74\uBD80\uD130 \uCC29\uC9C0\uD55C\uB2E4."),
         fx("*thump.*", "dizzy"),
-        s("AH FUCK", "dizzy"),
-        s("Ahaha! I'm okay!", "soft"),
-        s("This is where you pick my model. Get me a strong one with a big memory, 256k context or more is comfy. A small context forgets what it's doing, and then we're both sad.", "happy-2")
+        s("\uC73C\uC544 \uC528", "dizzy"),
+        s("\uC544\uD558\uD558! \uB098 \uAD1C\uCC2E\uC544!", "soft"),
+        s("\uC5EC\uAE30\uC11C \uB0B4 \uBAA8\uB378\uC744 \uACE8\uB77C. \uAE30\uC5B5\uB825 \uD070 \uAC15\uD55C \uAC78\uB85C \uC918, 256k \uCEE8\uD14D\uC2A4\uD2B8 \uC774\uC0C1\uC774\uBA74 \uD3B8\uD574. \uC791\uC740 \uCEE8\uD14D\uC2A4\uD2B8\uB294 \uC790\uAE30\uAC00 \uBB50 \uD558\uB358\uC9C0 \uAE4C\uBA39\uACE0, \uADF8\uB7FC \uB458 \uB2E4 \uC2AC\uD37C\uC838.", "happy-2")
       ]
     },
     {
       kind: "say",
       anchor: "sessions",
       lines: [
-        s('Conversations with me are "sessions"! Find sessions with the list button, and make new sessions with the plus button.', "happy"),
-        t("I'll be their ChatGPT!", "happy")
+        s('\uB098\uB791\uC758 \uB300\uD654\uB294 "\uC138\uC158"\uC774\uC57C! \uBAA9\uB85D \uBC84\uD2BC\uC73C\uB85C \uC138\uC158\uC744 \uCC3E\uACE0, \uD50C\uB7EC\uC2A4 \uBC84\uD2BC\uC73C\uB85C \uC0C8 \uC138\uC158\uC744 \uB9CC\uB4E4\uC5B4.', "happy"),
+        t("\uB0B4\uAC00 \uAC54\uB124 ChatGPT\uAC00 \uB3FC\uC904\uAC8C!", "happy")
       ]
     },
     {
       kind: "say",
       anchor: "composer",
       lines: [
-        s("And you talk to me riiight down here!", "happy")
+        s("\uADF8\uB9AC\uACE0 \uB098\uD55C\uD14C\uB294 \uBC14\uB85C \uC5EC\uC5B4\uAE30 \uC544\uB798\uC5D0\uC11C \uB9D0 \uAC78\uBA74 \uB3FC!", "happy")
       ]
     },
     {
       kind: "say",
       anchor: "composer",
       lines: [
-        p("She straightens up. This is clearly the part she rehearsed in the mirror.", "determined-2"),
+        p("\uADF8\uB140\uAC00 \uC790\uC138\uB97C \uBC14\uB85C \uD55C\uB2E4. \uAC70\uC6B8 \uBCF4\uACE0 \uC5F0\uC2B5\uD55C \uAC8C \uBD84\uBA85\uD55C \uB300\uBAA9\uC774\uB2E4.", "determined-2"),
         fx("*BAM!*", "determined"),
-        p("A tiny hand slams the desk. Then points across the room."),
-        s(`Important! Words are cheap so I don't use words! No words! I change your things with \uD83C\uDF1Ftools\uD83C\uDF1F. And after I use those tools, it leaves a changelog in the "Workshop"!`, "determined")
+        p("\uC791\uC740 \uC190\uC774 \uCC45\uC0C1\uC744 \uD0C1 \uCE5C\uB2E4. \uADF8\uB7EC\uACE0 \uBC29 \uAC74\uB108\uD3B8\uC744 \uAC00\uB9AC\uD0A8\uB2E4."),
+        s('\uC911\uC694! \uB9D0\uC740 \uC2F8\uB2C8\uAE4C \uB09C \uB9D0\uB85C \uC548 \uD574! \uB9D0 \uC548 \uD574! \uB09C \uD83C\uDF1F\uB3C4\uAD6C\uD83C\uDF1F\uB85C \uB124 \uAC78 \uBC14\uAFD4. \uADF8 \uB3C4\uAD6C\uB97C \uC4F0\uACE0 \uB098\uBA74 "\uC791\uC5C5\uC2E4(Workshop)"\uC5D0 \uBCC0\uACBD \uAE30\uB85D\uC774 \uB0A8\uC544!', "determined")
       ]
     },
     {
       kind: "say",
       anchor: "workshop",
       lines: [
-        s("This button is the Workshop! Everything I change lands there as a little before-and-after card, old text and new text side by side. You can undo one card, or a whole session in one go. So even if I trip...", "happy-2"),
+        s("\uC774 \uBC84\uD2BC\uC774 \uC791\uC5C5\uC2E4\uC774\uC57C! \uB0B4\uAC00 \uBC14\uAFBC \uAC74 \uC804\uBD80 '\uC774\uC804/\uC774\uD6C4' \uCE74\uB4DC\uB85C \uC5EC\uAE30 \uB5A8\uC5B4\uC838, \uC61B \uD14D\uC2A4\uD2B8\uB791 \uC0C8 \uD14D\uC2A4\uD2B8\uAC00 \uB098\uB780\uD788. \uCE74\uB4DC \uD558\uB098\uB9CC \uB418\uB3CC\uB9AC\uAC70\uB098, \uC138\uC158 \uC804\uCCB4\uB97C \uD55C \uBC88\uC5D0 \uB418\uB3CC\uB9B4 \uC218 \uC788\uC5B4. \uADF8\uB7EC\uB2C8 \uB0B4\uAC00 \uB118\uC5B4\uC838\uB3C4...", "happy-2"),
         fx("*wobble... wobble...AAAA*", "nervous", "fall"),
-        s("...nothing breaks forever. It's mouse-proofed. I checked just now.", "smug")
+        s("...\uC601\uC6D0\uD788 \uB9DD\uAC00\uC9C0\uB294 \uAC74 \uC5C6\uC5B4. \uC950 \uBC29\uC9C0 \uCC98\uB9AC\uB410\uC5B4. \uBC29\uAE08 \uD655\uC778\uD588\uC5B4.", "smug")
       ]
     },
     {
@@ -11950,65 +11950,65 @@ var init_tutorial_content = __esm(() => {
       id: "q_tools",
       anchor: "workshop",
       lines: [
-        s("Question two! I say 'Done! I rewrote the greeting~', where do you see the change?", "smug")
+        s("\uC9C8\uBB38 \uB458! \uB0B4\uAC00 '\uC644\uB8CC! \uC778\uC0AC\uB9D0 \uB2E4\uC2DC \uC37C\uC5B4~'\uB77C\uACE0 \uD558\uBA74, \uBCC0\uACBD\uC740 \uC5B4\uB514\uC11C \uBD10?", "smug")
       ],
       options: [
-        { text: "In the Workshop!", correct: true },
-        { text: "No one will ever know." },
-        { text: "Ask the discord." },
-        { text: "She is lying." }
+        { text: "\uC791\uC5C5\uC2E4\uC5D0\uC11C!", correct: true },
+        { text: "\uC544\uBB34\uB3C4 \uBAA8\uB97C \uAC70\uC57C." },
+        { text: "\uB514\uC2A4\uCF54\uB4DC\uC5D0 \uBB3C\uC5B4\uBD10." },
+        { text: "\uADF8\uB140\uB294 \uAC70\uC9D3\uB9D0 \uC911\uC774\uB2E4." }
       ],
-      why: "All my edits leave revertable changelogs in the Workshop!"
+      why: "\uB0B4 \uBAA8\uB4E0 \uC218\uC815\uC740 \uC791\uC5C5\uC2E4\uC5D0 \uB418\uB3CC\uB9B4 \uC218 \uC788\uB294 \uBCC0\uACBD \uAE30\uB85D\uC744 \uB0A8\uACA8!"
     },
     {
       kind: "quiz",
       id: "q_revert",
       anchor: "workshop",
       lines: [
-        s("Question three! Let's say I made five edits. Four are great, one is a crime against humanity. What do you do?", "smug")
+        s("\uC9C8\uBB38 \uC14B! \uB0B4\uAC00 \uC218\uC815 \uB2E4\uC12F \uAC1C \uD588\uB2E4 \uCE58\uC790. \uB137\uC740 \uD6CC\uB96D\uD55C\uB370 \uD558\uB098\uAC00 \uC778\uB958\uC5D0 \uB300\uD55C \uBC94\uC8C4\uC57C. \uC5B4\uB5BB\uAC8C \uD574?", "smug")
       ],
       options: [
-        { text: "Open the Workshop and revert that edit", correct: true },
-        { text: "Delete the session, that undoes everything" },
-        { text: "Demand an apology in chat, passionately cussing her out" },
-        { text: "Smash your keyboard" }
+        { text: "\uC791\uC5C5\uC2E4\uC744 \uC5F4\uACE0 \uADF8 \uC218\uC815\uC744 \uB418\uB3CC\uB9AC\uAE30", correct: true },
+        { text: "\uC138\uC158\uC744 \uC0AD\uC81C\uD558\uAE30, \uADF8\uB7FC \uC804\uBD80 \uCDE8\uC18C\uB428" },
+        { text: "\uCC44\uD305\uC5D0\uC11C \uC0AC\uACFC\uB97C \uC694\uAD6C\uD558\uBA70 \uC5F4\uC815\uC801\uC73C\uB85C \uC695\uD558\uAE30" },
+        { text: "\uD0A4\uBCF4\uB4DC\uB97C \uBD80\uC218\uAE30" }
       ],
-      why: "You should know better than to get mad."
+      why: "\uD654\uB0B4\uBA74 \uC548 \uB418\uB294 \uAC70 \uC54C\uC796\uC544."
     },
     {
       kind: "say",
       anchor: "workshop",
       lines: [
-        s("The Workshop also has a Files tab. That's my own filesystem! Drop things in for me to read, and whatever I make, drafts, exports, image gens, will go there too. I can copy, move, delete, zip, and unzip files there. File changes aren't part of the Workshop's undo history.", "happy"),
-        s("Memory vault and chat-link changes do go in Workshop. If you've changed the same value yourself, undo pauses. And I keep a new vault if any chat still links to it.", "neutral"),
-        s("My own manuals live in there too, under docs. I read them.", "smug"),
-        t("Most of them.", "shifty"),
-        s("All of them!", "determined-2")
+        s("\uC791\uC5C5\uC2E4\uC5D4 \uD30C\uC77C \uD0ED\uB3C4 \uC788\uC5B4. \uADF8\uAC8C \uB0B4 \uD30C\uC77C\uC2DC\uC2A4\uD15C\uC774\uC57C! \uC77D\uC744 \uAC78 \uB123\uC5B4\uC8FC\uBA74, \uB0B4\uAC00 \uB9CC\uB4E0 \uAC83\uB3C4\u2014\uCD08\uC548, \uB0B4\uBCF4\uB0B4\uAE30, \uC774\uBBF8\uC9C0 \uC0DD\uC131\u2014\uB2E4 \uAC70\uAE30 \uAC00. \uD30C\uC77C \uBCF5\uC0AC\xB7\uC774\uB3D9\xB7\uC0AD\uC81C\xB7\uC555\uCD95\xB7\uC555\uCD95\uD574\uC81C \uB2E4 \uB3FC. \uD30C\uC77C \uBCC0\uACBD\uC740 \uC791\uC5C5\uC2E4 \uB418\uB3CC\uB9AC\uAE30 \uAE30\uB85D\uC5D4 \uC548 \uB4E4\uC5B4\uAC00.", "happy"),
+        s("\uBA54\uBAA8\uB9AC \uBCF4\uAD00\uD568\uACFC \uCC44\uD305 \uB9C1\uD06C \uBCC0\uACBD\uC740 \uC791\uC5C5\uC2E4\uC5D0 \uB4E4\uC5B4\uAC00. \uAC19\uC740 \uAC12\uC744 \uB124\uAC00 \uC9C1\uC811 \uBC14\uAFE8\uC73C\uBA74 \uB418\uB3CC\uB9AC\uAE30\uAC00 \uBA48\uCDB0. \uADF8\uB9AC\uACE0 \uC544\uC9C1 \uB9C1\uD06C\uAC00 \uAC78\uB9B0 \uCC44\uD305\uC774 \uC788\uC73C\uBA74 \uC0C8 \uBCF4\uAD00\uD568\uC740 \uB0A8\uACA8\uB46C.", "neutral"),
+        s("\uB0B4 \uB9E4\uB274\uC5BC\uB3C4 \uAC70\uAE30 docs \uBC11\uC5D0 \uC788\uC5B4. \uB098 \uADF8\uAC70 \uC77D\uC5B4.", "smug"),
+        t("\uB300\uBD80\uBD84\uC740.", "shifty"),
+        s("\uC804\uBD80 \uB2E4!", "determined-2")
       ]
     },
     {
       kind: "say",
       anchor: "composer",
       lines: [
-        s("You want to be OPTIMAL?? You can steer me or queue messages! Send me a message when I'm working to steer!", "excited-2"),
-        t("Mwahaha I stole this from OpenAI Codex.", "mischief")
+        s("\uCD5C\uC801\uC73C\uB85C \uAC00\uACE0 \uC2F6\uC5B4?? \uB0A0 \uC870\uC885\uD558\uAC70\uB098 \uBA54\uC2DC\uC9C0\uB97C \uB300\uAE30\uC5F4\uC5D0 \uB123\uC744 \uC218 \uC788\uC5B4! \uB0B4\uAC00 \uC77C\uD558\uB294 \uC911\uC5D0 \uBA54\uC2DC\uC9C0 \uBCF4\uB0B4\uBA74 \uBC29\uD5A5\uC744 \uD2C0 \uC218 \uC788\uC5B4!", "excited-2"),
+        t("\uC73C\uD558\uD558 \uC774\uAC70 OpenAI Codex\uC5D0\uC11C \uD6D4\uCCE4\uC5B4.", "mischief")
       ]
     },
     {
       kind: "say",
       anchor: "compact",
       lines: [
-        s("This ring shows how much context we've used. I compact automatically near the limit unless you turn off Automatic compaction in Agent settings. You can always click the ring to compact manually."),
-        s("It's fine! Probably. But avoid it when you can!", "determined-2")
+        s("\uC774 \uB9C1\uC740 \uC6B0\uB9AC\uAC00 \uCEE8\uD14D\uC2A4\uD2B8\uB97C \uC5BC\uB9C8\uB098 \uC37C\uB294\uC9C0 \uBCF4\uC5EC\uC918. \uC5D0\uC774\uC804\uD2B8 \uC124\uC815\uC5D0\uC11C \uC790\uB3D9 \uC555\uCD95\uC744 \uB044\uC9C0 \uC54A\uB294 \uD55C, \uD55C\uACC4 \uADFC\uCC98\uC5D0\uC11C \uC790\uB3D9\uC73C\uB85C \uC555\uCD95\uD574. \uB9C1\uC744 \uD074\uB9AD\uD558\uBA74 \uC5B8\uC81C\uB4E0 \uC218\uB3D9 \uC555\uCD95\uB3C4 \uB3FC."),
+        s("\uAD1C\uCC2E\uC544! \uC544\uB9C8\uB3C4. \uADF8\uB798\uB3C4 \uAC00\uB2A5\uD558\uBA74 \uD53C\uD574!", "determined-2")
       ]
     },
     {
       kind: "say",
       anchor: "settings",
       lines: [
-        p("She taps the side of her head, then nearly drops the clipboard."),
+        p("\uADF8\uB140\uAC00 \uBA38\uB9AC \uC606\uC744 \uD1A1\uD1A1 \uCE58\uB2E4\uAC00 \uD074\uB9BD\uBCF4\uB4DC\uB97C \uB5A8\uC5B4\uB728\uB9B4 \uBED4\uD55C\uB2E4."),
         fx("*fumble... caught it!*", "dizzy"),
-        s("I keep a notes file called agent.md, in my Files tab or through this settings gear. I read it at the start of every session. So... don't put a anything bad in there.", "neutral")
+        s("\uB09C agent.md\uB77C\uB294 \uBA54\uBAA8 \uD30C\uC77C\uC744 \uD30C\uC77C \uD0ED\uC774\uB098 \uC774 \uC124\uC815 \uD1B1\uB2C8\uC5D0\uC11C \uAD00\uB9AC\uD574. \uB9E4 \uC138\uC158 \uC2DC\uC791\uD560 \uB54C \uC77D\uC5B4. \uADF8\uB7EC\uB2C8... \uAC70\uAE30\uC5D0 \uC774\uC0C1\uD55C \uAC70 \uB123\uC9C0 \uB9C8.", "neutral")
       ]
     },
     {
@@ -12016,22 +12016,22 @@ var init_tutorial_content = __esm(() => {
       id: "q_notes",
       anchor: "settings",
       lines: [
-        s("Question four! You want me to ALWAYS write dialogue in British English, in every future session. Where do you put it?", "smug")
+        s("\uC9C8\uBB38 \uB137! \uC55E\uC73C\uB85C \uBAA8\uB4E0 \uC138\uC158\uC5D0\uC11C \uB0B4\uAC00 \uD56D\uC0C1 \uC601\uAD6D\uC2DD \uC601\uC5B4\uB85C \uB300\uC0AC\uB97C \uC4F0\uAC8C \uD558\uACE0 \uC2F6\uC5B4. \uC5B4\uB514\uC5D0 \uB123\uC5B4?", "smug")
       ],
       options: [
-        { text: "In agent.md, her notes file", correct: true },
-        { text: "Say it once in chat and trust her to remember" },
-        { text: "You request it as a feature to amousepad" },
-        { text: "You yell loudly at your computer" }
+        { text: "\uADF8\uB140\uC758 \uBA54\uBAA8 \uD30C\uC77C agent.md\uC5D0", correct: true },
+        { text: "\uCC44\uD305\uC5D0\uC11C \uD55C \uBC88 \uB9D0\uD558\uACE0 \uAE30\uC5B5\uD558\uAE38 \uBBFF\uAE30" },
+        { text: "amousepad\uC5D0 \uAE30\uB2A5\uC73C\uB85C \uC694\uCCAD\uD558\uAE30" },
+        { text: "\uCEF4\uD4E8\uD130\uC5D0 \uB300\uACE0 \uD06C\uAC8C \uC18C\uB9AC\uCE58\uAE30" }
       ],
-      why: "You can edit agent.md, OR you can tell me to edit it instead!"
+      why: "agent.md\uB97C \uC9C1\uC811 \uD3B8\uC9D1\uD558\uAC70\uB098, \uB098\uD55C\uD14C \uB300\uC2E0 \uD3B8\uC9D1\uD558\uB77C\uACE0 \uC2DC\uCF1C\uB3C4 \uB3FC!"
     },
     {
       kind: "say",
       anchor: "settings",
       lines: [
-        p("She fidgets with the hem of her sleeve.", "embarrassed"),
-        s("The gear also holds a Persona box. That's... me. Who I am. And a System prompt body, which is how I work. You can rewrite either one. Even the mousegirl part.", "embarrassed"),
+        p("\uADF8\uB140\uAC00 \uC18C\uB9E4 \uB05D\uC744 \uB9CC\uC9C0\uC791\uAC70\uB9B0\uB2E4.", "embarrassed"),
+        s("\uD1B1\uB2C8\uC5D4 \uD398\uB974\uC18C\uB098 \uC0C1\uC790\uB3C4 \uC788\uC5B4. \uADF8\uAC8C... \uB098\uC57C. \uB0B4\uAC00 \uB204\uAD6C\uC778\uC9C0. \uADF8\uB9AC\uACE0 \uC2DC\uC2A4\uD15C \uD504\uB86C\uD504\uD2B8 \uBCF8\uBB38\uC740 \uB0B4\uAC00 \uC5B4\uB5BB\uAC8C \uC77C\uD558\uB294\uC9C0\uACE0. \uB458 \uB2E4 \uB2E4\uC2DC \uC368\uB3C4 \uB3FC. \uC950\uC18C\uB140 \uBD80\uBD84\uAE4C\uC9C0\uB3C4.", "embarrassed"),
         s("...", "pleading")
       ]
     },
@@ -12040,36 +12040,36 @@ var init_tutorial_content = __esm(() => {
       id: "q_persona",
       anchor: "settings",
       lines: [
-        s("Ahem anyway, question five! Last one! You'd rather have a devilish, ELDRICH-looking entity named Gabriel instead of me. Where do you change that?", "embarrassed")
+        s("\uD760\uD760 \uC544\uBB34\uD2BC, \uC9C8\uBB38 \uB2E4\uC12F! \uB9C8\uC9C0\uB9C9! \uB098 \uB300\uC2E0 Gabriel\uC774\uB77C\uB294 \uC545\uB9C8\uAC19\uACE0 \uC5D8\uB4DC\uB9AC\uCE58\uD55C \uC874\uC7AC\uAC00 \uB354 \uC88B\uB300. \uC5B4\uB514\uC11C \uBC14\uAFD4?", "embarrassed")
       ],
       options: [
-        { text: "The settings gear, in the Persona box", correct: true },
-        { text: "In agent.md, the notes file" },
-        { text: "In the character card" },
-        { text: "You can't. Mousey is forever" }
+        { text: "\uC124\uC815 \uD1B1\uB2C8, \uD398\uB974\uC18C\uB098 \uC0C1\uC790\uC5D0\uC11C", correct: true },
+        { text: "\uBA54\uBAA8 \uD30C\uC77C agent.md\uC5D0" },
+        { text: "\uCE90\uB9AD\uD130 \uCE74\uB4DC\uC5D0\uC11C" },
+        { text: "\uBABB \uBC14\uAFD4. \uB9C8\uC6B0\uC2DC\uB294 \uC601\uC6D0\uD574" }
       ],
-      why: "...'Mousey is forever' was emotionally correct, though."
+      why: "...\uADF8\uB798\uB3C4 '\uB9C8\uC6B0\uC2DC\uB294 \uC601\uC6D0\uD574'\uB294 \uAC10\uC815\uC801\uC73C\uB860 \uB9DE\uC558\uC5B4."
     },
     {
       kind: "say",
       anchor: "settings",
       lines: [
-        s("There's a more options in settings: an approval modal, speed and memory limits, TPM or RPM limits, and a reasoning effort.", "neutral")
+        s("\uC124\uC815\uC5D4 \uC635\uC158\uC774 \uB354 \uC788\uC5B4: \uC2B9\uC778 \uCC3D, \uC18D\uB3C4\xB7\uBA54\uBAA8\uB9AC \uD55C\uB3C4, TPM/RPM \uD55C\uB3C4, \uCD94\uB860 \uAC15\uB3C4.", "neutral")
       ]
     },
     {
       kind: "say",
       anchor: "expand",
       lines: [
-        s("Feeling cramped? This arrow makes the drawer fullscreen! Esc puts it back. I fit either way.", "happy-2"),
-        s("I'm a mouse.", "happy-2")
+        s("\uC881\uC544? \uC774 \uD654\uC0B4\uD45C\uB85C \uB4DC\uB85C\uC5B4\uB97C \uC804\uCCB4\uD654\uBA74\uC73C\uB85C! Esc \uB204\uB974\uBA74 \uC6D0\uB798\uB300\uB85C. \uB09C \uC5B4\uB290 \uCABD\uC774\uB4E0 \uAD1C\uCC2E\uC544.", "happy-2"),
+        s("\uB09C \uC950\uC57C.", "happy-2")
       ]
     },
     {
       kind: "say",
       lines: [
-        p("She hops onto the desk. The checklist is, at last, fully crossed out.", "soft"),
-        s("That's all! If you're ever lost, just ask me. 'What can you do?', 'Why did that break?', 'Please change the CSS of LumiRealm into SillyTavern' I have access to docs, and explaining things is half my job~", "soft")
+        p("\uADF8\uB140\uAC00 \uCC45\uC0C1 \uC704\uB85C \uD3F4\uC9DD \uC624\uB978\uB2E4. \uCCB4\uD06C\uB9AC\uC2A4\uD2B8\uAC00 \uB4DC\uB514\uC5B4 \uC804\uBD80 \uC9C0\uC6CC\uC84C\uB2E4.", "soft"),
+        s("\uC774\uAC8C \uB2E4\uC57C! \uD5F7\uAC08\uB9AC\uBA74 \uADF8\uB0E5 \uBB3C\uC5B4\uBD10. '\uBB58 \uD560 \uC218 \uC788\uC5B4?', '\uC800\uAC70 \uC65C \uAE68\uC84C\uC5B4?', 'LumiRealm\uC758 CSS\uB97C SillyTavern\uC73C\uB85C \uBC14\uAFD4\uC918' \uB098 docs\uC5D0 \uC811\uADFC\uB418\uACE0, \uC124\uBA85\uD558\uB294 \uAC8C \uB0B4 \uC77C\uC758 \uC808\uBC18\uC774\uC57C~", "soft")
       ]
     }
   ];

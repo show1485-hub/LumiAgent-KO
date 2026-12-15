@@ -2464,7 +2464,7 @@ async function captureUi(input, signal) {
   if (capturing)
     throw new Error("A UI capture is already running.");
   if (document.visibilityState === "hidden")
-    throw new Error("The originating Lumiverse tab is hidden. Bring it into view and retry.");
+    throw new Error("원본 Lumiverse 탭이 숨겨져 있어요. 보이게 한 뒤 다시 시도하세요.");
   capturing = true;
   let renderer;
   try {
@@ -2472,20 +2472,20 @@ async function captureUi(input, signal) {
     signal.throwIfAborted();
     const viewportWidth = Math.round(window.innerWidth), viewportHeight = Math.round(window.innerHeight);
     if (!viewportWidth || !viewportHeight)
-      throw new Error("The originating tab has no visible viewport.");
+      throw new Error("원본 탭에 보이는 뷰포트가 없어요.");
     const maxEdge = input.max_edge ?? 1600;
     if (!Number.isInteger(maxEdge) || maxEdge < 512 || maxEdge > 2048)
       throw new Error("max_edge must be between 512 and 2048.");
     let crop = { x: 0, y: 0, width: viewportWidth, height: viewportHeight };
     if (input.selector) {
       if (input.selector.length > 1000)
-        throw new Error("Capture selector is too long.");
+        throw new Error("캡처 선택자가 너무 길어요.");
       const nodes = document.querySelectorAll(input.selector);
       if (nodes.length !== 1)
         throw new Error(`Capture selector must match one element, found ${nodes.length}.`);
       const node = nodes[0];
       if (node.closest(PRIVATE))
-        throw new Error("This element is excluded from UI captures.");
+        throw new Error("이 요소는 UI 캡처에서 제외돼요.");
       const rect = node.getBoundingClientRect();
       const x = Math.max(0, rect.x), y = Math.max(0, rect.y);
       crop = {
@@ -2495,7 +2495,7 @@ async function captureUi(input, signal) {
         height: Math.min(viewportHeight, rect.bottom) - y
       };
       if (crop.width <= 0 || crop.height <= 0)
-        throw new Error("The selected element is outside the visible viewport. Open it before capturing.");
+        throw new Error("선택한 요소가 보이는 영역 밖이에요. 캡처 전에 열어주세요.");
     }
     const warnings = new Set([
       "Rendered UI snapshot, not native screen pixels. Backdrop blur, embedded frames, video and cross-origin resources may differ or be omitted."
@@ -2517,7 +2517,7 @@ async function captureUi(input, signal) {
         const url = new URL(value, location.href);
         if (url.protocol === "data:" || url.protocol === "blob:" || url.origin === location.origin)
           return false;
-        warnings.add("Cross-origin images or fonts were omitted.");
+        warnings.add("교차 출처 이미지나 폰트는 생략됐어요.");
         return EMPTY_IMAGE;
       },
       filter: (node) => !(node instanceof Element && node.matches("script, iframe, video, audio")),
@@ -2548,7 +2548,7 @@ async function captureUi(input, signal) {
     output.height = Math.max(1, Math.round(crop.height * scale));
     const context = output.getContext("2d");
     if (!context)
-      throw new Error("Canvas rendering is unavailable. Attach a screenshot instead.");
+      throw new Error("캔버스 렌더링을 쓸 수 없어요. 대신 스크린샷을 첨부하세요.");
     context.drawImage(canvas, crop.x * scale, crop.y * scale, crop.width * scale, crop.height * scale, 0, 0, output.width, output.height);
     let data = "";
     for (const quality of [0.9, 0.75, 0.55]) {
@@ -4969,7 +4969,7 @@ function mountRecordPicker(root, options) {
   const render = () => {
     const query = search.value.trim().toLocaleLowerCase();
     visible = items.filter((item) => options.search(item).toLocaleLowerCase().includes(query));
-    status.textContent = visible.length ? "" : query ? "No matches" : "No conversations yet";
+    status.textContent = visible.length ? "" : query ? "일치 없음" : "아직 대화가 없어요";
     virtualizer.clear();
     virtualizer.setCount();
   };
@@ -4978,7 +4978,7 @@ function mountRecordPicker(root, options) {
     render();
   };
   const refresh = () => {
-    feedback.begin("list", { label: "Loading conversations…", position: "center", retry: refresh });
+    feedback.begin("list", { label: "대화 불러오는 중…", position: "center", retry: refresh });
     options.reload();
   };
   return { refresh, setItems(next) {
@@ -7719,7 +7719,7 @@ function uploadFile(file, options) {
           if (id)
             options.onDiscard(id);
         } finally {
-          reject(error ?? new Error("Upload returned an invalid file reference"));
+          reject(error ?? new Error("업로드가 잘못된 파일 참조를 반환했어요"));
         }
       } else
         resolve(id);
@@ -7733,7 +7733,7 @@ function uploadFile(file, options) {
       onBeforeRequest: (request) => {
         const url = new URL(request.getURL(), location.href);
         if (url.origin !== location.origin || !url.pathname.startsWith("/api/v1/spindle-uploads")) {
-          throw new Error("Upload destination must be on this Lumiverse host");
+          throw new Error("업로드 대상은 이 Lumiverse 호스트여야 해요");
         }
         request.getUnderlyingObject().withCredentials = true;
       },
@@ -7742,7 +7742,7 @@ function uploadFile(file, options) {
       onSuccess: () => finish()
     });
     const cancel = () => {
-      upload.abort().then(() => finish(new DOMException("Upload cancelled", "AbortError")), (error) => finish(error));
+      upload.abort().then(() => finish(new DOMException("업로드 취소됨", "AbortError")), (error) => finish(error));
     };
     options.signal?.addEventListener("abort", cancel, { once: true });
     if (options.signal?.aborted)
@@ -7774,7 +7774,7 @@ class WorkspaceUploads {
     for (const controller of this.active)
       controller.abort();
     for (const id of this.pending.keys())
-      this.complete(id, "Upload interrupted: view closed");
+      this.complete(id, "업로드 중단: 창이 닫힘");
   }
   async upload(file, path, onProgress, signal) {
     const controller = new AbortController;
@@ -7791,11 +7791,11 @@ class WorkspaceUploads {
       });
       if (controller.signal.aborted) {
         this.send({ type: "ws_upload_discard", uploadId });
-        throw new DOMException("Upload cancelled", "AbortError");
+        throw new DOMException("업로드 취소됨", "AbortError");
       }
       const transferId = createUuid();
       await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => this.complete(transferId, "Saving the upload timed out. Check the workspace before retrying."), 30 * 60000);
+        const timer = setTimeout(() => this.complete(transferId, "업로드 저장 시간 초과. 다시 시도하기 전에 워크스페이스를 확인하세요."), 30 * 60000);
         this.pending.set(transferId, {
           resolve: () => {
             clearTimeout(timer);
@@ -11065,8 +11065,8 @@ function mountAssistantProgress(reasoning, showWaiting) {
     const elapsed = activity.reasoningMs + (activity.thinkingSince === undefined ? 0 : Math.max(0, now - activity.thinkingSince));
     const waiting = active && activity.phase !== "tools" && silence >= 30000;
     reasoning.root.classList.toggle("is-thinking", thinking && !waiting);
-    reasoning.setLabel(waiting && thinking ? `Waiting for model · ${duration(silence)}` : thinking ? `Thinking for ${duration(elapsed)}` : elapsed > 0 ? `Thought for ${duration(elapsed)}` : "Reasoning");
-    summary.title = active ? `Last update ${duration(silence)} ago` : "Reasoning and tool history";
+    reasoning.setLabel(waiting && thinking ? `Waiting for model · ${duration(silence)}` : thinking ? `Thinking for ${duration(elapsed)}` : elapsed > 0 ? `Thought for ${duration(elapsed)}` : "추론");
+    summary.title = active ? `Last update ${duration(silence)} ago` : "추론 및 도구 기록";
     showWaiting?.(activity.phase === "waiting" ? `Waiting for model${silence >= 1000 ? ` · ${duration(silence)}` : "…"}` : waiting && !thinking ? `Waiting for model · ${duration(silence)}` : null);
   };
   onDispose(summary, stop);
@@ -11122,7 +11122,7 @@ function createActivitySummary(options = {}) {
   const body = document.createElement("div");
   body.className = "la-activity-scroll";
   body.tabIndex = 0;
-  body.setAttribute("aria-label", options.label ?? "Tool activity");
+  body.setAttribute("aria-label", options.label ?? "도구 활동");
   body.hidden = !!options.load;
   const status = document.createElement("div");
   status.className = "la-activity-status";
@@ -11138,7 +11138,7 @@ function createActivitySummary(options = {}) {
   const refreshLabel = () => {
     const running = active ? steps.find((step) => step.state === "running") : undefined, errors = steps.some((step) => step.state === "error");
     root.dataset.state = running ? "running" : errors ? "error" : "done";
-    label.textContent = customLabel ?? running?.title ?? "Activity";
+    label.textContent = customLabel ?? running?.title ?? "활동";
     count.textContent = options.label ? "" : `${total} ${total === 1 ? "step" : "steps"}`;
   };
   const mount = () => {
@@ -11231,7 +11231,7 @@ function createActivitySummary(options = {}) {
       body.hidden = !virtualizer || steps.length === 0;
       status.textContent = error.message;
       const retry = document.createElement("button");
-      retry.textContent = "Retry";
+      retry.textContent = "다시 시도";
       retry.onclick = () => void load(at, callId);
       status.append(retry);
     } finally {
@@ -12662,96 +12662,54 @@ function isShortField(before, after) {
 
 // src/ui/loading.ts
 var WORDS = [
-  "Accomplishing",
-  "Actioning",
-  "Actualizing",
-  "Baking",
-  "Booping",
-  "Brewing",
-  "Calculating",
-  "Cerebrating",
-  "Channelling",
-  "Churning",
-  "Clauding",
-  "Coalescing",
-  "Cogitating",
-  "Combobulating",
-  "Computing",
-  "Concocting",
-  "Conjuring",
-  "Considering",
-  "Contemplating",
-  "Cooking",
-  "Crafting",
-  "Creating",
-  "Crunching",
-  "Deciphering",
-  "Deliberating",
-  "Determining",
-  "Discombobulating",
-  "Divining",
-  "Doing",
-  "Effecting",
-  "Elucidating",
-  "Enchanting",
-  "Envisioning",
-  "Finagling",
-  "Flibbertigibbeting",
-  "Forging",
-  "Forming",
-  "Frolicking",
-  "Generating",
-  "Germinating",
-  "Hatching",
-  "Herding",
-  "Honking",
-  "Hustling",
-  "Ideating",
-  "Imagining",
-  "Incubating",
-  "Inferring",
-  "Jiving",
-  "Manifesting",
-  "Marinating",
-  "Meandering",
-  "Moseying",
-  "Mulling",
-  "Mustering",
-  "Musing",
-  "Noodling",
-  "Percolating",
-  "Perusing",
-  "Philosophising",
-  "Pondering",
-  "Pontificating",
-  "Processing",
-  "Puttering",
-  "Puzzling",
-  "Reticulating",
-  "Ruminating",
-  "Scheming",
-  "Schlepping",
-  "Shimmying",
-  "Shucking",
-  "Simmering",
-  "Smooshing",
-  "Spelunking",
-  "Spinning",
-  "Stewing",
-  "Sussing",
-  "Synthesizing",
-  "Thinking",
-  "Tinkering",
-  "Transmuting",
-  "Unfurling",
-  "Unravelling",
-  "Vibing",
-  "Wandering",
-  "Whirring",
-  "Wibbling",
-  "Wizarding",
-  "Working",
-  "Wrangling"
+  "궁리하는 중",
+  "굽는 중",
+  "끓이는 중",
+  "빚는 중",
+  "달이는 중",
+  "우려내는 중",
+  "계산하는 중",
+  "생각하는 중",
+  "고민하는 중",
+  "조물조물",
+  "주무르는 중",
+  "반죽하는 중",
+  "소환하는 중",
+  "꿈꾸는 중",
+  "그리는 중",
+  "엮는 중",
+  "짓는 중",
+  "만드는 중",
+  "빚어내는 중",
+  "뚝딱이는 중",
+  "요리하는 중",
+  "연산하는 중",
+  "숙성하는 중",
+  "발효하는 중",
+  "조립하는 중",
+  "매만지는 중",
+  "다듬는 중",
+  "엿보는 중",
+  "뚫어보는 중",
+  "탐구하는 중",
+  "헤아리는 중",
+  "두드리는 중",
+  "부화시키는 중",
+  "휘젓는 중",
+  "빙글빙글",
+  "꼬물꼬물",
+  "영차영차",
+  "모으는 중",
+  "자아내는 중",
+  "풀어내는 중",
+  "짜내는 중",
+  "만지작거리는 중",
+  "뒹굴뒹굴",
+  "흥얼거리는 중",
+  "부리는 중",
+  "마법 거는 중",
+  "뜸 들이는 중",
+  "굴리는 중"
 ];
 var SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 var SCRAMBLE_MS = 480;
@@ -12938,135 +12896,135 @@ function describeToolActivity(name, args) {
   switch (name) {
     case "workspace": {
       const action = s("action") ?? "inspect";
-      const verb = { read: "Reading", list: "Listing", write: "Writing", edit: "Editing", copy: "Copying", move: "Moving", unzip: "Extracting", zip: "Archiving", delete: "Deleting", mkdir: "Creating folder" }[action] ?? "Inspecting";
+      const verb = { read: "읽기", list: "목록", write: "쓰기", edit: "편집", copy: "복사", move: "이동", unzip: "압축 해제", zip: "압축", delete: "삭제", mkdir: "폴더 생성" }[action] ?? "점검";
       return { kind: ["write", "edit", "move", "delete", "mkdir", "unzip"].includes(action) ? "write" : "read", verb, target: s("path") ?? s("from") ?? "workspace" };
     }
     case "inspect_theme":
-      return { kind: "read", verb: "Inspecting", target: s("query") ?? s("selector") ?? s("component") ?? "theme" };
+      return { kind: "read", verb: "점검", target: s("query") ?? s("selector") ?? s("component") ?? "theme" };
     case "edit_theme":
-      return { kind: "write", verb: args["validate_only"] ? "Validating" : "Updating", target: "theme" };
+      return { kind: "write", verb: args["validate_only"] ? "검증" : "업데이트", target: "theme" };
     case "capture_ui":
-      return { kind: "read", verb: "Capturing", target: "current interface" };
+      return { kind: "read", verb: "캡처", target: "현재 화면" };
     case "read":
-      return { kind: "read", verb: "Reading", target: describePath(s("path")) };
+      return { kind: "read", verb: "읽기", target: describePath(s("path")) };
     case "inspect":
-      return { kind: "read", verb: "Inspecting", target: describePath(s("path")) };
+      return { kind: "read", verb: "점검", target: describePath(s("path")) };
     case "list":
-      return { kind: "read", verb: "Listing", target: describePathContainer(s("path") ?? "") ?? describePath(s("path")) };
+      return { kind: "read", verb: "목록", target: describePathContainer(s("path") ?? "") ?? describePath(s("path")) };
     case "grep": {
       const p = s("pattern");
-      return { kind: "search", verb: "Searching", target: p ? `for ${JSON.stringify(truncate(p, 40))}` : "the card" };
+      return { kind: "search", verb: "검색", target: p ? `for ${JSON.stringify(truncate(p, 40))}` : "카드" };
     }
     case "edit":
-      return { kind: "write", verb: "Editing", target: describePath(s("path")) };
+      return { kind: "write", verb: "편집", target: describePath(s("path")) };
     case "rewrite":
-      return { kind: "write", verb: "Rewriting", target: describePath(s("path")) };
+      return { kind: "write", verb: "재작성", target: describePath(s("path")) };
     case "set":
-      return { kind: "write", verb: "Setting", target: describePath(s("path")) };
+      return { kind: "write", verb: "설정", target: describePath(s("path")) };
     case "list_characters":
-      return { kind: "read", verb: "Listing", target: "characters" };
+      return { kind: "read", verb: "목록", target: "캐릭터" };
     case "list_connections":
-      return { kind: "read", verb: "Listing", target: "connections" };
+      return { kind: "read", verb: "목록", target: "연결" };
     case "inspect_council":
-      return { kind: "read", verb: "Inspecting", target: `Council ${s("section") ?? "settings"}` };
+      return { kind: "read", verb: "점검", target: `Council ${s("section") ?? "settings"}` };
     case "inspect_dlc":
-      return { kind: "read", verb: "Inspecting", target: `DLC ${s("category") ?? "catalog"}` };
+      return { kind: "read", verb: "점검", target: `DLC ${s("category") ?? "catalog"}` };
     case "list_memory_vaults":
-      return { kind: "read", verb: "Listing", target: "memory vaults" };
+      return { kind: "read", verb: "목록", target: "메모리 보관함" };
     case "read_memory_vault":
-      return { kind: "read", verb: "Reading", target: `memory vault ${s("section") ?? "summary"}` };
+      return { kind: "read", verb: "읽기", target: `memory vault ${s("section") ?? "summary"}` };
     case "create_memory_vault":
-      return { kind: "create", verb: "Creating", target: `memory vault ${s("name") ?? ""}` };
+      return { kind: "create", verb: "생성", target: `memory vault ${s("name") ?? ""}` };
     case "rename_memory_vault":
-      return { kind: "write", verb: "Renaming", target: `memory vault to ${s("name") ?? ""}` };
+      return { kind: "write", verb: "이름 변경", target: `memory vault to ${s("name") ?? ""}` };
     case "list_memory_links":
-      return { kind: "read", verb: "Listing", target: "memory links" };
+      return { kind: "read", verb: "목록", target: "메모리 링크" };
     case "attach_memory_link":
-      return { kind: "create", verb: "Attaching", target: s("vault_id") ? "memory vault" : "chat memories" };
+      return { kind: "create", verb: "연결", target: s("vault_id") ? "memory vault" : "채팅 메모리" };
     case "set_memory_link_enabled":
-      return { kind: "write", verb: args["enabled"] === true ? "Enabling" : "Disabling", target: "memory link" };
+      return { kind: "write", verb: args["enabled"] === true ? "활성화" : "비활성화", target: "memory link" };
     case "survey_cjk":
-      return { kind: "search", verb: "Surveying", target: "CJK runs across the card" };
+      return { kind: "search", verb: "조사", target: "CJK runs across the card" };
     case "audit_card_coverage": {
       const lang = s("source_lang") ?? "cjk";
-      return { kind: "search", verb: "Auditing", target: `${lang} coverage` };
+      return { kind: "search", verb: "점검", target: `${lang} coverage` };
     }
     case "update_character":
-      return { kind: "write", verb: "Updating", target: `character (${Object.keys(args["patch"] ?? {}).join(", ")})` };
+      return { kind: "write", verb: "업데이트", target: `character (${Object.keys(args["patch"] ?? {}).join(", ")})` };
     case "update_regex_script":
-      return { kind: "write", verb: "Updating", target: `regex ${shortId(s("script_id") ?? "?")} metadata` };
+      return { kind: "write", verb: "업데이트", target: `regex ${shortId(s("script_id") ?? "?")} metadata` };
     case "update_world_book_entry": {
       const many = Array.isArray(args["entry_ids"]) ? args["entry_ids"].length : 0;
       const target = s("entry_id") ? `world book entry ${shortId(s("entry_id"))} metadata` : many > 0 ? `${many} world book ${many === 1 ? "entry" : "entries"}` : s("book_id") ? `entries in world book ${shortId(s("book_id"))}` : "world book entries";
-      return { kind: "write", verb: "Updating", target };
+      return { kind: "write", verb: "업데이트", target };
     }
     case "create":
-      return { kind: "create", verb: "Creating", target: describePath(s("path")) };
+      return { kind: "create", verb: "생성", target: describePath(s("path")) };
     case "delete":
-      return { kind: "delete", verb: "Deleting", target: describePath(s("path")) };
+      return { kind: "delete", verb: "삭제", target: describePath(s("path")) };
     case "apply_glossary": {
       const e = args["entries"] ?? {};
       const dry = args["dry_run"] === true;
-      return { kind: dry ? "search" : "write", verb: dry ? "Dry-running" : "Applying", target: `glossary (${Object.keys(e).length} entries)` };
+      return { kind: dry ? "search" : "write", verb: dry ? "시험 실행" : "적용", target: `glossary (${Object.keys(e).length} entries)` };
     }
     case "test_regex":
-      return { kind: "test", verb: "Testing", target: "regex pattern" };
+      return { kind: "test", verb: "테스트", target: "regex 패턴" };
     case "count_cjk_chars":
-      return { kind: "read", verb: "Counting", target: "CJK chars" };
+      return { kind: "read", verb: "세기", target: "CJK 글자" };
     case "list_external": {
       const sid = s("surface_id");
-      return { kind: "read", verb: "Listing", target: sid ? `${humanizeSurfaceId(sid)} items` : "external items" };
+      return { kind: "read", verb: "목록", target: sid ? `${humanizeSurfaceId(sid)} items` : "외부 항목" };
     }
     case "read_external":
-      return { kind: "read", verb: "Reading", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
+      return { kind: "read", verb: "읽기", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
     case "edit_external":
-      return { kind: "write", verb: "Editing", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
+      return { kind: "write", verb: "편집", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
     case "update_external":
-      return { kind: "write", verb: "Updating", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
+      return { kind: "write", verb: "업데이트", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
     case "grep_external": {
       const p = s("pattern");
       const sid = humanizeSurfaceId(s("surface_id"));
-      return { kind: "search", verb: "Searching", target: p ? `${sid} for ${JSON.stringify(truncate(p, 30))}` : sid };
+      return { kind: "search", verb: "검색", target: p ? `${sid} for ${JSON.stringify(truncate(p, 30))}` : sid };
     }
     case "list_session_edits": {
       const sc = s("scope") ?? "current_message";
-      return { kind: "read", verb: "Listing", target: `edits (${sc.replace(/_/g, " ")})` };
+      return { kind: "read", verb: "목록", target: `edits (${sc.replace(/_/g, " ")})` };
     }
     case "revert_session_edits": {
       const ids = Array.isArray(args["edit_ids"]) ? args["edit_ids"].length : 0;
-      return { kind: "write", verb: "Reverting", target: ids === 1 ? "1 edit" : `${ids} edits` };
+      return { kind: "write", verb: "되돌리기", target: ids === 1 ? "1 edit" : `${ids} edits` };
     }
     case "squash_session_edits":
-      return { kind: "write", verb: "Squashing", target: "session edits" };
+      return { kind: "write", verb: "병합", target: "세션 수정" };
     case "todo_write": {
       const todos = Array.isArray(args["todos"]) ? args["todos"] : [];
       const active = todos.find((t) => t && t.status === "in_progress");
       if (active)
-        return { kind: "write", verb: "Working on", target: active.activeForm };
-      return { kind: "write", verb: "Updating", target: `todos (${todos.length})` };
+        return { kind: "write", verb: "작업 중", target: active.activeForm };
+      return { kind: "write", verb: "업데이트", target: `todos (${todos.length})` };
     }
     case "finish":
-      return { kind: "finish", verb: "Marking", target: "task complete" };
+      return { kind: "finish", verb: "표시", target: "작업 완료" };
     case "custom_tool_run": {
       const named = s("name");
       if (named)
-        return { kind: "read", verb: "Running", target: `recipe '${named}'` };
+        return { kind: "read", verb: "실행", target: `recipe '${named}'` };
       const steps = Array.isArray(args["steps"]) ? args["steps"] : [];
       const calls = steps.map((st) => typeof st?.call === "string" ? st.call : null).filter((c) => c !== null);
       if (calls.length === 0)
-        return { kind: "read", verb: "Chaining", target: "(empty pipe)" };
+        return { kind: "read", verb: "체인 실행", target: "(빈 파이프)" };
       const shown = calls.length <= 4 ? calls.join(" → ") : `${calls.slice(0, 3).join(" → ")} → … (${calls.length} steps)`;
-      return { kind: "read", verb: "Chaining", target: shown };
+      return { kind: "read", verb: "체인 실행", target: shown };
     }
     case "delegate": {
       const agent = s("agent") ?? "worker";
       const task = s("task") ?? "";
-      return { kind: agent === "explore" ? "search" : "write", verb: "Delegating to", target: `${agent}: ${truncate(task.replace(/\s+/g, " "), 60)}` };
+      return { kind: agent === "explore" ? "search" : "write", verb: "위임 →", target: `${agent}: ${truncate(task.replace(/\s+/g, " "), 60)}` };
     }
     case "remember_note":
-      return { kind: "write", verb: "Noting", target: truncate(s("text") ?? "a fact", 50) };
+      return { kind: "write", verb: "메모", target: truncate(s("text") ?? "a fact", 50) };
     default:
-      return { kind: "read", verb: "Calling", target: name };
+      return { kind: "read", verb: "호출", target: name };
   }
 }
 function subcallMark(ok) {
@@ -13084,7 +13042,7 @@ function updateSubagentPanel(target, subcalls) {
   panel.replaceChildren();
   const running = subcalls.filter((c) => c.ok === undefined).length;
   const failed = subcalls.filter((c) => c.ok === false).length;
-  const head = el2("div", "la-subagent-head", subcalls.length === 0 ? "Subagent starting..." : `Subagent: ${subcalls.length} tool call${subcalls.length === 1 ? "" : "s"}${running > 0 ? `, ${running} running` : ""}${failed > 0 ? `, ${failed} failed` : ""}`);
+  const head = el2("div", "la-subagent-head", subcalls.length === 0 ? "서브에이전트 시작 중..." : `Subagent: ${subcalls.length} tool call${subcalls.length === 1 ? "" : "s"}${running > 0 ? `, ${running} running` : ""}${failed > 0 ? `, ${failed} failed` : ""}`);
   panel.appendChild(head);
   if (subcalls.length === 0)
     return;
@@ -13147,7 +13105,7 @@ function buildToolCard(callId, name, args, deps, subcalls) {
   activity.append(verbSpan, targetSpan);
   const sensBadge = el2("span", "la-tool-sens");
   sensBadge.style.display = "none";
-  const freeBtn = el2("button", "la-tool-free-btn", "Forget result");
+  const freeBtn = el2("button", "la-tool-free-btn", "결과 잊기");
   freeBtn.type = "button";
   freeBtn.dataset.canFree = String(!!deps?.onFreeToolResult);
   freeBtn.hidden = !deps?.onFreeToolResult;
@@ -13160,7 +13118,7 @@ function buildToolCard(callId, name, args, deps, subcalls) {
       confirmTimer = null;
     }
     freeBtn.classList.remove("is-confirming");
-    freeBtn.textContent = "Forget result";
+    freeBtn.textContent = "결과 잊기";
   };
   freeBtn.addEventListener("click", (ev) => {
     ev.stopPropagation();
@@ -13177,7 +13135,7 @@ function buildToolCard(callId, name, args, deps, subcalls) {
       return;
     }
     freeBtn.classList.add("is-confirming");
-    freeBtn.textContent = "Confirm?";
+    freeBtn.textContent = "확인?";
     confirmTimer = setTimeout(resetConfirm, 4000);
   });
   head.append(caret, spinner, activity, sensBadge, freeBtn);
@@ -13249,11 +13207,11 @@ function buildEditRow(entry, deps) {
   if (entry.reverted)
     head.appendChild(el2("span", "la-edit-row-stat", "· reverted"));
   const actions = el2("div", "la-edit-row-actions");
-  const fullBtn = el2("button", "la-btn la-btn-mini la-btn-ghost", "Open full diff");
+  const fullBtn = el2("button", "la-btn la-btn-mini la-btn-ghost", "전체 diff 열기");
   fullBtn.addEventListener("click", () => deps.onOpenDiffModal(entry.id));
   actions.appendChild(fullBtn);
   if (canRevertEdit(entry)) {
-    const revertBtn = el2("button", "la-btn la-btn-mini la-btn-danger", "Revert");
+    const revertBtn = el2("button", "la-btn la-btn-mini la-btn-danger", "되돌리기");
     revertBtn.addEventListener("click", async () => {
       revertBtn.disabled = true;
       revertBtn.textContent = "Reverting…";
@@ -13261,7 +13219,7 @@ function buildEditRow(entry, deps) {
         await deps.onRevertEdit(entry.id);
       } catch (err) {
         revertBtn.disabled = false;
-        revertBtn.textContent = "Revert";
+        revertBtn.textContent = "되돌리기";
       }
     });
     actions.appendChild(revertBtn);
@@ -13277,9 +13235,9 @@ function buildEditRow(entry, deps) {
       diffWrap.appendChild(renderUnifiedDiff(r.before, r.after, 2));
     }
   } else if (r.op === "create") {
-    diffWrap.textContent = "Created. Open full diff to inspect.";
+    diffWrap.textContent = "생성됨. 전체 diff에서 확인하세요.";
   } else {
-    diffWrap.textContent = "Deleted. Open full diff to inspect or revert.";
+    diffWrap.textContent = "삭제됨. 전체 diff에서 확인하거나 되돌리세요.";
   }
   row.appendChild(diffWrap);
   return row;
@@ -13289,12 +13247,12 @@ function buildEditsCard(parentMsg, deps) {
   const head = el2("summary", "la-edits-head");
   const indicator = el2("span", "la-activity-indicator");
   indicator.setAttribute("aria-hidden", "true");
-  const title = el2("span", "la-activity-label", "Edits");
+  const title = el2("span", "la-activity-label", "수정");
   const count = el2("span", "la-activity-count");
   const caret = el2("span", "la-activity-chevron");
   caret.innerHTML = ICON_CHEVRON_DOWN;
   const actions = el2("div", "la-edits-actions");
-  const revertAllBtn = el2("button", "la-btn la-btn-mini la-btn-danger", "Revert all");
+  const revertAllBtn = el2("button", "la-btn la-btn-mini la-btn-danger", "모두 되돌리기");
   revertAllBtn.style.display = "none";
   revertAllBtn.addEventListener("click", async (ev) => {
     ev.stopPropagation();
@@ -13311,9 +13269,9 @@ function buildEditsCard(parentMsg, deps) {
           await deps.onRevertEdit(id);
     } catch {}
     revertAllBtn.disabled = false;
-    revertAllBtn.textContent = "Revert all";
+    revertAllBtn.textContent = "모두 되돌리기";
   });
-  const allBtn = el2("button", "la-btn la-btn-mini", "Workshop");
+  const allBtn = el2("button", "la-btn la-btn-mini", "작업실");
   allBtn.addEventListener("click", (ev) => {
     ev.stopPropagation();
     deps.onOpenDiffModal(undefined);
@@ -13392,8 +13350,8 @@ function renderUserMessage(msg, deps) {
       const actions = el2("div", "la-msg-actions");
       const forkBtn = el2("button", "la-msg-action-btn la-msg-action-btn-icon");
       forkBtn.innerHTML = ICON_FORK;
-      forkBtn.setAttribute("aria-label", "Fork into new session");
-      forkBtn.title = "Fork from here into a new session";
+      forkBtn.setAttribute("aria-label", "새 세션으로 분기");
+      forkBtn.title = "여기서 새 세션으로 분기";
       forkBtn.addEventListener("click", () => deps.onForkMessage(msg.id));
       actions.appendChild(forkBtn);
       wrap.appendChild(actions);
@@ -13405,8 +13363,8 @@ function renderUserMessage(msg, deps) {
     if (deps?.onEditUserMessage && !msg.preview?.truncated) {
       const editBtn = el2("button", "la-msg-action-btn la-msg-action-btn-icon");
       editBtn.innerHTML = ICON_EDIT;
-      editBtn.setAttribute("aria-label", "Edit message");
-      editBtn.title = "Edit message";
+      editBtn.setAttribute("aria-label", "메시지 수정");
+      editBtn.title = "메시지 수정";
       editBtn.addEventListener("click", async () => {
         deps.onEditingChange?.(msg.id);
         try {
@@ -13431,16 +13389,16 @@ function renderUserMessage(msg, deps) {
     if (deps?.onForkMessage) {
       const forkBtn = el2("button", "la-msg-action-btn la-msg-action-btn-icon");
       forkBtn.innerHTML = ICON_FORK;
-      forkBtn.setAttribute("aria-label", "Fork into new session");
-      forkBtn.title = "Fork from here into a new session";
+      forkBtn.setAttribute("aria-label", "새 세션으로 분기");
+      forkBtn.title = "여기서 새 세션으로 분기";
       forkBtn.addEventListener("click", () => deps.onForkMessage(msg.id));
       actions.appendChild(forkBtn);
     }
     if (deps?.onDeleteMessage) {
       const delBtn = el2("button", "la-msg-action-btn la-msg-action-btn-icon la-msg-action-btn-danger");
       delBtn.innerHTML = ICON_TRASH;
-      delBtn.setAttribute("aria-label", "Delete message");
-      delBtn.title = "Delete this message";
+      delBtn.setAttribute("aria-label", "메시지 삭제");
+      delBtn.title = "이 메시지 삭제";
       delBtn.addEventListener("click", async () => {
         await deps.onDeleteMessage(msg.id, "keep");
       });
@@ -13469,8 +13427,8 @@ function enterEditMode(bubble, current) {
       }
     };
     const actions = el2("div", "la-msg-edit-actions");
-    const cancelBtn = el2("button", "la-btn la-btn-mini la-btn-ghost", "Cancel");
-    const saveBtn = el2("button", "la-btn la-btn-mini la-btn-primary", "Save and resubmit");
+    const cancelBtn = el2("button", "la-btn la-btn-mini la-btn-ghost", "취소");
+    const saveBtn = el2("button", "la-btn la-btn-mini la-btn-primary", "저장하고 다시 보내기");
     actions.append(cancelBtn, saveBtn);
     bubble.append(ta, actions);
     ta.focus();
@@ -13524,7 +13482,7 @@ function hydrateToolCard(card, source, blockIndex) {
   });
 }
 function timelineStep(block, index, reveal, source) {
-  return { id: block.type === "tool" ? block.call_id : `reasoning-${index}`, title: "Reasoning", state: "done", render: () => {
+  return { id: block.type === "tool" ? block.call_id : `reasoning-${index}`, title: "추론", state: "done", render: () => {
     if (block.type === "tool") {
       const description = describeToolActivity(block.name, block.args);
       const link = el2("button", "la-reasoning-tool", `${description.verb} ${description.target}`);
@@ -13546,7 +13504,7 @@ function isCompactionMessage(message) {
   return message.compaction === true || message.blocks.some(isCompactionPlaceholder);
 }
 function compactionStatus(status) {
-  return el2("div", "la-compaction-status", status === "streaming" ? "Compacting context…" : "Context compaction");
+  return el2("div", "la-compaction-status", status === "streaming" ? "Compacting context…" : "컨텍스트 압축");
 }
 function renderStaticAssistant(msg, deps, allEdits) {
   const lookup = (id) => allEdits instanceof Map ? allEdits.get(id) : allEdits.find((e) => e.id === id);
@@ -13565,7 +13523,7 @@ function renderStaticAssistant(msg, deps, allEdits) {
       card.classList.add(block.is_error ? "is-error" : "is-done");
       const result = card.querySelector(".la-tool-body-result pre");
       if (result)
-        result.textContent = block.result ?? (msg.status === "streaming" ? "Waiting for result" : "No result received");
+        result.textContent = block.result ?? (msg.status === "streaming" ? "결과 기다리는 중" : "결과를 받지 못함");
       applyToolCardFreed(card, block.freed);
       if (source)
         hydrateToolCard(card, source, blockIndex);
@@ -13576,7 +13534,7 @@ function renderStaticAssistant(msg, deps, allEdits) {
     const page = await source.activity("tools", start, callId);
     return { ...page, steps: page.items.flatMap((item) => item.block.type === "tool" ? [makeStep(item.block, item.blockIndex)] : []) };
   } } : {});
-  const reasoning = createActivitySummary({ label: "Reasoning", className: "la-reasoning-summary", ...source ? { load: async (start) => {
+  const reasoning = createActivitySummary({ label: "추론", className: "la-reasoning-summary", ...source ? { load: async (start) => {
     const page = await source.activity("timeline", start);
     return { ...page, steps: page.items.map((item) => timelineStep(item.block, item.blockIndex, activity.reveal, source)) };
   } } : {} });
@@ -13640,8 +13598,8 @@ function renderStaticAssistant(msg, deps, allEdits) {
     const actions = el2("div", "la-msg-actions la-msg-actions-right");
     const forkBtn = el2("button", "la-msg-action-btn la-msg-action-btn-icon");
     forkBtn.innerHTML = ICON_FORK;
-    forkBtn.setAttribute("aria-label", "Fork into new session");
-    forkBtn.title = "Fork from here into a new session";
+    forkBtn.setAttribute("aria-label", "새 세션으로 분기");
+    forkBtn.title = "여기서 새 세션으로 분기";
     forkBtn.addEventListener("click", () => deps.onForkMessage(msg.id));
     actions.appendChild(forkBtn);
     wrap.appendChild(actions);
@@ -13652,8 +13610,8 @@ function renderStaticAssistant(msg, deps, allEdits) {
     if (deps.onRegenerateAssistant) {
       const regenBtn = el2("button", "la-msg-action-btn la-msg-action-btn-icon");
       regenBtn.innerHTML = ICON_RETRY;
-      regenBtn.setAttribute("aria-label", "Regenerate response");
-      regenBtn.title = "Regenerate";
+      regenBtn.setAttribute("aria-label", "응답 재생성");
+      regenBtn.title = "재생성";
       regenBtn.addEventListener("click", async () => {
         const liveEdits = deps.liveEditsForAssistantMessage?.(msg.id) ?? 0;
         let action = "keep";
@@ -13670,16 +13628,16 @@ function renderStaticAssistant(msg, deps, allEdits) {
     if (deps.onForkMessage) {
       const forkBtn = el2("button", "la-msg-action-btn la-msg-action-btn-icon");
       forkBtn.innerHTML = ICON_FORK;
-      forkBtn.setAttribute("aria-label", "Fork into new session");
-      forkBtn.title = "Fork from here into a new session";
+      forkBtn.setAttribute("aria-label", "새 세션으로 분기");
+      forkBtn.title = "여기서 새 세션으로 분기";
       forkBtn.addEventListener("click", () => deps.onForkMessage(msg.id));
       actions.appendChild(forkBtn);
     }
     if (deps.onDeleteMessage) {
       const delBtn = el2("button", "la-msg-action-btn la-msg-action-btn-icon la-msg-action-btn-danger");
       delBtn.innerHTML = ICON_TRASH;
-      delBtn.setAttribute("aria-label", "Delete message");
-      delBtn.title = "Delete this message";
+      delBtn.setAttribute("aria-label", "메시지 삭제");
+      delBtn.title = "이 메시지 삭제";
       delBtn.addEventListener("click", async () => {
         const liveEdits = deps.liveEditsForAssistantMessage?.(msg.id) ?? 0;
         let action = "keep";
@@ -13734,12 +13692,12 @@ function createStreamingAssistant(deps, source, compaction = false) {
       card.classList.toggle("is-running", block.result === undefined);
       const pre = card.querySelector(".la-tool-body-result pre");
       if (pre)
-        pre.textContent = block.result ?? "Waiting for result";
+        pre.textContent = block.result ?? "결과 기다리는 중";
       hydrateToolCard(card, source, blockIndex);
       return card;
     } }]) };
   } } : {});
-  const reasoning = createActivitySummary({ label: "Reasoning", className: "la-reasoning-summary", ...source ? { load: async (start) => {
+  const reasoning = createActivitySummary({ label: "추론", className: "la-reasoning-summary", ...source ? { load: async (start) => {
     const page = await source.activity("timeline", start);
     return { ...page, steps: page.items.map((item) => timelineStep(item.block, item.blockIndex, activity.reveal, source)) };
   } } : {} });
@@ -13822,7 +13780,7 @@ function createStreamingAssistant(deps, source, compaction = false) {
       if (!liveReasoning) {
         const record = { id: `live-reasoning-${reasoningSequence++}`, content: "" };
         liveReasoning = record;
-        reasoning.add({ id: record.id, title: "Reasoning", state: "done", render() {
+        reasoning.add({ id: record.id, title: "추론", state: "done", render() {
           const text = el2("div", "la-reasoning-text");
           text.append(renderMarkdown(record.content));
           return text;
@@ -13921,7 +13879,7 @@ function createStreamingAssistant(deps, source, compaction = false) {
       responseStatus = status;
       setLoading(status === "streaming");
       if (compactionLabel)
-        compactionLabel.textContent = status === "streaming" ? "Compacting context…" : "Context compaction";
+        compactionLabel.textContent = status === "streaming" ? "Compacting context…" : "컨텍스트 압축";
       if (status !== "streaming")
         delete wrap.dataset.liveMessage;
       if (status !== "streaming") {
@@ -14021,7 +13979,7 @@ function mountCombo(root) {
   const search = document.createElement("input");
   search.className = "la-combo-search";
   search.type = "text";
-  search.placeholder = "Search...";
+  search.placeholder = "검색...";
   const list = el3("div", "la-combo-list");
   pop.append(search, list);
   root.append(trigger, pop);
@@ -14037,7 +13995,7 @@ function mountCombo(root) {
     list.innerHTML = "";
     rowEls = [];
     if (filtered.length === 0) {
-      list.appendChild(el3("div", "la-combo-empty", q ? "No matches" : "No items"));
+      list.appendChild(el3("div", "la-combo-empty", q ? "일치 없음" : "항목 없음"));
       activeIndex = -1;
       return;
     }
@@ -14195,26 +14153,26 @@ function mountCombo(root) {
 
 // src/ui/diff-modal.ts
 var SURFACE_LABELS = {
-  variable: "Variables",
-  active_persona: "Active persona",
-  agent_macro: "Macros",
-  character_field: "Character",
-  alternate_greeting: "Alternate greetings",
-  alternate_field_variant: "Alternate field variants",
-  world_book_entry: "World book",
-  world_book: "World books",
-  regex_script: "Regex scripts",
-  extension: "Extensions",
-  persona_field: "Personas",
-  persona_addon: "Persona add-ons",
-  chat_message: "Chat messages",
-  preset_block: "Preset blocks",
-  preset: "Presets",
-  persona: "Personas",
-  global_addon: "Global add-ons",
-  memory_vault: "Memory vaults",
-  memory_link: "Memory links",
-  external: "Other changes"
+  variable: "변수",
+  active_persona: "활성 페르소나",
+  agent_macro: "매크로",
+  character_field: "캐릭터",
+  alternate_greeting: "대체 인사말",
+  alternate_field_variant: "대체 필드 변형",
+  world_book_entry: "월드북",
+  world_book: "월드북",
+  regex_script: "regex 스크립트",
+  extension: "확장",
+  persona_field: "페르소나",
+  persona_addon: "페르소나 애드온",
+  chat_message: "채팅 메시지",
+  preset_block: "프리셋 블록",
+  preset: "프리셋",
+  persona: "페르소나",
+  global_addon: "전역 애드온",
+  memory_vault: "메모리 보관함",
+  memory_link: "메모리 링크",
+  external: "기타 변경"
 };
 var SURFACE_ORDER = ["agent_macro", "variable", "active_persona", "character_field", "alternate_greeting", "alternate_field_variant", "world_book_entry", "world_book", "regex_script", "extension", "persona_field", "persona_addon", "chat_message", "preset_block", "preset", "persona", "global_addon", "memory_vault", "memory_link", "external"];
 var MOBILE_BREAKPOINT_PX = 720;
@@ -14234,19 +14192,19 @@ function isLumiverseKind(k) {
   return k !== "character";
 }
 var LUMI_CATEGORY = {
-  theme: "Themes",
+  theme: "테마",
   cortex: "Cortex",
-  variables: "Variables",
-  images: "Images",
-  databank: "Databanks",
-  global_addon: "Global add-ons",
-  memory_vault: "Memory vaults",
-  settings: "Settings",
-  persona: "Personas",
-  preset: "Presets",
-  world_book: "Lorebooks",
-  regex_script: "Regex scripts",
-  chat: "Chats"
+  variables: "변수",
+  images: "이미지",
+  databank: "데이터뱅크",
+  global_addon: "전역 애드온",
+  memory_vault: "메모리 보관함",
+  settings: "설정",
+  persona: "페르소나",
+  preset: "프리셋",
+  world_book: "로어북",
+  regex_script: "regex 스크립트",
+  chat: "채팅"
 };
 function lumiCategory(k) {
   return LUMI_CATEGORY[k] ?? k;
@@ -14292,7 +14250,7 @@ function openDiffModal(ctx, deps, opts) {
   const maxH = computeModalMaxHeight();
   const rootH = Math.max(128, maxH - HOST_MODAL_CHROME_PX);
   const modal = ctx.ui.showModal({
-    title: "Workshop",
+    title: "작업실",
     width: computeModalWidth(),
     maxHeight: maxH
   });
@@ -14329,10 +14287,10 @@ function openDiffModal(ctx, deps, opts) {
   const remembered = { characters: null, lumiverse: null };
   const tabs = el4("div", "la-workshop-tabs");
   tabs.setAttribute("role", "tablist");
-  tabs.setAttribute("aria-label", "Workshop");
-  const charsTabBtn = el4("button", "la-workshop-tab is-active", "Characters");
+  tabs.setAttribute("aria-label", "작업실");
+  const charsTabBtn = el4("button", "la-workshop-tab is-active", "캐릭터");
   const lumiTabBtn = el4("button", "la-workshop-tab", "Lumiverse");
-  const filesTabBtn = el4("button", "la-workshop-tab", "Files");
+  const filesTabBtn = el4("button", "la-workshop-tab", "파일");
   tabs.append(charsTabBtn, lumiTabBtn, filesTabBtn);
   for (const tab of [charsTabBtn, lumiTabBtn, filesTabBtn])
     tab.setAttribute("role", "tab");
@@ -14342,17 +14300,17 @@ function openDiffModal(ctx, deps, opts) {
   const selectGroup = el4("div", "la-diff-toolbar-select");
   const comboRoot = el4("div", "la-diff-scope-combo");
   const combo = mountCombo(comboRoot);
-  combo.setPlaceholder("No scopes");
+  combo.setPlaceholder("범위 없음");
   const stats = el4("span", "la-diff-modal-stats");
   selectGroup.append(comboRoot, stats);
   const actions = el4("div", "la-diff-modal-toolbar-actions");
   const viewToggle = el4("div", "la-diff-view-toggle");
-  const byTimeBtn = el4("button", "la-diff-view-tab is-active", "By time");
-  const byFileBtn = el4("button", "la-diff-view-tab", "By file");
+  const byTimeBtn = el4("button", "la-diff-view-tab is-active", "시간순");
+  const byFileBtn = el4("button", "la-diff-view-tab", "파일순");
   viewToggle.append(byTimeBtn, byFileBtn);
-  const revertAllBtn = el4("button", "la-btn la-btn-mini la-btn-danger", "Revert all");
-  revertAllBtn.title = "Revert every live edit in the selected scope. Cascade-aware.";
-  const forgetBtn = el4("button", "la-btn la-btn-mini la-btn-danger", "Forget changes");
+  const revertAllBtn = el4("button", "la-btn la-btn-mini la-btn-danger", "모두 되돌리기");
+  revertAllBtn.title = "선택한 범위의 모든 수정을 되돌려요. 의존 관계까지 반영.";
+  const forgetBtn = el4("button", "la-btn la-btn-mini la-btn-danger", "변경 잊기");
   forgetBtn.title = "Clear the edit ledger for the selected scope. The underlying data is NOT touched.";
   actions.append(viewToggle, revertAllBtn, forgetBtn);
   toolbar.append(selectGroup, actions);
@@ -14439,14 +14397,14 @@ function openDiffModal(ctx, deps, opts) {
     const wantLumi = activeTab === "lumiverse";
     const opts2 = scopes.filter((s) => isLumiverseKind(s.scope.kind) === wantLumi);
     if (wantLumi) {
-      const CAT_RANK = { Personas: 0, Presets: 1, Lorebooks: 2, "Regex scripts": 3, Chats: 4 };
+      const CAT_RANK = { Personas: 0, Presets: 1, Lorebooks: 2, "regex 스크립트": 3, Chats: 4 };
       const classify = (s) => {
         if (s.scope.kind === "persona") {
-          return { cat: "Personas", ownerKey: `${s.label}\x00${s.scope.id}`, sub: 0, display: s.label };
+          return { cat: "페르소나", ownerKey: `${s.label}\x00${s.scope.id}`, sub: 0, display: s.label };
         }
         if (s.scope.kind === "world_book" && s.attachedToPersona) {
           const o = s.attachedToPersona;
-          return { cat: "Personas", ownerKey: `${o.name}\x00${o.id}`, sub: 1, display: `${o.name} ↳ ${s.label}` };
+          return { cat: "페르소나", ownerKey: `${o.name}\x00${o.id}`, sub: 1, display: `${o.name} ↳ ${s.label}` };
         }
         const cat = lumiCategory(s.scope.kind);
         return { cat, ownerKey: s.label, sub: 0, display: s.label };
@@ -14519,7 +14477,7 @@ function openDiffModal(ctx, deps, opts) {
   const renderTree = () => {
     tree.innerHTML = "";
     if (edits.length === 0) {
-      tree.appendChild(el4("div", "la-diff-tree-empty", loading ? "Loading…" : "No edits yet."));
+      tree.appendChild(el4("div", "la-diff-tree-empty", loading ? "Loading…" : "아직 수정이 없어요."));
       return;
     }
     if (viewMode === "time")
@@ -14614,7 +14572,7 @@ function openDiffModal(ctx, deps, opts) {
     }
     const target = currentEditId ? edits.find((e) => e.id === currentEditId) : edits[0];
     if (!target) {
-      pane.appendChild(el4("div", "la-diff-pane-empty", "Select an edit on the left."));
+      pane.appendChild(el4("div", "la-diff-pane-empty", "왼쪽에서 수정을 선택하세요."));
       return;
     }
     currentEditId = target.id;
@@ -14626,10 +14584,10 @@ function openDiffModal(ctx, deps, opts) {
     heading.appendChild(el4("span", "la-diff-pane-sub", ` · ${desc.secondary}`));
     const meta = el4("div", "la-diff-pane-meta", `Turn ${target.turn} · ${desc.statSummary} · tool ${target.toolName} · ${new Date(target.ts).toLocaleString()}`);
     const paneActions = el4("div", "la-diff-pane-actions");
-    const revertBtn = el4("button", `la-btn ${target.reverted ? "la-btn-disabled" : "la-btn-danger"}`, target.reverted ? "Reverted" : "Revert this edit");
+    const revertBtn = el4("button", `la-btn ${target.reverted ? "la-btn-disabled" : "la-btn-danger"}`, target.reverted ? "되돌림" : "이 수정 되돌리기");
     revertBtn.disabled = !canRevertEdit(target);
     if (target.record.surface === "external" && target.record.op === "edit" && target.record.auditOnly) {
-      revertBtn.textContent = "History only";
+      revertBtn.textContent = "기록만";
       revertBtn.title = target.record.auditOnly;
     }
     revertBtn.addEventListener("click", async () => {
@@ -14642,7 +14600,7 @@ function openDiffModal(ctx, deps, opts) {
     if (target.record.surface === "external" && target.record.op === "edit" && target.record.auditOnly) {
       const note = document.createElement("details");
       note.className = "la-history-only";
-      note.append(el4("summary", "", "History only"), el4("p", "", target.record.auditOnly));
+      note.append(el4("summary", "", "기록만"), el4("p", "", target.record.auditOnly));
       paneActions.append(note);
     } else
       paneActions.appendChild(revertBtn);
@@ -14668,7 +14626,7 @@ function openDiffModal(ctx, deps, opts) {
             content.classList.add("la-long-diff");
             for (const [part, first] of [["before", before], ["after", after]]) {
               const column = el4("section"), value = el4("div", "la-inline-content");
-              column.append(el4("h4", "", part === "before" ? "Before" : "After"), value);
+              column.append(el4("h4", "", part === "before" ? "이전" : "이후"), value);
               content.append(column);
               mountInlineContent(value, (offset) => offset === 0 ? Promise.resolve(first) : deps.readEdit(target, part, offset));
             }
@@ -14676,7 +14634,7 @@ function openDiffModal(ctx, deps, opts) {
         } catch (error) {
           if (!open || version !== paneVersion)
             return;
-          const retry = el4("button", "la-btn la-btn-mini", "Retry");
+          const retry = el4("button", "la-btn la-btn-mini", "다시 시도");
           retry.onclick = () => void load();
           content.replaceChildren(el4("p", "la-form-error", error.message), retry);
         }
@@ -14796,14 +14754,14 @@ function mountWorkspacePanel(deps) {
   const root = node("div", "la-files");
   const toolbar = node("div", "la-files-toolbar");
   const breadcrumbs = node("nav", "la-files-breadcrumbs");
-  breadcrumbs.setAttribute("aria-label", "Folder location");
+  breadcrumbs.setAttribute("aria-label", "폴더 위치");
   const actions = node("div", "la-files-actions");
   const status = node("div", "la-files-status");
   status.setAttribute("role", "status");
   const split = node("div", "la-files-split");
   const list = node("div", "la-files-list");
   list.setAttribute("role", "listbox");
-  list.setAttribute("aria-label", "Files");
+  list.setAttribute("aria-label", "파일");
   list.tabIndex = 0;
   const pane = node("section", "la-files-preview");
   split.append(list, pane);
@@ -14819,7 +14777,7 @@ function mountWorkspacePanel(deps) {
     const requestId = createUuid();
     const timer = setTimeout(() => {
       pending.delete(requestId);
-      reject(new Error("The server has not responded. Refresh to check the latest state."));
+      reject(new Error("서버가 응답하지 않았어요. 새로고침해서 최신 상태를 확인하세요."));
     }, input.action === "download" ? 120000 : 30000);
     pending.set(requestId, { resolve, reject, timer });
     try {
@@ -14851,7 +14809,7 @@ function mountWorkspacePanel(deps) {
     b.onclick = action;
     return b;
   };
-  const discardDraft = async () => !dirty || (await deps.ctx.ui.showConfirm({ title: "Discard changes?", message: "This file has unsaved changes.", confirmLabel: "Discard", variant: "danger" })).confirmed;
+  const discardDraft = async () => !dirty || (await deps.ctx.ui.showConfirm({ title: "변경을 버릴까요?", message: "이 파일에 저장 안 된 변경이 있어요.", confirmLabel: "버리기", variant: "danger" })).confirmed;
   const nameDialog = (title, initial = "") => new Promise((resolve) => {
     const dialog = document.createElement("dialog");
     dialog.className = "la-file-name-dialog";
@@ -14866,8 +14824,8 @@ function mountWorkspacePanel(deps) {
     const error = node("span", "la-files-status is-error");
     label.append(input);
     const controls = node("div", "la-files-actions");
-    const cancel = button("Cancel", () => dialog.close());
-    const save = button("Save", () => {});
+    const cancel = button("취소", () => dialog.close());
+    const save = button("저장", () => {});
     save.type = "submit";
     controls.append(cancel, save);
     form.append(label, error, controls);
@@ -14878,7 +14836,7 @@ function mountWorkspacePanel(deps) {
       const text = input.value.trim();
       if (!text || text === "." || text === ".." || /[\\/\x00]/.test(text)) {
         event.preventDefault();
-        error.textContent = "Enter a name without slashes.";
+        error.textContent = "슬래시 없이 이름을 입력하세요.";
         return;
       }
       value = text;
@@ -14892,7 +14850,7 @@ function mountWorkspacePanel(deps) {
     input.select();
   });
   const renderBreadcrumbs = () => {
-    breadcrumbs.replaceChildren(button("Files", () => void navigate("")));
+    breadcrumbs.replaceChildren(button("파일", () => void navigate("")));
     let path = "";
     for (const segment of directory.split("/").filter(Boolean)) {
       path = join(path, segment);
@@ -14905,7 +14863,7 @@ function mountWorkspacePanel(deps) {
     if (!selected || mode === "move" && selected.isSystem || busy)
       return;
     clipboard = { path: selected.path, mode };
-    report(`${mode === "copy" ? "Copied" : "Cut"} ${selected.name}`);
+    report(`${mode === "copy" ? "복사됨" : "Cut"} ${selected.name}`);
     renderActions();
     renderRows();
   };
@@ -14916,13 +14874,13 @@ function mountWorkspacePanel(deps) {
     if (mode === "copy" && to.toLowerCase() === from.toLowerCase()) {
       const original = fileName(from), dot = original.lastIndexOf(".");
       const suggestion = dot > 0 ? `${original.slice(0, dot)} copy${original.slice(dot)}` : `${original} copy`;
-      const name = await nameDialog("Copy as", suggestion);
+      const name = await nameDialog("다른 이름으로 복사", suggestion);
       if (!name)
         return;
       to = join(destination, name);
     }
     if (to.toLowerCase() === from.toLowerCase() || to.toLowerCase().startsWith(`${from.toLowerCase()}/`)) {
-      report("Choose a different destination folder.", true);
+      report("다른 대상 폴더를 선택하세요.", true);
       return;
     }
     await mutate({ action: mode, from, to }, mode === "copy" ? "Copying…" : "Moving…");
@@ -14951,14 +14909,14 @@ function mountWorkspacePanel(deps) {
     }
   };
   const renderActions = () => {
-    toolbar.replaceChildren(button("Upload", () => uploadInput.click(), busy), button("New folder", () => void create(true), busy), button("New file", () => void create(false), busy), button("Refresh", () => void refresh(), busy));
+    toolbar.replaceChildren(button("업로드", () => uploadInput.click(), busy), button("새 폴더", () => void create(true), busy), button("새 파일", () => void create(false), busy), button("새로고침", () => void refresh(), busy));
     actions.replaceChildren();
     if (selected) {
       if (selected.isDirectory)
-        actions.append(button("Open", () => void navigate(selected.path), busy));
-      actions.append(button("Cut", () => setClipboard("move"), busy || !!selected.isSystem), button("Copy", () => setClipboard("copy"), busy), button("Rename", () => void rename(), busy || !!selected.isSystem), button("Delete", () => void remove(), busy || !!selected.isSystem));
+        actions.append(button("열기", () => void navigate(selected.path), busy));
+      actions.append(button("Cut", () => setClipboard("move"), busy || !!selected.isSystem), button("복사", () => setClipboard("copy"), busy), button("이름 변경", () => void rename(), busy || !!selected.isSystem), button("삭제", () => void remove(), busy || !!selected.isSystem));
     }
-    actions.append(button("Paste", paste, busy || !clipboard), button(selected && !selected.isDirectory ? "Download" : "Download ZIP", () => void download(selected?.path ?? directory, selected?.isDirectory ?? true), busy));
+    actions.append(button("붙여넣기", paste, busy || !clipboard), button(selected && !selected.isDirectory ? "다운로드" : "ZIP 다운로드", () => void download(selected?.path ?? directory, selected?.isDirectory ?? true), busy));
   };
   const wireDrop = (target, destination) => {
     target.ondragover = (event) => {
@@ -14997,7 +14955,7 @@ function mountWorkspacePanel(deps) {
       const icon = node("span", "la-file-icon");
       icon.setAttribute("aria-hidden", "true");
       icon.innerHTML = entry.isDirectory ? '<svg viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v11H3z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg>';
-      row.append(icon, node("span", "la-file-name", entry.name), node("span", "la-file-size", entry.isDirectory ? "Folder" : size(entry.sizeBytes)));
+      row.append(icon, node("span", "la-file-name", entry.name), node("span", "la-file-size", entry.isDirectory ? "폴더" : size(entry.sizeBytes)));
       row.onclick = () => {
         list.focus({ preventScroll: true });
         select(entry);
@@ -15018,7 +14976,7 @@ function mountWorkspacePanel(deps) {
     }
     list.replaceChildren(spacer);
     if (!entries.length)
-      list.append(node("div", "la-files-empty", "Empty folder"));
+      list.append(node("div", "la-files-empty", "빈 폴더"));
     const index = entries.findIndex((entry) => entry.path === selected?.path);
     if (index >= start && index < end)
       list.setAttribute("aria-activedescendant", `la-file-${index}`);
@@ -15055,7 +15013,7 @@ function mountWorkspacePanel(deps) {
       list.removeAttribute("aria-busy");
       renderRows();
       report(error.message, true);
-      list.append(button("Retry", () => void refresh()));
+      list.append(button("다시 시도", () => void refresh()));
     }
   }
   async function navigate(path) {
@@ -15102,7 +15060,7 @@ function mountWorkspacePanel(deps) {
     }
   }
   async function create(folder) {
-    const name = await nameDialog(folder ? "Folder name" : "File name");
+    const name = await nameDialog(folder ? "폴더 이름" : "파일 이름");
     if (name)
       await mutate(folder ? { action: "mkdir", path: join(directory, name) } : { action: "write", path: join(directory, name), content: "", create: true }, "Creating…");
   }
@@ -15110,7 +15068,7 @@ function mountWorkspacePanel(deps) {
     const entry = selected;
     if (!entry || !await discardDraft())
       return;
-    const name = await nameDialog("Rename", entry.name);
+    const name = await nameDialog("이름 변경", entry.name);
     if (name && name !== entry.name)
       await mutate({ action: "move", from: entry.path, to: join(parentPath(entry.path), name) }, "Renaming…");
   }
@@ -15118,7 +15076,7 @@ function mountWorkspacePanel(deps) {
     const entry = selected;
     if (!entry)
       return;
-    const confirmed = await deps.ctx.ui.showConfirm({ title: `Delete ${entry.name}?`, message: entry.isDirectory ? "This deletes the folder and its contents." : "This permanently deletes the file.", confirmLabel: "Delete", variant: "danger" });
+    const confirmed = await deps.ctx.ui.showConfirm({ title: `Delete ${entry.name}?`, message: entry.isDirectory ? "폴더와 그 안의 내용이 삭제돼요." : "이 파일이 영구 삭제돼요.", confirmLabel: "삭제", variant: "danger" });
     if (confirmed.confirmed)
       await mutate({ action: "delete", path: entry.path }, "Deleting…");
   }
@@ -15140,17 +15098,17 @@ function mountWorkspacePanel(deps) {
     pane.replaceChildren();
     root.classList.add("has-preview");
     const header = node("header", "la-files-preview-header");
-    header.append(button("Back", () => {
+    header.append(button("뒤로", () => {
       root.classList.remove("has-preview");
       list.focus();
     }), node("strong", "", entry.name));
     pane.append(header);
     if (entry.isDirectory) {
-      pane.append(button("Open folder", () => void navigate(entry.path)));
+      pane.append(button("폴더 열기", () => void navigate(entry.path)));
       return;
     }
     if (/\.(zip|charx|tar|gz|7z|rar|exe|dll|so|pdf|wasm|bin)$/i.test(entry.path) || entry.sizeBytes > 2097152) {
-      pane.append(node("div", "la-files-empty", "Download to open this file."));
+      pane.append(node("div", "la-files-empty", "이 파일을 열려면 다운로드하세요."));
       return;
     }
     const body = node("div", "la-files-preview-body");
@@ -15168,12 +15126,12 @@ function mountWorkspacePanel(deps) {
         editor.spellcheck = false;
         editor.setAttribute("aria-label", `Edit ${entry.name}`);
         let saved = result.content;
-        const bar = node("div", "la-files-editor-bar"), label = node("span", "", "Saved");
-        const save = button("Save", () => void saveDraft(), true);
+        const bar = node("div", "la-files-editor-bar"), label = node("span", "", "저장됨");
+        const save = button("저장", () => void saveDraft(), true);
         const mark = () => {
           dirty = editor.value !== saved;
           save.disabled = !dirty || saving;
-          label.textContent = saving ? "Saving…" : dirty ? "Unsaved changes" : "Saved";
+          label.textContent = saving ? "Saving…" : dirty ? "저장 안 된 변경" : "저장됨";
         };
         async function saveDraft() {
           if (saving || !dirty)
@@ -15214,7 +15172,7 @@ function mountWorkspacePanel(deps) {
       }
     } catch (error) {
       if (version === preview && !destroyed)
-        body.replaceChildren(node("div", "la-files-empty", error.message), button("Retry", () => void showPreview(entry)));
+        body.replaceChildren(node("div", "la-files-empty", error.message), button("다시 시도", () => void showPreview(entry)));
     }
   }
   root.addEventListener("keydown", (event) => {
@@ -15253,7 +15211,7 @@ function mountWorkspacePanel(deps) {
     } else if (event.key === "F2") {
       event.preventDefault();
       rename();
-    } else if (event.key === "Delete" && selected && !selected.isSystem) {
+    } else if (event.key === "삭제" && selected && !selected.isSystem) {
       event.preventDefault();
       remove();
     } else if (event.key === "Escape") {
@@ -15682,35 +15640,35 @@ var s = (text, expr) => ({ kind: "speech", text, ...expr ? { expr } : {} });
 var t = (text, expr) => ({ kind: "thought", text, ...expr ? { expr } : {} });
 var p = (text, expr) => ({ kind: "prose", text, ...expr ? { expr } : {} });
 var fx = (text, expr, anim) => ({ kind: "sfx", text, ...expr ? { expr } : {}, ...anim ? { anim } : {} });
-var VERDICT_RIGHT = [fx("*happy tail flick!*", "happy"), s("Correct! Ehehe~", "happy")];
-var VERDICT_WRONG = [fx("*squeak.*", "devastated"), s("N-not quite...", "devastated")];
+var VERDICT_RIGHT = [fx("*happy tail flick!*", "happy"), s("정답! 에헤헤~", "happy")];
+var VERDICT_WRONG = [fx("*squeak.*", "devastated"), s("아-아니야...", "devastated")];
 var TUTORIAL_STEPS = [
   {
     kind: "say",
     lines: [
-      p("The drawer slides open. Something small is already inside, wrestling a giant stack of index cards.", "cardboard"),
+      p("드로어가 스르륵 열린다. 안에선 뭔가 작은 게 이미 거대한 인덱스 카드 더미와 씨름 중이다.", "cardboard"),
       fx("*fwump. fwumpfwump.*", "cardboard"),
-      s("Wah!! ...O-oh. You're here! H-hello! I'm Mousey, your new workshop assistant. T-This is my first shift, I'm very qualified. Please ignore the cards.", "dizzy"),
-      t("Smooth, Mousey. Very smooth.", "devastated")
+      s("와!! ...아-앗. 왔구나! 아-안녕! 난 마우시, 네 새 작업실 조수야. 처-첫 근무인데, 나 엄청 유능해. 카드는 못 본 걸로 해줘.", "dizzy"),
+      t("매끄럽다, 마우시. 아주 매끄러워.", "devastated")
     ]
   },
   {
     kind: "say",
     lines: [
-      p("She dusts herself off and starts flipping through the fallen cards, sorting as she goes. You see a scandalous looking greeting, and lorebook entry that just says 'cat??'.", "excited"),
-      s("Ohhh, there's so much to DO here. Ehehe~", "excited"),
-      s("Ahem. So I'm your new assistant. You did read my resume before hiring me, right?", "smug"),
-      t("They didn't read the resume.", "deadpan"),
-      s(`This.. "manual" says orientation comes first, though! I also have questions for you. It's not a test! ...Okay. It's a tiny test.`, "soft")
+      p("그녀가 옷을 털고 떨어진 카드를 넘기며 정리하기 시작한다. 야릇해 보이는 인사말과, 그냥 '고양이??'라고만 적힌 로어북 항목이 보인다.", "excited"),
+      s("오오, 여기 할 게 진짜 많다. 에헤헤~", "excited"),
+      s("흠흠. 그래서 내가 네 새 조수야. 고용하기 전에 내 이력서는 읽었지?", "smug"),
+      t("이력서 안 읽었다.", "deadpan"),
+      s('근데 이.. "매뉴얼"엔 오리엔테이션이 먼저래! 너한테 질문도 있어. 시험 아니야! ...그래. 아주 작은 시험이야.', "soft")
     ]
   },
   {
     kind: "say",
     anchor: "char-row",
     lines: [
-      p("She scampers up to the header and pats the dropdown, proudly.", "smug"),
-      s("So I'm an assistant you can talk with! This picks which character card I'm reading. And the little pin next to it picks which chat I'm allowed to read, so when you say 'this chat', I don't need to dig through your chat list.", "happy-2"),
-      t("Guessing wrong would be SO embarrassing. ...It seems you have... interesting chats.", "shifty")
+      p("그녀가 헤더로 쪼르르 올라가 드롭다운을 자랑스럽게 톡톡 친다.", "smug"),
+      s("난 대화할 수 있는 조수야! 이걸로 내가 읽을 캐릭터 카드를 골라. 옆의 작은 핀은 내가 읽어도 되는 채팅을 정하고, 그래서 '이 채팅'이라고 하면 네 채팅 목록을 뒤질 필요가 없어.", "happy-2"),
+      t("틀리게 추측하면 엄청 창피하잖아. ...너 보니까... 흥미로운 채팅이 많네.", "shifty")
     ]
   },
   {
@@ -15718,60 +15676,60 @@ var TUTORIAL_STEPS = [
     id: "q_focus",
     anchor: "char-row",
     lines: [
-      p("She flips the clipboard around. It's slightly too big for her.", "smug"),
-      s('Question one! You want me to add a greeting in your weird chat with "Seraphina". What do you set up first?', "smug")
+      p("그녀가 클립보드를 뒤집는다. 몸에 비해 살짝 크다.", "smug"),
+      s('질문 하나! "Seraphina"랑의 그 이상한 채팅에 인사말을 추가해달라고 쳐. 뭐부터 세팅해?', "smug")
     ],
     options: [
-      { text: 'Pick "Seraphina" in the dropdown and pin that chat', correct: true },
-      { text: "Nothing, she can smell which chat you mean" },
-      { text: "Paste the whole chat into the message box" },
-      { text: "Rename the chat to 'the weird one' so she can find it" }
+      { text: '드롭다운에서 "Seraphina"를 고르고 그 채팅을 고정', correct: true },
+      { text: "아무것도, 어떤 채팅인지 냄새로 안다" },
+      { text: "채팅 전체를 메시지 칸에 붙여넣기" },
+      { text: "찾기 쉽게 채팅 이름을 '이상한 거'로 바꾸기" }
     ],
-    why: "I teeechnically don't need you to select character or chat, but I'll have to use some tokens to find them. It's better if you pin them instead!."
+    why: "기술적으론 캐릭터나 채팅을 꼭 고를 필요는 없는데, 찾느라 토큰을 좀 써야 해. 그냥 고정해두는 게 나아!"
   },
   {
     kind: "say",
     anchor: "conn",
     lines: [
-      p("She hops down toward the connection picker and lands on her face."),
+      p("그녀가 연결 선택기 쪽으로 뛰어내리다 얼굴부터 착지한다."),
       fx("*thump.*", "dizzy"),
-      s("AH FUCK", "dizzy"),
-      s("Ahaha! I'm okay!", "soft"),
-      s("This is where you pick my model. Get me a strong one with a big memory, 256k context or more is comfy. A small context forgets what it's doing, and then we're both sad.", "happy-2")
+      s("으아 씨", "dizzy"),
+      s("아하하! 나 괜찮아!", "soft"),
+      s("여기서 내 모델을 골라. 기억력 큰 강한 걸로 줘, 256k 컨텍스트 이상이면 편해. 작은 컨텍스트는 자기가 뭐 하던지 까먹고, 그럼 둘 다 슬퍼져.", "happy-2")
     ]
   },
   {
     kind: "say",
     anchor: "sessions",
     lines: [
-      s('Conversations with me are "sessions"! Find sessions with the list button, and make new sessions with the plus button.', "happy"),
-      t("I'll be their ChatGPT!", "happy")
+      s('나랑의 대화는 "세션"이야! 목록 버튼으로 세션을 찾고, 플러스 버튼으로 새 세션을 만들어.', "happy"),
+      t("내가 걔네 ChatGPT가 돼줄게!", "happy")
     ]
   },
   {
     kind: "say",
     anchor: "composer",
     lines: [
-      s("And you talk to me riiight down here!", "happy")
+      s("그리고 나한테는 바로 여어기 아래에서 말 걸면 돼!", "happy")
     ]
   },
   {
     kind: "say",
     anchor: "composer",
     lines: [
-      p("She straightens up. This is clearly the part she rehearsed in the mirror.", "determined-2"),
+      p("그녀가 자세를 바로 한다. 거울 보고 연습한 게 분명한 대목이다.", "determined-2"),
       fx("*BAM!*", "determined"),
-      p("A tiny hand slams the desk. Then points across the room."),
-      s(`Important! Words are cheap so I don't use words! No words! I change your things with \uD83C\uDF1Ftools\uD83C\uDF1F. And after I use those tools, it leaves a changelog in the "Workshop"!`, "determined")
+      p("작은 손이 책상을 탁 친다. 그러고 방 건너편을 가리킨다."),
+      s('중요! 말은 싸니까 난 말로 안 해! 말 안 해! 난 \uD83C\uDF1F도구\uD83C\uDF1F로 네 걸 바꿔. 그 도구를 쓰고 나면 "작업실(Workshop)"에 변경 기록이 남아!', "determined")
     ]
   },
   {
     kind: "say",
     anchor: "workshop",
     lines: [
-      s("This button is the Workshop! Everything I change lands there as a little before-and-after card, old text and new text side by side. You can undo one card, or a whole session in one go. So even if I trip...", "happy-2"),
+      s("이 버튼이 작업실이야! 내가 바꾼 건 전부 '이전/이후' 카드로 여기 떨어져, 옛 텍스트랑 새 텍스트가 나란히. 카드 하나만 되돌리거나, 세션 전체를 한 번에 되돌릴 수 있어. 그러니 내가 넘어져도...", "happy-2"),
       fx("*wobble... wobble...AAAA*", "nervous", "fall"),
-      s("...nothing breaks forever. It's mouse-proofed. I checked just now.", "smug")
+      s("...영원히 망가지는 건 없어. 쥐 방지 처리됐어. 방금 확인했어.", "smug")
     ]
   },
   {
@@ -15779,65 +15737,65 @@ var TUTORIAL_STEPS = [
     id: "q_tools",
     anchor: "workshop",
     lines: [
-      s("Question two! I say 'Done! I rewrote the greeting~', where do you see the change?", "smug")
+      s("질문 둘! 내가 '완료! 인사말 다시 썼어~'라고 하면, 변경은 어디서 봐?", "smug")
     ],
     options: [
-      { text: "In the Workshop!", correct: true },
-      { text: "No one will ever know." },
-      { text: "Ask the discord." },
-      { text: "She is lying." }
+      { text: "작업실에서!", correct: true },
+      { text: "아무도 모를 거야." },
+      { text: "디스코드에 물어봐." },
+      { text: "그녀는 거짓말 중이다." }
     ],
-    why: "All my edits leave revertable changelogs in the Workshop!"
+    why: "내 모든 수정은 작업실에 되돌릴 수 있는 변경 기록을 남겨!"
   },
   {
     kind: "quiz",
     id: "q_revert",
     anchor: "workshop",
     lines: [
-      s("Question three! Let's say I made five edits. Four are great, one is a crime against humanity. What do you do?", "smug")
+      s("질문 셋! 내가 수정 다섯 개 했다 치자. 넷은 훌륭한데 하나가 인류에 대한 범죄야. 어떻게 해?", "smug")
     ],
     options: [
-      { text: "Open the Workshop and revert that edit", correct: true },
-      { text: "Delete the session, that undoes everything" },
-      { text: "Demand an apology in chat, passionately cussing her out" },
-      { text: "Smash your keyboard" }
+      { text: "작업실을 열고 그 수정을 되돌리기", correct: true },
+      { text: "세션을 삭제하기, 그럼 전부 취소됨" },
+      { text: "채팅에서 사과를 요구하며 열정적으로 욕하기" },
+      { text: "키보드를 부수기" }
     ],
-    why: "You should know better than to get mad."
+    why: "화내면 안 되는 거 알잖아."
   },
   {
     kind: "say",
     anchor: "workshop",
     lines: [
-      s("The Workshop also has a Files tab. That's my own filesystem! Drop things in for me to read, and whatever I make, drafts, exports, image gens, will go there too. I can copy, move, delete, zip, and unzip files there. File changes aren't part of the Workshop's undo history.", "happy"),
-      s("Memory vault and chat-link changes do go in Workshop. If you've changed the same value yourself, undo pauses. And I keep a new vault if any chat still links to it.", "neutral"),
-      s("My own manuals live in there too, under docs. I read them.", "smug"),
-      t("Most of them.", "shifty"),
-      s("All of them!", "determined-2")
+      s("작업실엔 파일 탭도 있어. 그게 내 파일시스템이야! 읽을 걸 넣어주면, 내가 만든 것도—초안, 내보내기, 이미지 생성—다 거기 가. 파일 복사·이동·삭제·압축·압축해제 다 돼. 파일 변경은 작업실 되돌리기 기록엔 안 들어가.", "happy"),
+      s("메모리 보관함과 채팅 링크 변경은 작업실에 들어가. 같은 값을 네가 직접 바꿨으면 되돌리기가 멈춰. 그리고 아직 링크가 걸린 채팅이 있으면 새 보관함은 남겨둬.", "neutral"),
+      s("내 매뉴얼도 거기 docs 밑에 있어. 나 그거 읽어.", "smug"),
+      t("대부분은.", "shifty"),
+      s("전부 다!", "determined-2")
     ]
   },
   {
     kind: "say",
     anchor: "composer",
     lines: [
-      s("You want to be OPTIMAL?? You can steer me or queue messages! Send me a message when I'm working to steer!", "excited-2"),
-      t("Mwahaha I stole this from OpenAI Codex.", "mischief")
+      s("최적으로 가고 싶어?? 날 조종하거나 메시지를 대기열에 넣을 수 있어! 내가 일하는 중에 메시지 보내면 방향을 틀 수 있어!", "excited-2"),
+      t("으하하 이거 OpenAI Codex에서 훔쳤어.", "mischief")
     ]
   },
   {
     kind: "say",
     anchor: "compact",
     lines: [
-      s("This ring shows how much context we've used. I compact automatically near the limit unless you turn off Automatic compaction in Agent settings. You can always click the ring to compact manually."),
-      s("It's fine! Probably. But avoid it when you can!", "determined-2")
+      s("이 링은 우리가 컨텍스트를 얼마나 썼는지 보여줘. 에이전트 설정에서 자동 압축을 끄지 않는 한, 한계 근처에서 자동으로 압축해. 링을 클릭하면 언제든 수동 압축도 돼."),
+      s("괜찮아! 아마도. 그래도 가능하면 피해!", "determined-2")
     ]
   },
   {
     kind: "say",
     anchor: "settings",
     lines: [
-      p("She taps the side of her head, then nearly drops the clipboard."),
+      p("그녀가 머리 옆을 톡톡 치다가 클립보드를 떨어뜨릴 뻔한다."),
       fx("*fumble... caught it!*", "dizzy"),
-      s("I keep a notes file called agent.md, in my Files tab or through this settings gear. I read it at the start of every session. So... don't put a anything bad in there.", "neutral")
+      s("난 agent.md라는 메모 파일을 파일 탭이나 이 설정 톱니에서 관리해. 매 세션 시작할 때 읽어. 그러니... 거기에 이상한 거 넣지 마.", "neutral")
     ]
   },
   {
@@ -15845,22 +15803,22 @@ var TUTORIAL_STEPS = [
     id: "q_notes",
     anchor: "settings",
     lines: [
-      s("Question four! You want me to ALWAYS write dialogue in British English, in every future session. Where do you put it?", "smug")
+      s("질문 넷! 앞으로 모든 세션에서 내가 항상 영국식 영어로 대사를 쓰게 하고 싶어. 어디에 넣어?", "smug")
     ],
     options: [
-      { text: "In agent.md, her notes file", correct: true },
-      { text: "Say it once in chat and trust her to remember" },
-      { text: "You request it as a feature to amousepad" },
-      { text: "You yell loudly at your computer" }
+      { text: "그녀의 메모 파일 agent.md에", correct: true },
+      { text: "채팅에서 한 번 말하고 기억하길 믿기" },
+      { text: "amousepad에 기능으로 요청하기" },
+      { text: "컴퓨터에 대고 크게 소리치기" }
     ],
-    why: "You can edit agent.md, OR you can tell me to edit it instead!"
+    why: "agent.md를 직접 편집하거나, 나한테 대신 편집하라고 시켜도 돼!"
   },
   {
     kind: "say",
     anchor: "settings",
     lines: [
-      p("She fidgets with the hem of her sleeve.", "embarrassed"),
-      s("The gear also holds a Persona box. That's... me. Who I am. And a System prompt body, which is how I work. You can rewrite either one. Even the mousegirl part.", "embarrassed"),
+      p("그녀가 소매 끝을 만지작거린다.", "embarrassed"),
+      s("톱니엔 페르소나 상자도 있어. 그게... 나야. 내가 누구인지. 그리고 시스템 프롬프트 본문은 내가 어떻게 일하는지고. 둘 다 다시 써도 돼. 쥐소녀 부분까지도.", "embarrassed"),
       s("...", "pleading")
     ]
   },
@@ -15869,36 +15827,36 @@ var TUTORIAL_STEPS = [
     id: "q_persona",
     anchor: "settings",
     lines: [
-      s("Ahem anyway, question five! Last one! You'd rather have a devilish, ELDRICH-looking entity named Gabriel instead of me. Where do you change that?", "embarrassed")
+      s("흠흠 아무튼, 질문 다섯! 마지막! 나 대신 Gabriel이라는 악마같고 엘드리치한 존재가 더 좋대. 어디서 바꿔?", "embarrassed")
     ],
     options: [
-      { text: "The settings gear, in the Persona box", correct: true },
-      { text: "In agent.md, the notes file" },
-      { text: "In the character card" },
-      { text: "You can't. Mousey is forever" }
+      { text: "설정 톱니, 페르소나 상자에서", correct: true },
+      { text: "메모 파일 agent.md에" },
+      { text: "캐릭터 카드에서" },
+      { text: "못 바꿔. 마우시는 영원해" }
     ],
-    why: "...'Mousey is forever' was emotionally correct, though."
+    why: "...그래도 '마우시는 영원해'는 감정적으론 맞았어."
   },
   {
     kind: "say",
     anchor: "settings",
     lines: [
-      s("There's a more options in settings: an approval modal, speed and memory limits, TPM or RPM limits, and a reasoning effort.", "neutral")
+      s("설정엔 옵션이 더 있어: 승인 창, 속도·메모리 한도, TPM/RPM 한도, 추론 강도.", "neutral")
     ]
   },
   {
     kind: "say",
     anchor: "expand",
     lines: [
-      s("Feeling cramped? This arrow makes the drawer fullscreen! Esc puts it back. I fit either way.", "happy-2"),
-      s("I'm a mouse.", "happy-2")
+      s("좁아? 이 화살표로 드로어를 전체화면으로! Esc 누르면 원래대로. 난 어느 쪽이든 괜찮아.", "happy-2"),
+      s("난 쥐야.", "happy-2")
     ]
   },
   {
     kind: "say",
     lines: [
-      p("She hops onto the desk. The checklist is, at last, fully crossed out.", "soft"),
-      s("That's all! If you're ever lost, just ask me. 'What can you do?', 'Why did that break?', 'Please change the CSS of LumiRealm into SillyTavern' I have access to docs, and explaining things is half my job~", "soft")
+      p("그녀가 책상 위로 폴짝 오른다. 체크리스트가 드디어 전부 지워졌다.", "soft"),
+      s("이게 다야! 헷갈리면 그냥 물어봐. '뭘 할 수 있어?', '저거 왜 깨졌어?', 'LumiRealm의 CSS를 SillyTavern으로 바꿔줘' 나 docs에 접근되고, 설명하는 게 내 일의 절반이야~", "soft")
     ]
   }
 ];
@@ -15908,25 +15866,25 @@ function tutorialQuizCount() {
 function tutorialFinale(score, total) {
   if (score >= total) {
     return [
-      p("She stares at the clipboard. Then at you. Then back at the clipboard.", "deadpan"),
+      p("그녀가 클립보드를 본다. 그다음 너를. 그다음 다시 클립보드를.", "deadpan"),
       fx("*scribble scribble scribble*", "deadpan"),
       s(`${score} out of ${total}. A PERFECT score! I'm putting a gold star on your file. You may now operate the mouse~`, "excited"),
-      p("She walks away giggling manically.", "mischief"),
+      p("그녀가 미친 듯이 키득대며 걸어간다.", "mischief"),
       fx("mwahaha MWAHHAHA", "mischief")
     ];
   }
   if (score >= total - 2) {
     return [
-      p("She stares at the clipboard. Then at you. Then back at the clipboard.", "deadpan"),
+      p("그녀가 클립보드를 본다. 그다음 너를. 그다음 다시 클립보드를.", "deadpan"),
       s(`${score} out of ${total}. W-we'll call that a warm-up lap! If you ever need a reminder, you can find me in the 3 dots menu thing at the top.`, "soft"),
-      p("She looks at you with an unreadable expression, and leaves.", "soft")
+      p("그녀가 읽을 수 없는 표정으로 너를 보고는 떠난다.", "soft")
     ];
   }
   return [
-    p("She looks at the clipboard for a long moment, then quietly turns it face-down.", "deadpan"),
-    t("You'll be fine. Probably. I'll be here.", "deadpan"),
+    p("그녀가 클립보드를 한참 보더니, 조용히 뒤집어 엎어둔다.", "deadpan"),
+    t("넌 괜찮을 거야. 아마도. 난 여기 있을게.", "deadpan"),
     fx("*pat pat*", "deadpan"),
-    p("She gives you a reassuring pat.", "deadpan")
+    p("그녀가 안심시키듯 토닥여준다.", "deadpan")
   ];
 }
 
@@ -16613,89 +16571,89 @@ function createTutorial(deps) {
 // src/ui/capabilities.ts
 var SECTIONS = [
   {
-    title: "On the character card",
+    title: "캐릭터 카드에서",
     items: [
-      { rw: "W", text: "Every text field on the card: name, description, personality, scenario, first message, every alternate greeting, system prompt, post-history instructions, message examples." },
-      { rw: "W", text: "Alternate versions of the description, personality, and scenario, the ones you pick per chat." },
-      { rw: "W", text: "The tags on any card: view, search, add, remove, replace. In bulk, if you're feeling dramatic." },
-      { rw: "W", text: "Every world book attached, every entry inside, all the keys and priorities and settings." },
-      { rw: "W", text: "Every regex script attached, what they match and what they swap in." },
-      { rw: "W", text: "The hidden RisuAI data on cards imported through LumiRealm: triggers, Lua scripts, background HTML, default variables, the original Risu payload from before translation." },
-      { rw: "W", text: "Every LumiRealm module attached to the character, with its own lorebook, regex, triggers, Lua, background HTML, and default state." },
-      { rw: "W", text: "Whole new cards! Give me an idea, a chat, or a template, and I'll build the card, greetings and lorebooks and all. (There's no delete tool. On purpose.)" },
-      { rw: "W", text: "Card avatars and character galleries, fed by my image generation." }
+      { rw: "W", text: "카드의 모든 텍스트 필드: 이름, 설명, 성격, 시나리오, 첫 메시지, 모든 대체 인사말, 시스템 프롬프트, post-history 지시문, 메시지 예시." },
+      { rw: "W", text: "설명·성격·시나리오의 대체 버전, 채팅마다 고르는 그것들." },
+      { rw: "W", text: "카드의 태그: 보기, 검색, 추가, 제거, 교체. 원하면 한꺼번에도~" },
+      { rw: "W", text: "붙은 모든 월드북, 안의 모든 항목, 키·우선순위·설정 전부." },
+      { rw: "W", text: "붙은 모든 regex 스크립트, 뭘 매치하고 뭘 바꿔치우는지까지." },
+      { rw: "W", text: "LumiRealm으로 가져온 카드의 숨은 RisuAI 데이터: 트리거, Lua 스크립트, 배경 HTML, 기본 변수, 번역 전 원본 Risu 페이로드." },
+      { rw: "W", text: "캐릭터에 붙은 모든 LumiRealm 모듈, 각자의 로어북·regex·트리거·Lua·배경 HTML·기본 상태까지." },
+      { rw: "W", text: "아예 새 카드도! 아이디어나 채팅, 템플릿만 주면 카드·인사말·로어북까지 다 만들어줄게. (삭제 도구는 없어. 일부러~)" },
+      { rw: "W", text: "카드 아바타와 캐릭터 갤러리, 내 이미지 생성으로." }
     ]
   },
   {
-    title: "On your chats",
+    title: "네 채팅에서",
     items: [
-      { rw: "W", text: "Your pinned chat, every message, every swipe, hidden ones too, reasoning blocks, the whole history." },
-      { rw: "W", text: "Any other chat you point me at, the same way. Sessions aren't chained to one character." },
-      { rw: "W", text: "Group chats: finding them, searching their history, shared lorebooks, statistics, editing messages." },
-      { rw: "W", text: "Which lorebooks a chat has attached, and where any lorebook is attached from." },
-      { rw: "W", text: "Chat variables, local variables, and your global variables. Reading AND setting." },
-      { rw: "W", text: "Forks: split a chat into a new timeline, even restore pre-compaction history from the fork point." },
-      { rw: "R", text: "The memory chunks your chat would pull up to inform a reply." },
-      { rw: "R", text: "Live Council settings and members, plus DLC packs, Lumia, narrative styles, utilities, retrofits, and tool definitions." },
-      { rw: "W", text: "Memory vaults and cross-chat links: inspect snapshots, create and rename vaults, attach links, or enable and disable them. Changes appear in Workshop. Undo stops on conflicting manual edits and keeps vaults that still have links." }
+      { rw: "W", text: "고정한 채팅, 모든 메시지, 모든 스와이프, 숨은 것도, 추론 블록도, 전체 기록." },
+      { rw: "W", text: "가리키는 다른 채팅도 똑같이. 세션은 한 캐릭터에 묶여있지 않아." },
+      { rw: "W", text: "그룹 채팅: 찾기, 기록 검색, 공유 로어북, 통계, 메시지 편집." },
+      { rw: "W", text: "채팅에 어떤 로어북이 붙어있는지, 그게 어디서 붙은 건지." },
+      { rw: "W", text: "채팅 변수, 로컬 변수, 전역 변수. 읽기도 설정도." },
+      { rw: "W", text: "분기: 채팅을 새 타임라인으로 쪼개고, 분기 지점에서 압축 전 기록까지 복원." },
+      { rw: "R", text: "채팅이 답변에 참고하려고 끌어올 메모리 조각들." },
+      { rw: "R", text: "실시간 Council 설정·멤버, 그리고 DLC 팩, Lumia, 서사 스타일, 유틸리티, 레트로핏, 도구 정의." },
+      { rw: "W", text: "메모리 보관함과 채팅 간 링크: 스냅샷 점검, 보관함 생성·이름변경, 링크 연결, 켜고 끄기. 변경은 작업실(Workshop)에 떠. 되돌리기는 충돌하는 수동 수정에서 멈추고, 아직 링크가 있는 보관함은 남겨둬." }
     ]
   },
   {
-    title: "On the prompt going to the model",
+    title: "모델로 가는 프롬프트에서",
     items: [
-      { rw: "R", text: "LumiCache reports and paged prompt diffs, when LumiCache is installed. I can explain a paused request, but Send anyway stays yours." },
-      { rw: "W", text: "LumiCache audits and five-prompt simulations, with progress and cancellation. Keep a browser connected. Simulations use a temporary copy, make no chat-model requests, and sit outside Workshop undo." },
-      { rw: "R", text: "The full assembled prompt that would be sent to the LLM right now." },
-      { rw: "R", text: "Which lorebook entries would actually activate for the next reply, and why." },
-      { rw: "R", text: "Which regex scripts would actually fire on the response." },
-      { rw: "R", text: "Macro resolution! I can run {{user}}, {{char}}, time, random, dice, anything custom, against any chat or character, without writing anything anywhere." },
-      { rw: "R", text: "Token counts for any text, any chat, against the model you're using." }
+      { rw: "R", text: "LumiCache가 깔려 있으면 LumiCache 리포트와 페이지 단위 프롬프트 diff. 멈춘 요청을 설명해줄 순 있지만, 그래도 보내기는 네 몫이야." },
+      { rw: "W", text: "LumiCache 점검과 5-프롬프트 시뮬레이션, 진행률·취소 지원. 브라우저를 연결해둬. 시뮬레이션은 임시 복사본을 쓰고, 채팅 모델 요청은 안 하고, 작업실 되돌리기 밖에 있어." },
+      { rw: "R", text: "지금 당장 LLM에 보내질 완성된 전체 프롬프트." },
+      { rw: "R", text: "다음 답변에서 실제로 활성화될 로어북 항목과 그 이유." },
+      { rw: "R", text: "응답에 실제로 작동할 regex 스크립트." },
+      { rw: "R", text: "매크로 해석! {{user}}, {{char}}, 시간, 랜덤, 주사위, 커스텀까지 아무 채팅·캐릭터에 대고 돌려볼 수 있어, 어디에도 안 쓰면서." },
+      { rw: "R", text: "아무 텍스트·채팅의 토큰 수를, 네가 쓰는 모델 기준으로." }
     ]
   },
   {
-    title: "On your wider Lumiverse setup",
+    title: "더 넓은 Lumiverse 설정에서",
     items: [
-      { rw: "W", text: "Your personas: read every one, edit names, titles, descriptions, their world books and add-on blocks, create new ones, and switch which is active." },
-      { rw: "W", text: "Your prompt presets: full create, edit, and delete. Blocks, order, parameters, everything." },
-      { rw: "W", text: "Your databanks: new banks and documents, global, per-character, or per-chat." },
-      { rw: "W", text: "Your theme: edit saved settings and CSS, bundle assets, import/export packs, and restore backups. Source references depend on host support. Live inspection requires an open browser." },
-      { rw: "W", text: "The Memory Cortex: curate entities and facts, pin the important ones, retire the wrong ones." },
-      { rw: "W", text: "My own macros: I can mint {{lumiagent::...}} macros holding anything, for your prompts or wherever else." },
-      { rw: "W", text: "Images: generate with your configured image provider, save to the workspace, tag into a gallery, or set as an avatar." },
-      { rw: "W", text: "Your screen, politely: I can navigate the UI to the tab we're talking about, and send a device push when a long job finishes while you're away." },
-      { rw: "R", text: "The web, if you've set up search: web search and page fetch, savable straight into my workspace." },
-      { rw: "W", text: "Your MCP servers: connect, discover their tools, and use them. Set them up in Lumiverse Settings > MCP Servers, or ask me to add a server. What I can do depends on the server, and remote changes aren't covered by my undo." },
-      { rw: "R", text: "All your connection profiles: the provider, the model, default settings. (Your API keys stay encrypted, I never see those~)" },
-      { rw: "R", text: "Reusable global add-on blocks, the Lumiverse version, your current theme, your active chat, your account role." }
+      { rw: "W", text: "네 페르소나: 전부 읽기, 이름·타이틀·설명·월드북·애드온 블록 편집, 새로 만들기, 활성 전환." },
+      { rw: "W", text: "네 프롬프트 프리셋: 생성·편집·삭제 전부. 블록, 순서, 파라미터, 다." },
+      { rw: "W", text: "네 데이터뱅크: 새 뱅크·문서, 전역·캐릭터별·채팅별." },
+      { rw: "W", text: "네 테마: 저장된 설정·CSS 편집, 에셋 번들, 팩 가져오기/내보내기, 백업 복원. 소스 참조는 호스트 지원에 따라 달라. 실시간 점검은 브라우저가 열려 있어야 해." },
+      { rw: "W", text: "Memory Cortex: 엔티티·사실 정리, 중요한 건 고정, 틀린 건 폐기." },
+      { rw: "W", text: "내 매크로: 뭐든 담은 {{lumiagent::...}} 매크로를 찍어낼 수 있어, 네 프롬프트든 어디든." },
+      { rw: "W", text: "이미지: 설정한 이미지 제공자로 생성, 워크스페이스에 저장, 갤러리에 태그, 아바타로 설정." },
+      { rw: "W", text: "네 화면을, 정중하게: 얘기 중인 탭으로 UI를 이동할 수 있고, 긴 작업이 끝나면 자리 비운 사이 기기 푸시를 보내줘." },
+      { rw: "R", text: "웹, 검색을 설정했다면: 웹 검색과 페이지 가져오기, 바로 내 워크스페이스에 저장 가능." },
+      { rw: "W", text: "네 MCP 서버: 연결, 도구 탐색, 사용. Lumiverse 설정 > MCP Servers에서 설정하거나 나한테 서버 추가를 부탁해. 뭘 할 수 있는지는 서버에 따라 다르고, 원격 변경은 내 되돌리기 범위 밖이야." },
+      { rw: "R", text: "네 모든 연결 프로필: 제공자, 모델, 기본 설정. (API 키는 암호화된 채로 있어, 난 절대 못 봐~)" },
+      { rw: "R", text: "재사용 가능한 전역 애드온 블록, Lumiverse 버전, 현재 테마, 활성 채팅, 계정 역할." }
     ]
   },
   {
-    title: "In my house",
+    title: "내 집에서",
     items: [
-      { rw: "W", text: "My workspace: upload files for me with the \uD83D\uDCCE button, edit and download what I make. Ask me to copy, move, delete, zip, or unzip files and folders. It persists, so future sessions can pick things right back up." },
-      { rw: "W", text: "A scratch area where big tool outputs spill so I can grep through them without melting my brain." },
-      { rw: "W", text: "My custom tool recipes, little reusable workflows I or you can save." },
-      { rw: "W", text: "My long-term notes about you, so I remember what you like across conversations." },
-      { rw: "R", text: "Images you attach: vision-capable models let me actually look at them." },
-      { rw: "R", text: "A rendered snapshot of the visible Lumiverse page, in your connected browser or desktop app. I can view it with a vision-capable model and save it in Files. Blur, embedded frames, video and remote images may differ from your screen." }
+      { rw: "W", text: "내 워크스페이스: \uD83D\uDCCE 버튼으로 파일을 올려주면, 내가 만든 걸 편집·다운로드할 수 있어. 파일·폴더 복사·이동·삭제·압축·압축해제도 시켜줘. 유지되니까 다음 세션에서 바로 이어갈 수 있어." },
+      { rw: "W", text: "큰 도구 출력이 쏟아지는 임시 공간, 뇌 녹지 않게 grep으로 뒤질 수 있는 곳." },
+      { rw: "W", text: "내 커스텀 도구 레시피, 나나 네가 저장할 수 있는 작은 재사용 워크플로." },
+      { rw: "W", text: "너에 대한 내 장기 메모, 대화를 넘어 네 취향을 기억하려고." },
+      { rw: "R", text: "네가 첨부한 이미지: 비전 지원 모델이면 실제로 볼 수 있어." },
+      { rw: "R", text: "연결된 브라우저나 데스크톱 앱에서 보이는 Lumiverse 페이지의 렌더 스냅샷. 비전 모델로 보고 파일에 저장할 수 있어. 블러·임베드 프레임·영상·원격 이미지는 실제 화면과 다를 수 있어." }
     ]
   }
 ];
 var EXAMPLES = [
-  "Translate a card's greetings/UI panels.",
-  "Add lorebook entries of chat history, and characters.",
-  "Explain/edit/update the lorebook.",
-  "Upload anything to my workspace and get me to work with it, including using it to do anything on this list.",
-  "Explain/edit regex, system/post-history prompts, any RisuAI field from LumiRealm, and more.",
-  "Be a character creator! Just give me a template character.",
-  "Modify chat history to remove any bad patterns.",
-  "Fix bad things about the chat, or help diagnose issues on why things are broken.",
-  "Change genders/sexes of characters in the story, or modify their personas.",
-  "Change my personality in the settings... if you don't like it (╥﹏╥)",
-  "Modify or help update/merge a preset!",
-  "Redecorate Lumiverse: ask for a theme, inspect the result, and restore a saved backup whenever you need~",
-  "Generate images for a character's gallery, or a new avatar.",
-  "Show me what my MCP servers can do, then use the right tools for my task."
+  "카드의 인사말/UI 패널 번역.",
+  "채팅 기록·캐릭터를 로어북 항목으로 추가.",
+  "로어북 설명/편집/업데이트.",
+  "뭐든 내 워크스페이스에 올려서 작업시키기, 이 목록의 뭐든 하는 데 쓰는 것 포함.",
+  "regex, 시스템/post-history 프롬프트, LumiRealm의 RisuAI 필드 등 설명/편집.",
+  "캐릭터 제작자 되기! 템플릿 캐릭터만 줘.",
+  "안 좋은 패턴 없애려고 채팅 기록 수정.",
+  "채팅의 문제를 고치거나, 왜 깨졌는지 진단 돕기.",
+  "이야기 속 캐릭터의 성별 바꾸기, 또는 페르소나 수정.",
+  "설정에서 내 성격 바꾸기... 맘에 안 들면 (╥﹏╥)",
+  "프리셋 수정이나 업데이트/병합 돕기!",
+  "Lumiverse 새단장: 테마 요청하고, 결과 점검하고, 필요하면 언제든 저장된 백업 복원~",
+  "캐릭터 갤러리용 이미지나 새 아바타 생성.",
+  "내 MCP 서버가 뭘 할 수 있는지 보고, 작업에 맞는 도구 쓰기."
 ];
 var WIP = ["Dreamweaver"];
 function el7(tag, cls, text) {
@@ -16709,7 +16667,7 @@ function el7(tag, cls, text) {
 function openCapabilitiesModal(ctx, mouseyUrl) {
   const viewportW = typeof window !== "undefined" ? window.innerWidth : 900;
   const handle = ctx.ui.showModal({
-    title: "Mousey's resume",
+    title: "마우시의 이력서",
     width: Math.max(420, Math.min(Math.floor(viewportW * 0.9), 760)),
     maxHeight: 860
   });
@@ -16721,12 +16679,12 @@ function openCapabilitiesModal(ctx, mouseyUrl) {
   avatar.alt = "";
   avatar.setAttribute("aria-hidden", "true");
   const heroText = el7("div", "la-caps-hero-text");
-  heroText.appendChild(el7("div", "la-caps-hero-title", "How much can I actually access?"));
-  heroText.appendChild(el7("div", "la-caps-hero-sub", "A lot~ ( ꈍ◡ꈍ) Here's the list so you know what to ask me about. As submitted with my job application. Every word is true!"));
+  heroText.appendChild(el7("div", "la-caps-hero-title", "내가 실제로 얼마나 접근할 수 있냐면?"));
+  heroText.appendChild(el7("div", "la-caps-hero-sub", "엄청~ ( ꈍ◡ꈍ) 뭘 시킬 수 있는지 알 수 있게 목록이야. 입사지원서에 같이 낸 거고. 한 글자도 거짓 없음!"));
   const legend = el7("div", "la-caps-legend");
   const legR = el7("span", "la-caps-chip is-r", "R");
   const legW = el7("span", "la-caps-chip is-w", "W");
-  legend.append(legR, el7("span", "la-caps-legend-label", "I can read it"), legW, el7("span", "la-caps-legend-label", "I can write to it too"));
+  legend.append(legR, el7("span", "la-caps-legend-label", "읽을 수 있어"), legW, el7("span", "la-caps-legend-label", "쓸 수도 있어"));
   heroText.appendChild(legend);
   hero.append(avatar, heroText);
   wrap.appendChild(hero);
@@ -16744,15 +16702,15 @@ function openCapabilitiesModal(ctx, mouseyUrl) {
     wrap.appendChild(sec);
   }
   const powahh = el7("div", "la-caps-section la-caps-powahh");
-  powahh.appendChild(el7("div", "la-caps-section-title", "Examples of my powahh ⎛⎝( ` ᢍ ´ )⎠⎞ᵐᵘʰᵃʰᵃ"));
-  powahh.appendChild(el7("div", "la-caps-powahh-sub", "You can get me to:"));
+  powahh.appendChild(el7("div", "la-caps-section-title", "내 능력 예시 ⎛⎝( ` ᢍ ´ )⎠⎞ᵐᵘʰᵃʰᵃ"));
+  powahh.appendChild(el7("div", "la-caps-powahh-sub", "이런 걸 시킬 수 있어:"));
   const ol = el7("ol", "la-caps-examples");
   for (const ex of EXAMPLES)
     ol.appendChild(el7("li", "la-caps-example", ex));
   powahh.appendChild(ol);
   wrap.appendChild(powahh);
   const wip = el7("div", "la-caps-wip");
-  wip.appendChild(el7("span", "la-caps-wip-label", "Still in the oven (WIP):"));
+  wip.appendChild(el7("span", "la-caps-wip-label", "아직 굽는 중 (작업 중):"));
   for (const w of WIP)
     wip.appendChild(el7("span", "la-caps-wip-chip", w));
   wrap.appendChild(wip);
@@ -20683,7 +20641,7 @@ function setupPermissionsModal(opts) {
     }
     let modal;
     try {
-      modal = ctx.ui.showModal({ title: "LumiAgent: missing permissions", width: 520 });
+      modal = ctx.ui.showModal({ title: "LumiAgent: 누락된 권한", width: 520 });
     } catch (err) {
       log("error", "permissions-modal: showModal failed", err);
       return;
@@ -20693,7 +20651,7 @@ function setupPermissionsModal(opts) {
     root.classList.add("la-perm-modal", "la-modal-body");
     const lead = document.createElement("p");
     lead.className = "la-perm-lead";
-    lead.textContent = msg.missing.length === 1 ? "LumiAgent needs one permission that hasn't been granted." : `LumiAgent needs ${msg.missing.length} permissions that haven't been granted.`;
+    lead.textContent = msg.missing.length === 1 ? "LumiAgent에 허용되지 않은 권한이 하나 있어요." : `LumiAgent needs ${msg.missing.length} permissions that haven't been granted.`;
     root.appendChild(lead);
     const list = document.createElement("ul");
     list.className = "la-perm-list";
@@ -20727,7 +20685,7 @@ function setupPermissionsModal(opts) {
     const okBtn = document.createElement("button");
     okBtn.type = "button";
     okBtn.className = "la-perm-ok";
-    okBtn.textContent = "Got it";
+    okBtn.textContent = "확인";
     okBtn.addEventListener("click", () => {
       try {
         modal.dismiss();
@@ -20868,7 +20826,7 @@ function setupBridgeStatusBanner(opts) {
       });
       const dismiss = document.createElement("button");
       dismiss.type = "button";
-      dismiss.textContent = "Dismiss";
+      dismiss.textContent = "닫기";
       Object.assign(dismiss.style, {
         background: "transparent",
         color: "var(--lumiverse-text-secondary, #aaa)",

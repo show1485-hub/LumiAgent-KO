@@ -35,7 +35,7 @@ export function setupPermissionsModal(opts: {
 
     let modal: SpindleModalHandle;
     try {
-      modal = ctx.ui.showModal({ title: "LumiAgent: missing permissions", width: 520 });
+      modal = ctx.ui.showModal({ title: "LumiAgent: 누락된 권한", width: 520 });
     } catch (err) {
       log("error", "permissions-modal: showModal failed", err);
       return;
@@ -48,7 +48,7 @@ export function setupPermissionsModal(opts: {
     const lead = document.createElement("p");
     lead.className = "la-perm-lead";
     lead.textContent = msg.missing.length === 1
-      ? "LumiAgent needs one permission that hasn't been granted."
+      ? "LumiAgent에 허용되지 않은 권한이 하나 있어요."
       : `LumiAgent needs ${msg.missing.length} permissions that haven't been granted.`;
     root.appendChild(lead);
 
@@ -85,7 +85,7 @@ export function setupPermissionsModal(opts: {
     const okBtn = document.createElement("button");
     okBtn.type = "button";
     okBtn.className = "la-perm-ok";
-    okBtn.textContent = "Got it";
+    okBtn.textContent = "확인";
     okBtn.addEventListener("click", () => {
       try { modal.dismiss(); } catch { /* */ }
     });

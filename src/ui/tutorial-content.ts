@@ -61,27 +61,27 @@ export interface TutQuizStep extends TutStepBase {
 export type TutStep = TutSayStep | TutQuizStep;
 
 // Reaction beats the engine plays before the why line.
-export const VERDICT_RIGHT: readonly VnLine[] = [fx("*happy tail flick!*", "happy"), s("Correct! Ehehe~", "happy")];
-export const VERDICT_WRONG: readonly VnLine[] = [fx("*squeak.*", "devastated"), s("N-not quite...", "devastated")];
+export const VERDICT_RIGHT: readonly VnLine[] = [fx("*happy tail flick!*", "happy"), s("정답! 에헤헤~", "happy")];
+export const VERDICT_WRONG: readonly VnLine[] = [fx("*squeak.*", "devastated"), s("아-아니야...", "devastated")];
 
 export const TUTORIAL_STEPS: readonly TutStep[] = [
   {
     kind: "say",
     lines: [
-      p("The drawer slides open. Something small is already inside, wrestling a giant stack of index cards.", "cardboard"),
+      p("드로어가 스르륵 열린다. 안에선 뭔가 작은 게 이미 거대한 인덱스 카드 더미와 씨름 중이다.", "cardboard"),
       fx("*fwump. fwumpfwump.*", "cardboard"),
-      s("Wah!! ...O-oh. You're here! H-hello! I'm Mousey, your new workshop assistant. T-This is my first shift, I'm very qualified. Please ignore the cards.", "dizzy"),
-      t("Smooth, Mousey. Very smooth.", "devastated"),
+      s("와!! ...아-앗. 왔구나! 아-안녕! 난 마우시, 네 새 작업실 조수야. 처-첫 근무인데, 나 엄청 유능해. 카드는 못 본 걸로 해줘.", "dizzy"),
+      t("매끄럽다, 마우시. 아주 매끄러워.", "devastated"),
     ],
   },
   {
     kind: "say",
     lines: [
-      p("She dusts herself off and starts flipping through the fallen cards, sorting as she goes. You see a scandalous looking greeting, and lorebook entry that just says 'cat??'.", "excited"),
-      s("Ohhh, there's so much to DO here. Ehehe~", "excited"),
-      s("Ahem. So I'm your new assistant. You did read my resume before hiring me, right?", "smug"),
-      t("They didn't read the resume.", "deadpan"),
-      s("This.. \"manual\" says orientation comes first, though! I also have questions for you. It's not a test! ...Okay. It's a tiny test.", "soft"),
+      p("그녀가 옷을 털고 떨어진 카드를 넘기며 정리하기 시작한다. 야릇해 보이는 인사말과, 그냥 '고양이??'라고만 적힌 로어북 항목이 보인다.", "excited"),
+      s("오오, 여기 할 게 진짜 많다. 에헤헤~", "excited"),
+      s("흠흠. 그래서 내가 네 새 조수야. 고용하기 전에 내 이력서는 읽었지?", "smug"),
+      t("이력서 안 읽었다.", "deadpan"),
+      s("근데 이.. \"매뉴얼\"엔 오리엔테이션이 먼저래! 너한테 질문도 있어. 시험 아니야! ...그래. 아주 작은 시험이야.", "soft"),
     ],
   },
 
@@ -90,9 +90,9 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     kind: "say",
     anchor: "char-row",
     lines: [
-      p("She scampers up to the header and pats the dropdown, proudly.", "smug"),
-      s("So I'm an assistant you can talk with! This picks which character card I'm reading. And the little pin next to it picks which chat I'm allowed to read, so when you say 'this chat', I don't need to dig through your chat list.", "happy-2"),
-      t("Guessing wrong would be SO embarrassing. ...It seems you have... interesting chats.", "shifty"),
+      p("그녀가 헤더로 쪼르르 올라가 드롭다운을 자랑스럽게 톡톡 친다.", "smug"),
+      s("난 대화할 수 있는 조수야! 이걸로 내가 읽을 캐릭터 카드를 골라. 옆의 작은 핀은 내가 읽어도 되는 채팅을 정하고, 그래서 '이 채팅'이라고 하면 네 채팅 목록을 뒤질 필요가 없어.", "happy-2"),
+      t("틀리게 추측하면 엄청 창피하잖아. ...너 보니까... 흥미로운 채팅이 많네.", "shifty"),
     ],
   },
   {
@@ -100,34 +100,34 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     id: "q_focus",
     anchor: "char-row",
     lines: [
-      p("She flips the clipboard around. It's slightly too big for her.", "smug"),
-      s("Question one! You want me to add a greeting in your weird chat with \"Seraphina\". What do you set up first?", "smug"),
+      p("그녀가 클립보드를 뒤집는다. 몸에 비해 살짝 크다.", "smug"),
+      s("질문 하나! \"Seraphina\"랑의 그 이상한 채팅에 인사말을 추가해달라고 쳐. 뭐부터 세팅해?", "smug"),
     ],
     options: [
-      { text: "Pick \"Seraphina\" in the dropdown and pin that chat", correct: true },
-      { text: "Nothing, she can smell which chat you mean" },
-      { text: "Paste the whole chat into the message box" },
-      { text: "Rename the chat to 'the weird one' so she can find it" },
+      { text: "드롭다운에서 \"Seraphina\"를 고르고 그 채팅을 고정", correct: true },
+      { text: "아무것도, 어떤 채팅인지 냄새로 안다" },
+      { text: "채팅 전체를 메시지 칸에 붙여넣기" },
+      { text: "찾기 쉽게 채팅 이름을 '이상한 거'로 바꾸기" },
     ],
-    why: "I teeechnically don't need you to select character or chat, but I'll have to use some tokens to find them. It's better if you pin them instead!.",
+    why: "기술적으론 캐릭터나 채팅을 꼭 고를 필요는 없는데, 찾느라 토큰을 좀 써야 해. 그냥 고정해두는 게 나아!",
   },
   {
     kind: "say",
     anchor: "conn",
     lines: [
-      p("She hops down toward the connection picker and lands on her face."),
+      p("그녀가 연결 선택기 쪽으로 뛰어내리다 얼굴부터 착지한다."),
       fx("*thump.*", "dizzy"),
-      s("AH FUCK", "dizzy"),
-      s("Ahaha! I'm okay!", "soft"),
-      s("This is where you pick my model. Get me a strong one with a big memory, 256k context or more is comfy. A small context forgets what it's doing, and then we're both sad.", "happy-2"),
+      s("으아 씨", "dizzy"),
+      s("아하하! 나 괜찮아!", "soft"),
+      s("여기서 내 모델을 골라. 기억력 큰 강한 걸로 줘, 256k 컨텍스트 이상이면 편해. 작은 컨텍스트는 자기가 뭐 하던지 까먹고, 그럼 둘 다 슬퍼져.", "happy-2"),
     ],
   },
   {
     kind: "say",
     anchor: "sessions",
     lines: [
-      s("Conversations with me are \"sessions\"! Find sessions with the list button, and make new sessions with the plus button.", "happy"),
-      t("I'll be their ChatGPT!", "happy"),
+      s("나랑의 대화는 \"세션\"이야! 목록 버튼으로 세션을 찾고, 플러스 버튼으로 새 세션을 만들어.", "happy"),
+      t("내가 걔네 ChatGPT가 돼줄게!", "happy"),
     ],
   },
 
@@ -136,17 +136,17 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     kind: "say",
     anchor: "composer",
     lines: [
-      s("And you talk to me riiight down here!", "happy"),
+      s("그리고 나한테는 바로 여어기 아래에서 말 걸면 돼!", "happy"),
     ],
   },
   {
     kind: "say",
     anchor: "composer",
     lines: [
-      p("She straightens up. This is clearly the part she rehearsed in the mirror.", "determined-2"),
+      p("그녀가 자세를 바로 한다. 거울 보고 연습한 게 분명한 대목이다.", "determined-2"),
       fx("*BAM!*", "determined"),
-      p("A tiny hand slams the desk. Then points across the room."),
-      s("Important! Words are cheap so I don't use words! No words! I change your things with 🌟tools🌟. And after I use those tools, it leaves a changelog in the \"Workshop\"!", "determined"),
+      p("작은 손이 책상을 탁 친다. 그러고 방 건너편을 가리킨다."),
+      s("중요! 말은 싸니까 난 말로 안 해! 말 안 해! 난 🌟도구🌟로 네 걸 바꿔. 그 도구를 쓰고 나면 \"작업실(Workshop)\"에 변경 기록이 남아!", "determined"),
     ],
   },
   // ── the workshop ──
@@ -154,9 +154,9 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     kind: "say",
     anchor: "workshop",
     lines: [
-      s("This button is the Workshop! Everything I change lands there as a little before-and-after card, old text and new text side by side. You can undo one card, or a whole session in one go. So even if I trip...", "happy-2"),
+      s("이 버튼이 작업실이야! 내가 바꾼 건 전부 '이전/이후' 카드로 여기 떨어져, 옛 텍스트랑 새 텍스트가 나란히. 카드 하나만 되돌리거나, 세션 전체를 한 번에 되돌릴 수 있어. 그러니 내가 넘어져도...", "happy-2"),
       fx("*wobble... wobble...AAAA*", "nervous", "fall"),
-      s("...nothing breaks forever. It's mouse-proofed. I checked just now.", "smug"),
+      s("...영원히 망가지는 건 없어. 쥐 방지 처리됐어. 방금 확인했어.", "smug"),
     ],
   },
   {
@@ -164,40 +164,40 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     id: "q_tools",
     anchor: "workshop",
     lines: [
-      s("Question two! I say 'Done! I rewrote the greeting~', where do you see the change?", "smug"),
+      s("질문 둘! 내가 '완료! 인사말 다시 썼어~'라고 하면, 변경은 어디서 봐?", "smug"),
     ],
     options: [
-      { text: "In the Workshop!", correct: true },
-      { text: "No one will ever know." },
-      { text: "Ask the discord." },
-      { text: "She is lying." },
+      { text: "작업실에서!", correct: true },
+      { text: "아무도 모를 거야." },
+      { text: "디스코드에 물어봐." },
+      { text: "그녀는 거짓말 중이다." },
     ],
-    why: "All my edits leave revertable changelogs in the Workshop!",
+    why: "내 모든 수정은 작업실에 되돌릴 수 있는 변경 기록을 남겨!",
   },
   {
     kind: "quiz",
     id: "q_revert",
     anchor: "workshop",
     lines: [
-      s("Question three! Let's say I made five edits. Four are great, one is a crime against humanity. What do you do?", "smug"),
+      s("질문 셋! 내가 수정 다섯 개 했다 치자. 넷은 훌륭한데 하나가 인류에 대한 범죄야. 어떻게 해?", "smug"),
     ],
     options: [
-      { text: "Open the Workshop and revert that edit", correct: true },
-      { text: "Delete the session, that undoes everything" },
-      { text: "Demand an apology in chat, passionately cussing her out" },
-      { text: "Smash your keyboard" },
+      { text: "작업실을 열고 그 수정을 되돌리기", correct: true },
+      { text: "세션을 삭제하기, 그럼 전부 취소됨" },
+      { text: "채팅에서 사과를 요구하며 열정적으로 욕하기" },
+      { text: "키보드를 부수기" },
     ],
-    why: "You should know better than to get mad.",
+    why: "화내면 안 되는 거 알잖아.",
   },
   {
     kind: "say",
     anchor: "workshop",
     lines: [
-      s("The Workshop also has a Files tab. That's my own filesystem! Drop things in for me to read, and whatever I make, drafts, exports, image gens, will go there too. I can copy, move, delete, zip, and unzip files there. File changes aren't part of the Workshop's undo history.", "happy"),
-      s("Memory vault and chat-link changes do go in Workshop. If you've changed the same value yourself, undo pauses. And I keep a new vault if any chat still links to it.", "neutral"),
-      s("My own manuals live in there too, under docs. I read them.", "smug"),
-      t("Most of them.", "shifty"),
-      s("All of them!", "determined-2"),
+      s("작업실엔 파일 탭도 있어. 그게 내 파일시스템이야! 읽을 걸 넣어주면, 내가 만든 것도—초안, 내보내기, 이미지 생성—다 거기 가. 파일 복사·이동·삭제·압축·압축해제 다 돼. 파일 변경은 작업실 되돌리기 기록엔 안 들어가.", "happy"),
+      s("메모리 보관함과 채팅 링크 변경은 작업실에 들어가. 같은 값을 네가 직접 바꿨으면 되돌리기가 멈춰. 그리고 아직 링크가 걸린 채팅이 있으면 새 보관함은 남겨둬.", "neutral"),
+      s("내 매뉴얼도 거기 docs 밑에 있어. 나 그거 읽어.", "smug"),
+      t("대부분은.", "shifty"),
+      s("전부 다!", "determined-2"),
     ],
   },
 
@@ -206,16 +206,16 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     kind: "say",
     anchor: "composer",
     lines: [
-      s("You want to be OPTIMAL?? You can steer me or queue messages! Send me a message when I'm working to steer!", "excited-2"),
-      t("Mwahaha I stole this from OpenAI Codex.", "mischief"),
+      s("최적으로 가고 싶어?? 날 조종하거나 메시지를 대기열에 넣을 수 있어! 내가 일하는 중에 메시지 보내면 방향을 틀 수 있어!", "excited-2"),
+      t("으하하 이거 OpenAI Codex에서 훔쳤어.", "mischief"),
     ],
   },
   {
     kind: "say",
     anchor: "compact",
     lines: [
-      s("This ring shows how much context we've used. I compact automatically near the limit unless you turn off Automatic compaction in Agent settings. You can always click the ring to compact manually."),
-      s("It's fine! Probably. But avoid it when you can!", "determined-2"),
+      s("이 링은 우리가 컨텍스트를 얼마나 썼는지 보여줘. 에이전트 설정에서 자동 압축을 끄지 않는 한, 한계 근처에서 자동으로 압축해. 링을 클릭하면 언제든 수동 압축도 돼."),
+      s("괜찮아! 아마도. 그래도 가능하면 피해!", "determined-2"),
     ],
   },
 
@@ -224,9 +224,9 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     kind: "say",
     anchor: "settings",
     lines: [
-      p("She taps the side of her head, then nearly drops the clipboard."),
+      p("그녀가 머리 옆을 톡톡 치다가 클립보드를 떨어뜨릴 뻔한다."),
       fx("*fumble... caught it!*", "dizzy"),
-      s("I keep a notes file called agent.md, in my Files tab or through this settings gear. I read it at the start of every session. So... don't put a anything bad in there.", "neutral"),
+      s("난 agent.md라는 메모 파일을 파일 탭이나 이 설정 톱니에서 관리해. 매 세션 시작할 때 읽어. 그러니... 거기에 이상한 거 넣지 마.", "neutral"),
     ],
   },
   {
@@ -234,15 +234,15 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     id: "q_notes",
     anchor: "settings",
     lines: [
-      s("Question four! You want me to ALWAYS write dialogue in British English, in every future session. Where do you put it?", "smug"),
+      s("질문 넷! 앞으로 모든 세션에서 내가 항상 영국식 영어로 대사를 쓰게 하고 싶어. 어디에 넣어?", "smug"),
     ],
     options: [
-      { text: "In agent.md, her notes file", correct: true },
-      { text: "Say it once in chat and trust her to remember" },
-      { text: "You request it as a feature to amousepad" },
-      { text: "You yell loudly at your computer" },
+      { text: "그녀의 메모 파일 agent.md에", correct: true },
+      { text: "채팅에서 한 번 말하고 기억하길 믿기" },
+      { text: "amousepad에 기능으로 요청하기" },
+      { text: "컴퓨터에 대고 크게 소리치기" },
     ],
-    why: "You can edit agent.md, OR you can tell me to edit it instead!",
+    why: "agent.md를 직접 편집하거나, 나한테 대신 편집하라고 시켜도 돼!",
   },
 
   // ── making her yours ──
@@ -250,8 +250,8 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     kind: "say",
     anchor: "settings",
     lines: [
-      p("She fidgets with the hem of her sleeve.", "embarrassed"),
-      s("The gear also holds a Persona box. That's... me. Who I am. And a System prompt body, which is how I work. You can rewrite either one. Even the mousegirl part.", "embarrassed"),
+      p("그녀가 소매 끝을 만지작거린다.", "embarrassed"),
+      s("톱니엔 페르소나 상자도 있어. 그게... 나야. 내가 누구인지. 그리고 시스템 프롬프트 본문은 내가 어떻게 일하는지고. 둘 다 다시 써도 돼. 쥐소녀 부분까지도.", "embarrassed"),
       s("...", "pleading"),
     ],
   },
@@ -260,21 +260,21 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     id: "q_persona",
     anchor: "settings",
     lines: [
-      s("Ahem anyway, question five! Last one! You'd rather have a devilish, ELDRICH-looking entity named Gabriel instead of me. Where do you change that?", "embarrassed"),
+      s("흠흠 아무튼, 질문 다섯! 마지막! 나 대신 Gabriel이라는 악마같고 엘드리치한 존재가 더 좋대. 어디서 바꿔?", "embarrassed"),
     ],
     options: [
-      { text: "The settings gear, in the Persona box", correct: true },
-      { text: "In agent.md, the notes file" },
-      { text: "In the character card" },
-      { text: "You can't. Mousey is forever" },
+      { text: "설정 톱니, 페르소나 상자에서", correct: true },
+      { text: "메모 파일 agent.md에" },
+      { text: "캐릭터 카드에서" },
+      { text: "못 바꿔. 마우시는 영원해" },
     ],
-    why: "...'Mousey is forever' was emotionally correct, though.",
+    why: "...그래도 '마우시는 영원해'는 감정적으론 맞았어.",
   },
   {
     kind: "say",
     anchor: "settings",
     lines: [
-      s("There's a more options in settings: an approval modal, speed and memory limits, TPM or RPM limits, and a reasoning effort.", "neutral"),
+      s("설정엔 옵션이 더 있어: 승인 창, 속도·메모리 한도, TPM/RPM 한도, 추론 강도.", "neutral"),
     ],
   },
 
@@ -283,15 +283,15 @@ export const TUTORIAL_STEPS: readonly TutStep[] = [
     kind: "say",
     anchor: "expand",
     lines: [
-      s("Feeling cramped? This arrow makes the drawer fullscreen! Esc puts it back. I fit either way.", "happy-2"),
-      s("I'm a mouse.", "happy-2"),
+      s("좁아? 이 화살표로 드로어를 전체화면으로! Esc 누르면 원래대로. 난 어느 쪽이든 괜찮아.", "happy-2"),
+      s("난 쥐야.", "happy-2"),
     ],
   },
   {
     kind: "say",
     lines: [
-      p("She hops onto the desk. The checklist is, at last, fully crossed out.", "soft"),
-      s("That's all! If you're ever lost, just ask me. 'What can you do?', 'Why did that break?', 'Please change the CSS of LumiRealm into SillyTavern' I have access to docs, and explaining things is half my job~", "soft"),
+      p("그녀가 책상 위로 폴짝 오른다. 체크리스트가 드디어 전부 지워졌다.", "soft"),
+      s("이게 다야! 헷갈리면 그냥 물어봐. '뭘 할 수 있어?', '저거 왜 깨졌어?', 'LumiRealm의 CSS를 SillyTavern으로 바꿔줘' 나 docs에 접근되고, 설명하는 게 내 일의 절반이야~", "soft"),
     ],
   },
 ];
@@ -304,24 +304,24 @@ export function tutorialQuizCount(): number {
 export function tutorialFinale(score: number, total: number): readonly VnLine[] {
   if (score >= total) {
     return [
-      p("She stares at the clipboard. Then at you. Then back at the clipboard.", "deadpan"),
+      p("그녀가 클립보드를 본다. 그다음 너를. 그다음 다시 클립보드를.", "deadpan"),
       fx("*scribble scribble scribble*", "deadpan"),
       s(`${score} out of ${total}. A PERFECT score! I'm putting a gold star on your file. You may now operate the mouse~`, "excited"),
-      p("She walks away giggling manically.", "mischief"),
+      p("그녀가 미친 듯이 키득대며 걸어간다.", "mischief"),
       fx("mwahaha MWAHHAHA", "mischief"),
     ];
   }
   if (score >= total - 2) {
     return [
-      p("She stares at the clipboard. Then at you. Then back at the clipboard.", "deadpan"),
+      p("그녀가 클립보드를 본다. 그다음 너를. 그다음 다시 클립보드를.", "deadpan"),
       s(`${score} out of ${total}. W-we'll call that a warm-up lap! If you ever need a reminder, you can find me in the 3 dots menu thing at the top.`, "soft"),
-      p("She looks at you with an unreadable expression, and leaves.", "soft")
+      p("그녀가 읽을 수 없는 표정으로 너를 보고는 떠난다.", "soft")
     ];
   }
   return [
-    p("She looks at the clipboard for a long moment, then quietly turns it face-down.", "deadpan"),
-    t("You'll be fine. Probably. I'll be here.", "deadpan"),
+    p("그녀가 클립보드를 한참 보더니, 조용히 뒤집어 엎어둔다.", "deadpan"),
+    t("넌 괜찮을 거야. 아마도. 난 여기 있을게.", "deadpan"),
     fx("*pat pat*", "deadpan"),
-    p("She gives you a reassuring pat.", "deadpan"),
+    p("그녀가 안심시키듯 토닥여준다.", "deadpan"),
   ];
 }

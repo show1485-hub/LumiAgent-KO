@@ -154,76 +154,76 @@ function describeToolActivity(name: string, args: Record<string, unknown>): { ki
   switch (name) {
     case "workspace": {
       const action = s("action") ?? "inspect";
-      const verb = ({ read: "Reading", list: "Listing", write: "Writing", edit: "Editing", copy: "Copying", move: "Moving", unzip: "Extracting", zip: "Archiving", delete: "Deleting", mkdir: "Creating folder" } as Record<string, string>)[action] ?? "Inspecting";
+      const verb = ({ read: "읽기", list: "목록", write: "쓰기", edit: "편집", copy: "복사", move: "이동", unzip: "압축 해제", zip: "압축", delete: "삭제", mkdir: "폴더 생성" } as Record<string, string>)[action] ?? "점검";
       return { kind: ["write", "edit", "move", "delete", "mkdir", "unzip"].includes(action) ? "write" : "read", verb, target: s("path") ?? s("from") ?? "workspace" };
     }
-    case "inspect_theme": return { kind: "read", verb: "Inspecting", target: s("query") ?? s("selector") ?? s("component") ?? "theme" };
-    case "edit_theme": return { kind: "write", verb: args["validate_only"] ? "Validating" : "Updating", target: "theme" };
-    case "capture_ui": return { kind: "read", verb: "Capturing", target: "current interface" };
+    case "inspect_theme": return { kind: "read", verb: "점검", target: s("query") ?? s("selector") ?? s("component") ?? "theme" };
+    case "edit_theme": return { kind: "write", verb: args["validate_only"] ? "검증" : "업데이트", target: "theme" };
+    case "capture_ui": return { kind: "read", verb: "캡처", target: "현재 화면" };
     // Path-based read/edit/inspect/list/grep — the workhorses.
-    case "read": return { kind: "read", verb: "Reading", target: describePath(s("path")) };
-    case "inspect": return { kind: "read", verb: "Inspecting", target: describePath(s("path")) };
-    case "list": return { kind: "read", verb: "Listing", target: describePathContainer(s("path") ?? "") ?? describePath(s("path")) };
-    case "grep": { const p = s("pattern"); return { kind: "search", verb: "Searching", target: p ? `for ${JSON.stringify(truncate(p, 40))}` : "the card" }; }
-    case "edit": return { kind: "write", verb: "Editing", target: describePath(s("path")) };
-    case "rewrite": return { kind: "write", verb: "Rewriting", target: describePath(s("path")) };
-    case "set": return { kind: "write", verb: "Setting", target: describePath(s("path")) };
-    case "list_characters": return { kind: "read", verb: "Listing", target: "characters" };
-    case "list_connections": return { kind: "read", verb: "Listing", target: "connections" };
-    case "inspect_council": return { kind: "read", verb: "Inspecting", target: `Council ${s("section") ?? "settings"}` };
-    case "inspect_dlc": return { kind: "read", verb: "Inspecting", target: `DLC ${s("category") ?? "catalog"}` };
-    case "list_memory_vaults": return { kind: "read", verb: "Listing", target: "memory vaults" };
-    case "read_memory_vault": return { kind: "read", verb: "Reading", target: `memory vault ${s("section") ?? "summary"}` };
-    case "create_memory_vault": return { kind: "create", verb: "Creating", target: `memory vault ${s("name") ?? ""}` };
-    case "rename_memory_vault": return { kind: "write", verb: "Renaming", target: `memory vault to ${s("name") ?? ""}` };
-    case "list_memory_links": return { kind: "read", verb: "Listing", target: "memory links" };
-    case "attach_memory_link": return { kind: "create", verb: "Attaching", target: s("vault_id") ? "memory vault" : "chat memories" };
-    case "set_memory_link_enabled": return { kind: "write", verb: args["enabled"] === true ? "Enabling" : "Disabling", target: "memory link" };
-    case "survey_cjk": return { kind: "search", verb: "Surveying", target: "CJK runs across the card" };
-    case "audit_card_coverage": { const lang = s("source_lang") ?? "cjk"; return { kind: "search", verb: "Auditing", target: `${lang} coverage` }; }
-    case "update_character": return { kind: "write", verb: "Updating", target: `character (${Object.keys((args["patch"] as Record<string, unknown>) ?? {}).join(", ")})` };
-    case "update_regex_script": return { kind: "write", verb: "Updating", target: `regex ${shortId(s("script_id") ?? "?")} metadata` };
+    case "read": return { kind: "read", verb: "읽기", target: describePath(s("path")) };
+    case "inspect": return { kind: "read", verb: "점검", target: describePath(s("path")) };
+    case "list": return { kind: "read", verb: "목록", target: describePathContainer(s("path") ?? "") ?? describePath(s("path")) };
+    case "grep": { const p = s("pattern"); return { kind: "search", verb: "검색", target: p ? `for ${JSON.stringify(truncate(p, 40))}` : "카드" }; }
+    case "edit": return { kind: "write", verb: "편집", target: describePath(s("path")) };
+    case "rewrite": return { kind: "write", verb: "재작성", target: describePath(s("path")) };
+    case "set": return { kind: "write", verb: "설정", target: describePath(s("path")) };
+    case "list_characters": return { kind: "read", verb: "목록", target: "캐릭터" };
+    case "list_connections": return { kind: "read", verb: "목록", target: "연결" };
+    case "inspect_council": return { kind: "read", verb: "점검", target: `Council ${s("section") ?? "settings"}` };
+    case "inspect_dlc": return { kind: "read", verb: "점검", target: `DLC ${s("category") ?? "catalog"}` };
+    case "list_memory_vaults": return { kind: "read", verb: "목록", target: "메모리 보관함" };
+    case "read_memory_vault": return { kind: "read", verb: "읽기", target: `memory vault ${s("section") ?? "summary"}` };
+    case "create_memory_vault": return { kind: "create", verb: "생성", target: `memory vault ${s("name") ?? ""}` };
+    case "rename_memory_vault": return { kind: "write", verb: "이름 변경", target: `memory vault to ${s("name") ?? ""}` };
+    case "list_memory_links": return { kind: "read", verb: "목록", target: "메모리 링크" };
+    case "attach_memory_link": return { kind: "create", verb: "연결", target: s("vault_id") ? "memory vault" : "채팅 메모리" };
+    case "set_memory_link_enabled": return { kind: "write", verb: args["enabled"] === true ? "활성화" : "비활성화", target: "memory link" };
+    case "survey_cjk": return { kind: "search", verb: "조사", target: "CJK runs across the card" };
+    case "audit_card_coverage": { const lang = s("source_lang") ?? "cjk"; return { kind: "search", verb: "점검", target: `${lang} coverage` }; }
+    case "update_character": return { kind: "write", verb: "업데이트", target: `character (${Object.keys((args["patch"] as Record<string, unknown>) ?? {}).join(", ")})` };
+    case "update_regex_script": return { kind: "write", verb: "업데이트", target: `regex ${shortId(s("script_id") ?? "?")} metadata` };
     case "update_world_book_entry": {
       const many = Array.isArray(args["entry_ids"]) ? args["entry_ids"].length : 0;
       const target = s("entry_id") ? `world book entry ${shortId(s("entry_id")!)} metadata`
         : many > 0 ? `${many} world book ${many === 1 ? "entry" : "entries"}`
         : s("book_id") ? `entries in world book ${shortId(s("book_id")!)}` : "world book entries";
-      return { kind: "write", verb: "Updating", target };
+      return { kind: "write", verb: "업데이트", target };
     }
-    case "create": return { kind: "create", verb: "Creating", target: describePath(s("path")) };
-    case "delete": return { kind: "delete", verb: "Deleting", target: describePath(s("path")) };
-    case "apply_glossary": { const e = (args["entries"] as Record<string, unknown>) ?? {}; const dry = args["dry_run"] === true; return { kind: dry ? "search" : "write", verb: dry ? "Dry-running" : "Applying", target: `glossary (${Object.keys(e).length} entries)` }; }
-    case "test_regex": return { kind: "test", verb: "Testing", target: "regex pattern" };
-    case "count_cjk_chars": return { kind: "read", verb: "Counting", target: "CJK chars" };
+    case "create": return { kind: "create", verb: "생성", target: describePath(s("path")) };
+    case "delete": return { kind: "delete", verb: "삭제", target: describePath(s("path")) };
+    case "apply_glossary": { const e = (args["entries"] as Record<string, unknown>) ?? {}; const dry = args["dry_run"] === true; return { kind: dry ? "search" : "write", verb: dry ? "시험 실행" : "적용", target: `glossary (${Object.keys(e).length} entries)` }; }
+    case "test_regex": return { kind: "test", verb: "테스트", target: "regex 패턴" };
+    case "count_cjk_chars": return { kind: "read", verb: "세기", target: "CJK 글자" };
     // External provider surfaces (phone-line protocol).
-    case "list_external": { const sid = s("surface_id"); return { kind: "read", verb: "Listing", target: sid ? `${humanizeSurfaceId(sid)} items` : "external items" }; }
-    case "read_external": return { kind: "read", verb: "Reading", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
-    case "edit_external": return { kind: "write", verb: "Editing", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
-    case "update_external": return { kind: "write", verb: "Updating", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
-    case "grep_external": { const p = s("pattern"); const sid = humanizeSurfaceId(s("surface_id")); return { kind: "search", verb: "Searching", target: p ? `${sid} for ${JSON.stringify(truncate(p, 30))}` : sid }; }
+    case "list_external": { const sid = s("surface_id"); return { kind: "read", verb: "목록", target: sid ? `${humanizeSurfaceId(sid)} items` : "외부 항목" }; }
+    case "read_external": return { kind: "read", verb: "읽기", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
+    case "edit_external": return { kind: "write", verb: "편집", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
+    case "update_external": return { kind: "write", verb: "업데이트", target: describeExternalTarget(s("surface_id"), s("item_id"), s("field")) };
+    case "grep_external": { const p = s("pattern"); const sid = humanizeSurfaceId(s("surface_id")); return { kind: "search", verb: "검색", target: p ? `${sid} for ${JSON.stringify(truncate(p, 30))}` : sid }; }
     // Ledger.
-    case "list_session_edits": { const sc = s("scope") ?? "current_message"; return { kind: "read", verb: "Listing", target: `edits (${sc.replace(/_/g, " ")})` }; }
-    case "revert_session_edits": { const ids = Array.isArray(args["edit_ids"]) ? (args["edit_ids"] as unknown[]).length : 0; return { kind: "write", verb: "Reverting", target: ids === 1 ? "1 edit" : `${ids} edits` }; }
-    case "squash_session_edits": return { kind: "write", verb: "Squashing", target: "session edits" };
+    case "list_session_edits": { const sc = s("scope") ?? "current_message"; return { kind: "read", verb: "목록", target: `edits (${sc.replace(/_/g, " ")})` }; }
+    case "revert_session_edits": { const ids = Array.isArray(args["edit_ids"]) ? (args["edit_ids"] as unknown[]).length : 0; return { kind: "write", verb: "되돌리기", target: ids === 1 ? "1 edit" : `${ids} edits` }; }
+    case "squash_session_edits": return { kind: "write", verb: "병합", target: "세션 수정" };
     case "todo_write": {
       const todos = Array.isArray(args["todos"]) ? args["todos"] as TodoItem[] : [];
       const active = todos.find((t) => t && t.status === "in_progress");
-      if (active) return { kind: "write", verb: "Working on", target: active.activeForm };
-      return { kind: "write", verb: "Updating", target: `todos (${todos.length})` };
+      if (active) return { kind: "write", verb: "작업 중", target: active.activeForm };
+      return { kind: "write", verb: "업데이트", target: `todos (${todos.length})` };
     }
-    case "finish": return { kind: "finish", verb: "Marking", target: "task complete" };
+    case "finish": return { kind: "finish", verb: "표시", target: "작업 완료" };
     case "custom_tool_run": {
       const named = s("name");
-      if (named) return { kind: "read", verb: "Running", target: `recipe '${named}'` };
+      if (named) return { kind: "read", verb: "실행", target: `recipe '${named}'` };
       const steps = Array.isArray(args["steps"]) ? args["steps"] as Array<{ call?: unknown }> : [];
       const calls = steps.map((st) => typeof st?.call === "string" ? st.call : null).filter((c): c is string => c !== null);
-      if (calls.length === 0) return { kind: "read", verb: "Chaining", target: "(empty pipe)" };
+      if (calls.length === 0) return { kind: "read", verb: "체인 실행", target: "(빈 파이프)" };
       const shown = calls.length <= 4 ? calls.join(" → ") : `${calls.slice(0, 3).join(" → ")} → … (${calls.length} steps)`;
-      return { kind: "read", verb: "Chaining", target: shown };
+      return { kind: "read", verb: "체인 실행", target: shown };
     }
-    case "delegate": { const agent = s("agent") ?? "worker"; const task = s("task") ?? ""; return { kind: agent === "explore" ? "search" : "write", verb: "Delegating to", target: `${agent}: ${truncate(task.replace(/\s+/g, " "), 60)}` }; }
-    case "remember_note": return { kind: "write", verb: "Noting", target: truncate(s("text") ?? "a fact", 50) };
-    default: return { kind: "read", verb: "Calling", target: name };
+    case "delegate": { const agent = s("agent") ?? "worker"; const task = s("task") ?? ""; return { kind: agent === "explore" ? "search" : "write", verb: "위임 →", target: `${agent}: ${truncate(task.replace(/\s+/g, " "), 60)}` }; }
+    case "remember_note": return { kind: "write", verb: "메모", target: truncate(s("text") ?? "a fact", 50) };
+    default: return { kind: "read", verb: "호출", target: name };
   }
 }
 
@@ -245,7 +245,7 @@ function updateSubagentPanel(target: HTMLElement, subcalls: readonly SubcallReco
   const running = subcalls.filter((c) => c.ok === undefined).length;
   const failed = subcalls.filter((c) => c.ok === false).length;
   const head = el("div", "la-subagent-head", subcalls.length === 0
-    ? "Subagent starting..."
+    ? "서브에이전트 시작 중..."
     : `Subagent: ${subcalls.length} tool call${subcalls.length === 1 ? "" : "s"}${running > 0 ? `, ${running} running` : ""}${failed > 0 ? `, ${failed} failed` : ""}`);
   panel.appendChild(head);
   if (subcalls.length === 0) return;
@@ -309,7 +309,7 @@ function buildToolCard(callId: string, name: string, args: Record<string, unknow
   activity.append(verbSpan, targetSpan);
   const sensBadge = el("span", "la-tool-sens");
   sensBadge.style.display = "none";
-  const freeBtn = el("button", "la-tool-free-btn", "Forget result") as HTMLButtonElement;
+  const freeBtn = el("button", "la-tool-free-btn", "결과 잊기") as HTMLButtonElement;
   freeBtn.type = "button";
   freeBtn.dataset.canFree = String(!!deps?.onFreeToolResult);
   freeBtn.hidden = !deps?.onFreeToolResult;
@@ -319,7 +319,7 @@ function buildToolCard(callId: string, name: string, args: Record<string, unknow
   const resetConfirm = () => {
     if (confirmTimer !== null) { clearTimeout(confirmTimer); confirmTimer = null; }
     freeBtn.classList.remove("is-confirming");
-    freeBtn.textContent = "Forget result";
+    freeBtn.textContent = "결과 잊기";
   };
   freeBtn.addEventListener("click", (ev) => {
     ev.stopPropagation();
@@ -337,7 +337,7 @@ function buildToolCard(callId: string, name: string, args: Record<string, unknow
       return;
     }
     freeBtn.classList.add("is-confirming");
-    freeBtn.textContent = "Confirm?";
+    freeBtn.textContent = "확인?";
     confirmTimer = setTimeout(resetConfirm, 4000);
   });
   // The caret carries success/error state via color (is-done / is-error
@@ -409,11 +409,11 @@ function buildEditRow(entry: EditLogEntry, deps: ChatThreadDeps): HTMLElement {
   head.appendChild(el("span", "la-edit-row-stat", `· ${desc.statSummary}`));
   if (entry.reverted) head.appendChild(el("span", "la-edit-row-stat", "· reverted"));
   const actions = el("div", "la-edit-row-actions");
-  const fullBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "Open full diff");
+  const fullBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "전체 diff 열기");
   fullBtn.addEventListener("click", () => deps.onOpenDiffModal(entry.id));
   actions.appendChild(fullBtn);
   if (canRevertEdit(entry)) {
-    const revertBtn = el("button", "la-btn la-btn-mini la-btn-danger", "Revert") as HTMLButtonElement;
+    const revertBtn = el("button", "la-btn la-btn-mini la-btn-danger", "되돌리기") as HTMLButtonElement;
     revertBtn.addEventListener("click", async () => {
       revertBtn.disabled = true;
       revertBtn.textContent = "Reverting…";
@@ -421,7 +421,7 @@ function buildEditRow(entry: EditLogEntry, deps: ChatThreadDeps): HTMLElement {
         await deps.onRevertEdit(entry.id);
       } catch (err) {
         revertBtn.disabled = false;
-        revertBtn.textContent = "Revert";
+        revertBtn.textContent = "되돌리기";
       }
     });
     actions.appendChild(revertBtn);
@@ -438,9 +438,9 @@ function buildEditRow(entry: EditLogEntry, deps: ChatThreadDeps): HTMLElement {
       diffWrap.appendChild(renderUnifiedDiff(r.before, r.after, 2));
     }
   } else if (r.op === "create") {
-    diffWrap.textContent = "Created. Open full diff to inspect.";
+    diffWrap.textContent = "생성됨. 전체 diff에서 확인하세요.";
   } else {
-    diffWrap.textContent = "Deleted. Open full diff to inspect or revert.";
+    diffWrap.textContent = "삭제됨. 전체 diff에서 확인하거나 되돌리세요.";
   }
   row.appendChild(diffWrap);
   return row;
@@ -456,12 +456,12 @@ function buildEditsCard(parentMsg: HTMLElement, deps: ChatThreadDeps): {
   const head = el("summary", "la-edits-head");
   const indicator = el("span", "la-activity-indicator");
   indicator.setAttribute("aria-hidden", "true");
-  const title = el("span", "la-activity-label", "Edits");
+  const title = el("span", "la-activity-label", "수정");
   const count = el("span", "la-activity-count");
   const caret = el("span", "la-activity-chevron");
   caret.innerHTML = ICON_CHEVRON_DOWN;
   const actions = el("div", "la-edits-actions");
-  const revertAllBtn = el("button", "la-btn la-btn-mini la-btn-danger", "Revert all") as HTMLButtonElement;
+  const revertAllBtn = el("button", "la-btn la-btn-mini la-btn-danger", "모두 되돌리기") as HTMLButtonElement;
   revertAllBtn.style.display = "none";
   revertAllBtn.addEventListener("click", async (ev) => {
     ev.stopPropagation();
@@ -474,9 +474,9 @@ function buildEditsCard(parentMsg: HTMLElement, deps: ChatThreadDeps): {
       else for (const id of [...liveIds].reverse()) await deps.onRevertEdit(id);
     } catch { /* outcome rendering happens via edit_reverted events */ }
     revertAllBtn.disabled = false;
-    revertAllBtn.textContent = "Revert all";
+    revertAllBtn.textContent = "모두 되돌리기";
   });
-  const allBtn = el("button", "la-btn la-btn-mini", "Workshop");
+  const allBtn = el("button", "la-btn la-btn-mini", "작업실");
   allBtn.addEventListener("click", (ev) => { ev.stopPropagation(); deps.onOpenDiffModal(undefined); });
   actions.append(revertAllBtn, allBtn);
   head.append(indicator, title, count, caret);
@@ -553,8 +553,8 @@ export function renderUserMessage(msg: ChatUserMessage, deps?: ChatThreadDeps): 
       const actions = el("div", "la-msg-actions");
       const forkBtn = el("button", "la-msg-action-btn la-msg-action-btn-icon") as HTMLButtonElement;
       forkBtn.innerHTML = ICON_FORK;
-      forkBtn.setAttribute("aria-label", "Fork into new session");
-      forkBtn.title = "Fork from here into a new session";
+      forkBtn.setAttribute("aria-label", "새 세션으로 분기");
+      forkBtn.title = "여기서 새 세션으로 분기";
       forkBtn.addEventListener("click", () => deps.onForkMessage!(msg.id));
       actions.appendChild(forkBtn);
       wrap.appendChild(actions);
@@ -567,8 +567,8 @@ export function renderUserMessage(msg: ChatUserMessage, deps?: ChatThreadDeps): 
     if (deps?.onEditUserMessage && !msg.preview?.truncated) {
       const editBtn = el("button", "la-msg-action-btn la-msg-action-btn-icon") as HTMLButtonElement;
       editBtn.innerHTML = ICON_EDIT;
-      editBtn.setAttribute("aria-label", "Edit message");
-      editBtn.title = "Edit message";
+      editBtn.setAttribute("aria-label", "메시지 수정");
+      editBtn.title = "메시지 수정";
       editBtn.addEventListener("click", async () => {
         deps.onEditingChange?.(msg.id);
         try {
@@ -591,16 +591,16 @@ export function renderUserMessage(msg: ChatUserMessage, deps?: ChatThreadDeps): 
     if (deps?.onForkMessage) {
       const forkBtn = el("button", "la-msg-action-btn la-msg-action-btn-icon") as HTMLButtonElement;
       forkBtn.innerHTML = ICON_FORK;
-      forkBtn.setAttribute("aria-label", "Fork into new session");
-      forkBtn.title = "Fork from here into a new session";
+      forkBtn.setAttribute("aria-label", "새 세션으로 분기");
+      forkBtn.title = "여기서 새 세션으로 분기";
       forkBtn.addEventListener("click", () => deps.onForkMessage!(msg.id));
       actions.appendChild(forkBtn);
     }
     if (deps?.onDeleteMessage) {
       const delBtn = el("button", "la-msg-action-btn la-msg-action-btn-icon la-msg-action-btn-danger") as HTMLButtonElement;
       delBtn.innerHTML = ICON_TRASH;
-      delBtn.setAttribute("aria-label", "Delete message");
-      delBtn.title = "Delete this message";
+      delBtn.setAttribute("aria-label", "메시지 삭제");
+      delBtn.title = "이 메시지 삭제";
       delBtn.addEventListener("click", async () => {
         await deps.onDeleteMessage!(msg.id, "keep");
       });
@@ -633,8 +633,8 @@ function enterEditMode(bubble: HTMLElement, current: string): Promise<string | n
       }
     };
     const actions = el("div", "la-msg-edit-actions");
-    const cancelBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "Cancel");
-    const saveBtn = el("button", "la-btn la-btn-mini la-btn-primary", "Save and resubmit");
+    const cancelBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "취소");
+    const saveBtn = el("button", "la-btn la-btn-mini la-btn-primary", "저장하고 다시 보내기");
     actions.append(cancelBtn, saveBtn);
     bubble.append(ta, actions);
     ta.focus();
@@ -684,7 +684,7 @@ function hydrateToolCard(card: HTMLElement, source: MessageSource, blockIndex: n
 }
 
 function timelineStep(block: ChatAssistantMessage["blocks"][number], index: number, reveal: (id: string) => void, source?: MessageSource): ActivityStep {
-  return { id: block.type === "tool" ? block.call_id : `reasoning-${index}`, title: "Reasoning", state: "done", render: () => {
+  return { id: block.type === "tool" ? block.call_id : `reasoning-${index}`, title: "추론", state: "done", render: () => {
     if (block.type === "tool") {
       const description = describeToolActivity(block.name, block.args);
       const link = el("button", "la-reasoning-tool", `${description.verb} ${description.target}`);
@@ -706,7 +706,7 @@ export function isCompactionMessage(message: ChatAssistantMessage): boolean {
 }
 
 function compactionStatus(status: ChatAssistantMessage["status"]): HTMLElement {
-  return el("div", "la-compaction-status", status === "streaming" ? "Compacting context…" : "Context compaction");
+  return el("div", "la-compaction-status", status === "streaming" ? "Compacting context…" : "컨텍스트 압축");
 }
 
 export function renderStaticAssistant(msg: ChatAssistantMessage, deps: ChatThreadDeps, allEdits: EditIndex | readonly EditLogEntry[]): HTMLElement {
@@ -724,7 +724,7 @@ export function renderStaticAssistant(msg: ChatAssistantMessage, deps: ChatThrea
       const card = buildToolCard(block.call_id, block.name, block.args, deps, block.subcalls);
       card.classList.toggle("is-running", msg.status === "streaming" && block.result === undefined);
       card.classList.add(block.is_error ? "is-error" : "is-done");
-      const result = card.querySelector(".la-tool-body-result pre"); if (result) result.textContent = block.result ?? (msg.status === "streaming" ? "Waiting for result" : "No result received");
+      const result = card.querySelector(".la-tool-body-result pre"); if (result) result.textContent = block.result ?? (msg.status === "streaming" ? "결과 기다리는 중" : "결과를 받지 못함");
       applyToolCardFreed(card, block.freed);
       if (source) hydrateToolCard(card, source, blockIndex);
       return card;
@@ -734,7 +734,7 @@ export function renderStaticAssistant(msg: ChatAssistantMessage, deps: ChatThrea
     const page = await source.activity("tools", start, callId);
     return { ...page, steps: page.items.flatMap(item => item.block.type === "tool" ? [makeStep(item.block, item.blockIndex)] : []) };
   } } : {});
-  const reasoning = createActivitySummary({ label: "Reasoning", className: "la-reasoning-summary", ...(source ? { load: async (start?: number) => {
+  const reasoning = createActivitySummary({ label: "추론", className: "la-reasoning-summary", ...(source ? { load: async (start?: number) => {
     const page = await source.activity("timeline", start);
     return { ...page, steps: page.items.map(item => timelineStep(item.block, item.blockIndex, activity.reveal, source)) };
   } } : {}) });
@@ -796,8 +796,8 @@ export function renderStaticAssistant(msg: ChatAssistantMessage, deps: ChatThrea
     const actions = el("div", "la-msg-actions la-msg-actions-right");
     const forkBtn = el("button", "la-msg-action-btn la-msg-action-btn-icon") as HTMLButtonElement;
     forkBtn.innerHTML = ICON_FORK;
-    forkBtn.setAttribute("aria-label", "Fork into new session");
-    forkBtn.title = "Fork from here into a new session";
+    forkBtn.setAttribute("aria-label", "새 세션으로 분기");
+    forkBtn.title = "여기서 새 세션으로 분기";
     forkBtn.addEventListener("click", () => deps.onForkMessage!(msg.id));
     actions.appendChild(forkBtn);
     wrap.appendChild(actions);
@@ -808,8 +808,8 @@ export function renderStaticAssistant(msg: ChatAssistantMessage, deps: ChatThrea
     if (deps.onRegenerateAssistant) {
       const regenBtn = el("button", "la-msg-action-btn la-msg-action-btn-icon") as HTMLButtonElement;
       regenBtn.innerHTML = ICON_RETRY;
-      regenBtn.setAttribute("aria-label", "Regenerate response");
-      regenBtn.title = "Regenerate";
+      regenBtn.setAttribute("aria-label", "응답 재생성");
+      regenBtn.title = "재생성";
       regenBtn.addEventListener("click", async () => {
         const liveEdits = deps.liveEditsForAssistantMessage?.(msg.id) ?? 0;
         let action: "keep" | "revert" = "keep";
@@ -825,16 +825,16 @@ export function renderStaticAssistant(msg: ChatAssistantMessage, deps: ChatThrea
     if (deps.onForkMessage) {
       const forkBtn = el("button", "la-msg-action-btn la-msg-action-btn-icon") as HTMLButtonElement;
       forkBtn.innerHTML = ICON_FORK;
-      forkBtn.setAttribute("aria-label", "Fork into new session");
-      forkBtn.title = "Fork from here into a new session";
+      forkBtn.setAttribute("aria-label", "새 세션으로 분기");
+      forkBtn.title = "여기서 새 세션으로 분기";
       forkBtn.addEventListener("click", () => deps.onForkMessage!(msg.id));
       actions.appendChild(forkBtn);
     }
     if (deps.onDeleteMessage) {
       const delBtn = el("button", "la-msg-action-btn la-msg-action-btn-icon la-msg-action-btn-danger") as HTMLButtonElement;
       delBtn.innerHTML = ICON_TRASH;
-      delBtn.setAttribute("aria-label", "Delete message");
-      delBtn.title = "Delete this message";
+      delBtn.setAttribute("aria-label", "메시지 삭제");
+      delBtn.title = "이 메시지 삭제";
       delBtn.addEventListener("click", async () => {
         const liveEdits = deps.liveEditsForAssistantMessage?.(msg.id) ?? 0;
         let action: "keep" | "revert" = "keep";
@@ -886,11 +886,11 @@ export function createStreamingAssistant(deps: ChatThreadDeps, source?: MessageS
     return { ...page, steps: page.items.flatMap(({ block, blockIndex }): ActivityStep[] => block.type !== "tool" ? [] : [{ id: block.call_id, title: block.name, state: block.is_error ? "error" : block.result === undefined ? "running" : "done", render() {
       const card = buildToolCard(block.call_id, block.name, block.args, deps, block.subcalls);
       card.classList.toggle("is-running", block.result === undefined);
-      const pre = card.querySelector(".la-tool-body-result pre"); if (pre) pre.textContent = block.result ?? "Waiting for result";
+      const pre = card.querySelector(".la-tool-body-result pre"); if (pre) pre.textContent = block.result ?? "결과 기다리는 중";
       hydrateToolCard(card, source, blockIndex); return card;
     } }]) };
   } } : {});
-  const reasoning = createActivitySummary({ label: "Reasoning", className: "la-reasoning-summary", ...(source ? { load: async (start?: number) => {
+  const reasoning = createActivitySummary({ label: "추론", className: "la-reasoning-summary", ...(source ? { load: async (start?: number) => {
     const page = await source.activity("timeline", start);
     return { ...page, steps: page.items.map(item => timelineStep(item.block, item.blockIndex, activity.reveal, source)) };
   } } : {}) });
@@ -965,7 +965,7 @@ export function createStreamingAssistant(deps: ChatThreadDeps, source?: MessageS
       if (!reasoning.root.parentElement) bubble.prepend(reasoning.root);
       if (!liveReasoning) {
         const record = { id: `live-reasoning-${reasoningSequence++}`, content: "" }; liveReasoning = record;
-        reasoning.add({ id: record.id, title: "Reasoning", state: "done", render() { const text = el("div", "la-reasoning-text"); text.append(renderMarkdown(record.content)); return text; } });
+        reasoning.add({ id: record.id, title: "추론", state: "done", render() { const text = el("div", "la-reasoning-text"); text.append(renderMarkdown(record.content)); return text; } });
       }
       liveReasoning.content = (liveReasoning.content + token).slice(-8000);
       scheduleStreamingRender();
@@ -1037,7 +1037,7 @@ export function createStreamingAssistant(deps: ChatThreadDeps, source?: MessageS
     setStatus(status) {
       responseStatus = status;
       setLoading(status === "streaming");
-      if (compactionLabel) compactionLabel.textContent = status === "streaming" ? "Compacting context…" : "Context compaction";
+      if (compactionLabel) compactionLabel.textContent = status === "streaming" ? "Compacting context…" : "컨텍스트 압축";
       if (status !== "streaming") delete wrap.dataset.liveMessage;
       if (status !== "streaming") { progress.destroy(); activity.setActive(false); }
       if (status === "cancelled") {
