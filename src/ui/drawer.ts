@@ -335,26 +335,26 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   const thread = el("div", "la-thread");
   const emptyState = el("div", "la-empty");
   emptyState.append(
-    Object.assign(el("h3"), { textContent: "What can I do?" }),
-    Object.assign(el("p"), { textContent: "Pick a character and ask me to translate, refactor, audit, add lorebook entries, or anything else. Every edit shows as a diff you can review and revert. Here are some examples:" }),
+    Object.assign(el("h3"), { textContent: "무엇을 도와드릴까요?" }),
+    Object.assign(el("p"), { textContent: "캐릭터를 고르고 번역, 리팩터링, 점검, 로어북 항목 추가 등 무엇이든 요청하세요. 모든 수정은 diff로 보여드려서 검토하고 되돌릴 수 있어요. 예시 몇 가지예요:" }),
   );
 
   const SUGGESTIONS: ReadonlyArray<{ label: string; send: string }> = [
     {
-      label: "Translate this card to English",
-      send: "Translate this card to English. Run `survey_cjk` first to see where the source-language content lives; plan from what it reports, not memory. Cover greetings (first_mes + alternate_greetings), UI surfaces (regex replace_string, trigger displays/values, bg-html, scriptstate_defaults), and card System/Post-History instructions. Skip anything already bilingual and internal identifiers. For greetings, `rewrite` the message and be careful of strings that have regex matches. Avoid using mechanical translation methods as sub-string matching will kill your translation, always manually edit surfaces -- unfortunately, there is no easy way to do this, you must inspect every surface and write to it. Ensure you read the full trigger scripts/lua, and find regex surfaces, and default variables before you touch anything, as those contain sensitive string semantics. Avoid touching any regex_find strings and their occurances in the rest of the card. Summarise findings and ask which surfaces to touch before writing. At each stage, please check in with the user to get them to test whether the card surfaces still work as expected, or if anything is broken."
+      label: "이 카드를 영어로 번역",
+      send: "이 카드를 영어로 번역해줘. 먼저 `survey_cjk`를 실행해서 원문(출발어) 내용이 어디에 있는지 파악하고, 기억이 아니라 그 결과를 바탕으로 계획해줘. 인사말(first_mes + alternate_greetings), UI 표면(regex replace_string, 트리거 display/value, bg-html, scriptstate_defaults), 카드의 System/Post-History 지시문을 모두 다뤄줘. 이미 이중언어인 부분과 내부 식별자는 건너뛰어. 인사말은 `rewrite`로 바꾸되 regex 매치가 걸린 문자열에 주의해줘. 기계적 번역(부분 문자열 치환)은 번역을 망치니 쓰지 말고 항상 각 표면을 수동으로 편집해줘 -- 아쉽지만 쉬운 방법은 없고 모든 표면을 직접 확인하고 써야 해. 손대기 전에 트리거 스크립트/lua 전체를 읽고 regex 표면과 기본 변수를 먼저 찾아줘(민감한 문자열 의미가 들어있음). regex_find 문자열과 그게 카드 곳곳에서 쓰이는 부분은 건드리지 마. 결과를 요약하고 어떤 표면을 손댈지 먼저 물어봐줘. 각 단계마다 카드 표면이 정상 동작하는지 사용자에게 테스트해 달라고 확인해줘."
     },
     {
-      label: "Add/update a lorebook entry",
-      send: "Help me add or update a lorebook entry for a character in this card. First ask which character and what to cover. Use `grep` / `list({path:'wb'})` to check for an existing entry; if one exists, summarise it and ask whether to update or replace. Apply via tool after I confirm, don't paste the entry's prose into chat.",
+      label: "로어북 항목 추가/수정",
+      send: "이 카드의 캐릭터에 대한 로어북 항목을 추가하거나 수정하는 걸 도와줘. 먼저 어떤 캐릭터인지, 무엇을 다룰지 물어봐. `grep` / `list({path:'wb'})`로 기존 항목이 있는지 확인하고, 있으면 요약한 뒤 수정할지 교체할지 물어봐. 내가 확인하면 도구로 반영하고, 항목 본문을 채팅에 붙여넣지는 마.",
     },
     {
-      label: "Explain this card",
-      send: "Audit this card and explain it in plain English: what it's about (setting, premise, characters), what mechanics it runs (status panels, command syntax, regex outputs, time/weather/location systems, mode toggles, dice — name the actual fields), and how the user interacts with it. Skim metadata + world book + regex; if a chat is pinned, glance at a few recent messages for tone. Read-only, no edits.",
+      label: "이 카드 설명하기",
+      send: "이 카드를 점검하고 쉬운 말로 설명해줘: 무엇에 관한 카드인지(배경, 설정, 캐릭터), 어떤 메커니즘이 도는지(상태 패널, 명령어 문법, regex 출력, 시간/날씨/위치 시스템, 모드 토글, 주사위 -- 실제 필드명을 짚어줘), 그리고 사용자가 어떻게 상호작용하는지. 메타데이터 + 월드북 + regex를 훑고, 채팅이 고정돼 있으면 최근 메시지 몇 개로 톤을 봐줘. 읽기 전용, 수정 없음.",
     },
     {
-      label: "Change a character's gender",
-      send: "Help me change the gender of one or more characters. First ask which character(s) and what new gender for each. Then `grep` for every reference: name, pronouns, honorifics, gendered nouns. Map out the surfaces that need to change and show me the plan as (surface, what changes) before applying. Pronouns, possessives, and gendered nouns all need to flip together.",
+      label: "캐릭터 성별 바꾸기",
+      send: "한 명 이상 캐릭터의 성별 바꾸는 걸 도와줘. 먼저 어떤 캐릭터를, 각각 어떤 성별로 바꿀지 물어봐. 그다음 모든 참조를 `grep`으로 찾아줘: 이름, 대명사, 호칭, 성별이 들어간 명사. 바꿔야 할 표면을 정리해서 (표면, 바뀌는 내용) 형태로 계획을 보여준 뒤 적용해줘. 대명사·소유격·성별 명사는 함께 바꿔야 해.",
     },
 
   ];
@@ -402,7 +402,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   const textarea = document.createElement("textarea");
   textarea.className = "la-textarea";
   textarea.rows = 1;
-  textarea.placeholder = "Ask anything";
+  textarea.placeholder = "무엇이든 물어보세요";
   const composerActions = el("div", "la-composer-actions");
   const attachBtn = el("button", "la-attach-btn") as HTMLButtonElement;
   attachBtn.type = "button";
@@ -456,7 +456,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     planBtn.classList.toggle("is-on", on);
     planTipMain.textContent = on ? "Plan mode on (read-only)" : "Plan mode off";
     planBtn.setAttribute("aria-pressed", String(on));
-    textarea.placeholder = on ? "Plan mode: ask for analysis or a plan" : "Ask anything";
+    textarea.placeholder = on ? "계획 모드: 분석이나 계획을 요청하세요" : "무엇이든 물어보세요";
   };
   planBtn.addEventListener("click", () => {
     const next = state.sessionMode === "plan" ? "normal" : "plan";
@@ -635,8 +635,8 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   meetBanner.type = "button";
   meetBanner.style.display = "none";
   meetBanner.append(
-    el("span", "la-meet-banner-main", "Click to Meet Mousey!!!"),
-    el("span", "la-meet-banner-please", "(please)"),
+    el("span", "la-meet-banner-main", "마우시를 만나보세요!!!"),
+    el("span", "la-meet-banner-please", "(부탁해요)"),
   );
   meetBanner.addEventListener("click", () => tutorial.open());
   let tutorialDone = true;
@@ -832,7 +832,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     charCombo.setPlaceholder("Pick character");
     // Top entry: general-purpose chat with no character context. Tools that
     // need a character are filtered out of the schema in this mode.
-    const noneItem = { id: NO_CHARACTER_SENTINEL, label: "All Characters", sublabel: "no focus, address any character by id" };
+    const noneItem = { id: NO_CHARACTER_SENTINEL, label: "모든 캐릭터", sublabel: "포커스 없음, id로 아무 캐릭터나 지정" };
     if (state.characters.length === 0) {
       charCombo.setItems([noneItem]);
     } else {
@@ -1026,7 +1026,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       updateCompactButton();
       return;
     }
-    textarea.placeholder = "Ask anything";
+    textarea.placeholder = "무엇이든 물어보세요";
     composer.classList.remove("la-composer-dead");
     sendBtn.disabled = false;
     const busy = state.isGenerating || state.startingSession || state.compacting;
@@ -1935,7 +1935,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       position: { x: rect.left, y: rect.bottom + 4 },
       items: [
         { key: "icon", label: "Visuals & display name..." },
-        { key: "tutorial", label: "Meet Mousey" },
+        { key: "tutorial", label: "마우시 만나기" },
         { key: "capabilities", label: "Show capabilities" },
         { key: "revert_active", label: "Revert all edits in this session", disabled: !state.sessionId, danger: true },
         { key: "delete_active", label: "Delete current session", disabled: !state.sessionId, danger: true },
