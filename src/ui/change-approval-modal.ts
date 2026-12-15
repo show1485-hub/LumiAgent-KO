@@ -60,7 +60,7 @@ export function createChangeApprovalController(ctx: SpindleFrontendContext): Cha
     let handle: SpindleModalHandle;
     try {
       handle = ctx.ui.showModal({
-        title: item.input.severity === "destructive" ? "Approve destructive change" : "Approve change",
+        title: item.input.severity === "destructive" ? "위험한 변경 승인" : "변경 승인",
         width: 680,
         maxHeight: 760,
       });
@@ -87,24 +87,24 @@ export function createChangeApprovalController(ctx: SpindleFrontendContext): Cha
       el("span", `la-approval-chip ${item.input.severity === "destructive" ? "is-danger" : ""}`, item.input.action),
       el("code", "la-approval-tool", item.input.toolName),
     );
-    const targetLabel = el("div", "la-approval-label", "Target");
+    const targetLabel = el("div", "la-approval-label", "대상");
     const target = el("code", "la-approval-target", item.input.target);
-    const sessionLabel = el("div", "la-approval-label", "Session");
+    const sessionLabel = el("div", "la-approval-label", "세션");
     const session = el("code", "la-approval-target", item.input.sessionId);
-    const pathLabel = el("div", "la-approval-label", "Invocation");
+    const pathLabel = el("div", "la-approval-label", "호출");
     const path = el("code", "la-approval-target", item.input.invocationPath.join(" -> "));
-    const detailsLabel = el("div", "la-approval-label", "Proposed arguments");
+    const detailsLabel = el("div", "la-approval-label", "제안된 인자");
     const details = el("pre", "la-approval-details");
     details.textContent = item.input.details;
     const note = el("p", "la-approval-note", "Rejecting leaves the target unchanged. Earlier chat history remains untouched.");
 
     const actions = el("div", "la-approval-actions");
-    const reject = el("button", "la-btn la-btn-ghost", "Reject") as HTMLButtonElement;
+    const reject = el("button", "la-btn la-btn-ghost", "거부") as HTMLButtonElement;
     reject.type = "button";
     const approve = el(
       "button",
       `la-btn ${item.input.severity === "destructive" ? "la-btn-danger" : "la-btn-primary"}`,
-      item.input.severity === "destructive" ? "Approve destructive change" : "Approve change",
+      item.input.severity === "destructive" ? "위험한 변경 승인" : "변경 승인",
     ) as HTMLButtonElement;
     approve.type = "button";
     actions.append(reject, approve);
@@ -192,7 +192,7 @@ export function createChangeApprovalController(ctx: SpindleFrontendContext): Cha
       if (!item || item.settled) return;
       const result: ChangeApprovalResultWire = {
         approved: false,
-        reason: reason === "Frontend reloaded" ? "unloaded" : "dismissed",
+        reason: reason === "프런트엔드 새로고침됨" ? "unloaded" : "dismissed",
       };
       if (item.settleActive) item.settleActive(result, true);
       else {

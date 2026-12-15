@@ -191,7 +191,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     id: "lumiagent",
     title: displayName.full,
     shortName: displayName.short,
-    description: "Agentic editor for character cards",
+    description: "캐릭터 카드용 에이전트 편집기",
     keywords: ["agent", "edit", "translate", "lorebook", "regex"],
     ...(customIconUrl ? { iconUrl: customIconUrl } : { iconSvg: ICON_LUMIAGENT }),
   });
@@ -258,25 +258,25 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   const charComboRoot = el("div", "la-combo-host la-combo-host-char");
   charComboRoot.setAttribute("aria-label", "Character");
   const charCombo: ComboHandle = mountCombo(charComboRoot);
-  charCombo.setPlaceholder("Pick character");
-  const chatPinBtn = makeIconBtn("la-chat-pin-btn", ICON_PIN_OFF, "Pin a chat to share with the agent",
-    "Pin a chat (gives the agent message-history access)");
+  charCombo.setPlaceholder("캐릭터 선택");
+  const chatPinBtn = makeIconBtn("la-chat-pin-btn", ICON_PIN_OFF, "에이전트와 공유할 채팅 고정",
+    "채팅 고정 (에이전트가 메시지 기록에 접근)");
   // Swap both the class (drives the active-tint CSS) and the icon SVG.
   const setChatPinned = (pinned: boolean): void => {
     chatPinBtn.classList.toggle("has-pinned", pinned);
     chatPinBtn.innerHTML = pinned ? ICON_PIN : ICON_PIN_OFF;
   };
-  const switchSessionBtn = makeIconBtn("", ICON_SESSIONS, "Switch session", "Switch session");
-  const newSessionBtn = makeIconBtn("", ICON_NEW, "Start a new chat session", "New session");
-  const expandBtn = makeIconBtn("la-expand-btn", ICON_EXPAND, "Expand to fullscreen", "Expand to fullscreen");
-  const settingsBtn = makeIconBtn("", ICON_SETTINGS, "Agent settings", "Agent settings (persona & prompt)");
+  const switchSessionBtn = makeIconBtn("", ICON_SESSIONS, "세션 전환", "세션 전환");
+  const newSessionBtn = makeIconBtn("", ICON_NEW, "새 채팅 세션 시작", "새 세션");
+  const expandBtn = makeIconBtn("la-expand-btn", ICON_EXPAND, "전체화면으로 확대", "전체화면으로 확대");
+  const settingsBtn = makeIconBtn("", ICON_SETTINGS, "에이전트 설정", "에이전트 설정 (페르소나 & 프롬프트)");
   const menuBtn = el("button", "la-btn la-icon-btn") as HTMLButtonElement;
   menuBtn.setAttribute("aria-label", "More");
   menuBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
   const connComboRoot = el("div", "la-combo-host la-combo-host-conn");
   connComboRoot.setAttribute("aria-label", "Connection");
   const connCombo: ComboHandle = mountCombo(connComboRoot);
-  connCombo.setPlaceholder("Default connection");
+  connCombo.setPlaceholder("기본 연결");
   // Session buttons share one tutorial spotlight, so they get a real wrapper
   // (display:contents would report an empty rect to the spotlight).
   const sessionBtns = el("span", "la-session-btns");
@@ -289,7 +289,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   expandBtn.setAttribute("data-tut", "expand");
 
   const rowMeta = el("div", "la-header-row la-header-row-meta");
-  const editsBadge = makeIconBtn("la-changes-btn", ICON_WORKSHOP, "Open diff viewer", "Workshop");
+  const editsBadge = makeIconBtn("la-changes-btn", ICON_WORKSHOP, "diff 뷰어 열기", "작업실");
   editsBadge.setAttribute("data-tut", "workshop");
   const editsCount = el("span", "la-changes-count", "0");
   editsBadge.appendChild(editsCount);
@@ -316,7 +316,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     }
     root.classList.toggle("la-drawer-expanded", next);
     expandBtn.innerHTML = next ? ICON_COLLAPSE : ICON_EXPAND;
-    expandBtn.title = next ? "Collapse to drawer" : "Expand to fullscreen";
+    expandBtn.title = next ? "드로어로 접기" : "전체화면으로 확대";
     expandBtn.setAttribute("aria-label", expandBtn.title);
   };
   expandBtn.addEventListener("click", () => setExpanded(!isExpanded));
@@ -360,7 +360,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   ];
   // Onboarding tour chip. Shown until the tour has been opened once; the
   // ⋯ menu keeps a permanent entry for retakes.
-  const tourChip = el("button", "la-empty-suggestion la-tour-chip", "New here? Take the two-minute tour ✨") as HTMLButtonElement;
+  const tourChip = el("button", "la-empty-suggestion la-tour-chip", "처음이세요? 2분 투어를 해보세요 ✨") as HTMLButtonElement;
   tourChip.type = "button";
   tourChip.style.display = "none";
   tourChip.addEventListener("click", () => tutorial.open());
@@ -436,8 +436,8 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   `;
   compactBtn.appendChild(compactRing);
   const compactTip = el("div", "la-compact-tooltip");
-  const compactTipMain = el("div", "la-compact-tooltip-main", "Context fully available.");
-  const compactTipSub = el("div", "la-compact-tooltip-sub", "Click to compact now.");
+  const compactTipMain = el("div", "la-compact-tooltip-main", "컨텍스트 여유 충분.");
+  const compactTipSub = el("div", "la-compact-tooltip-sub", "지금 압축하려면 클릭.");
   compactTip.append(compactTipMain, compactTipSub);
   compactBtn.appendChild(compactTip);
 
@@ -448,13 +448,13 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   planBtn.setAttribute("aria-label", "Toggle plan mode (read-only)");
   planBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12.5l3 3 5-6"/></svg>';
   const planTip = el("div", "la-compact-tooltip");
-  const planTipMain = el("div", "la-compact-tooltip-main", "Plan mode off");
+  const planTipMain = el("div", "la-compact-tooltip-main", "계획 모드 끔");
   planTip.append(planTipMain, el("div", "la-compact-tooltip-sub", "Click to make the agent read-only: it investigates and proposes, you apply."));
   planBtn.appendChild(planTip);
   const updatePlanButton = (): void => {
     const on = state.sessionMode === "plan";
     planBtn.classList.toggle("is-on", on);
-    planTipMain.textContent = on ? "Plan mode on (read-only)" : "Plan mode off";
+    planTipMain.textContent = on ? "계획 모드 켬 (읽기 전용)" : "계획 모드 끔";
     planBtn.setAttribute("aria-pressed", String(on));
     textarea.placeholder = on ? "계획 모드: 분석이나 계획을 요청하세요" : "무엇이든 물어보세요";
   };
@@ -652,13 +652,13 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   const jumpWrap = el("div", "la-jump-wrap");
   const jumpTopBtn = el("button", "la-jump-btn la-jump-top") as HTMLButtonElement;
   jumpTopBtn.type = "button";
-  jumpTopBtn.setAttribute("aria-label", "Jump to top");
-  jumpTopBtn.title = "Jump to top";
+  jumpTopBtn.setAttribute("aria-label", "맨 위로");
+  jumpTopBtn.title = "맨 위로";
   jumpTopBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6"/><path d="m5 12 7-7 7 7"/></svg>';
   const jumpBottomBtn = el("button", "la-jump-btn la-jump-bottom") as HTMLButtonElement;
   jumpBottomBtn.type = "button";
   jumpBottomBtn.setAttribute("aria-label", "Jump to bottom");
-  jumpBottomBtn.title = "Jump to latest";
+  jumpBottomBtn.title = "최신으로";
   jumpBottomBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m19 12-7 7-7-7"/></svg>';
   jumpWrap.append(jumpTopBtn, jumpBottomBtn);
   threadShell.appendChild(jumpWrap);
@@ -703,7 +703,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       thread.setAttribute("aria-busy", "true");
       updateComposer();
       const request = msg;
-      historyFeedback.begin(msg.requestId!, { label: openingConversation ? "Loading conversation…" : blocking ? "Syncing…" : "Loading messages…",
+      historyFeedback.begin(msg.requestId!, { label: openingConversation ? "대화 불러오는 중…" : blocking ? "동기화 중…" : "메시지 불러오는 중…",
         position: state.messages.length && state.sessionId === msg.sessionId ? "top" : "center",
         retry: () => sendBackend({ type: "load_session", sessionId: request.sessionId, ...(request.before !== undefined ? { before: request.before } : {}) }),
         onTimeout: () => {
@@ -715,20 +715,20 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     if (["start_session", "send_message", "continue_session", "edit_user_message", "regenerate_assistant_message", "delete_message", "free_tool_result", "compact_session", "cancel_generation"].includes(msg.type) && "sessionId" in msg && typeof msg.sessionId === "string") {
       const id = msg.sessionId;
       waitingCommandSession = id;
-      commandFeedback.begin(id, { label: msg.type === "delete_message" ? "Deleting…" : msg.type === "cancel_generation" ? "Stopping…" : "Waiting…", position: "bottom",
-        timeoutMessage: "Still waiting for the server", retryLabel: "Reconnect",
+      commandFeedback.begin(id, { label: msg.type === "delete_message" ? "삭제 중…" : msg.type === "cancel_generation" ? "중지 중…" : "대기 중…", position: "bottom",
+        timeoutMessage: "서버 응답을 기다리는 중", retryLabel: "다시 연결",
         retry: () => sendBackend({ type: "load_session", sessionId: id }),
       });
     }
     try { ctx.sendToBackend(msg); }
     catch {
       if (msg.type === "load_session" || msg.type === "load_session_page") {
-        historyFeedback.fail(msg.requestId!, "Couldn’t reach the server");
+        historyFeedback.fail(msg.requestId!, "서버에 연결할 수 없어요");
         if (msg.type === "load_session") sessionSync.requestId = null;
         else pendingHistory = null;
         thread.removeAttribute("aria-busy");
         if (!openingConversation) { thread.inert = false; threadShell.classList.remove("is-syncing"); }
-      } else if (waitingCommandSession) commandFeedback.fail(waitingCommandSession, "Couldn’t reach the server");
+      } else if (waitingCommandSession) commandFeedback.fail(waitingCommandSession, "서버에 연결할 수 없어요");
     }
   };
   const messageReader = new MessageReader(sendBackend);
@@ -737,7 +737,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     if (direction === "before" ? historyPage.start <= 0 : historyPage.end >= historyPage.total) return;
     const requestId = createUuid();
     pendingHistory = { requestId, sessionId: state.sessionId, direction };
-    historyFeedback.begin(requestId, { label: "Loading messages…", position: direction === "before" ? "top" : "bottom",
+    historyFeedback.begin(requestId, { label: "메시지 불러오는 중…", position: direction === "before" ? "top" : "bottom",
       retry: () => requestHistory(direction),
       onTimeout: () => { if (pendingHistory?.requestId === requestId) pendingHistory = null; thread.removeAttribute("aria-busy"); },
     });
@@ -829,7 +829,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
 
   const renderCharOptions = () => {
     charCombo.setDisabled(false);
-    charCombo.setPlaceholder("Pick character");
+    charCombo.setPlaceholder("캐릭터 선택");
     // Top entry: general-purpose chat with no character context. Tools that
     // need a character are filtered out of the schema in this mode.
     const noneItem = { id: NO_CHARACTER_SENTINEL, label: "모든 캐릭터", sublabel: "포커스 없음, id로 아무 캐릭터나 지정" };
@@ -855,12 +855,12 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     const cur = connCombo.getValue();
     if (state.connections.length === 0) {
       connCombo.setItems([]);
-      connCombo.setPlaceholder("No connections");
+      connCombo.setPlaceholder("연결 없음");
       connCombo.setDisabled(true);
       return;
     }
     connCombo.setDisabled(false);
-    connCombo.setPlaceholder("Default connection");
+    connCombo.setPlaceholder("기본 연결");
     connCombo.setItems(state.connections.map((c) => ({
       id: c.id,
       label: `${c.name}${c.is_default ? " *" : ""}`,
@@ -912,7 +912,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     }));
     const active = activeScope();
     if (active && !opts.some((o) => scopeKeyString(o.scope) === scopeKeyString(active))) {
-      opts.unshift({ scope: active, label: state.characterName ?? "Current character", changeCount: 0 });
+      opts.unshift({ scope: active, label: state.characterName ?? "현재 캐릭터", changeCount: 0 });
     }
     return opts;
   };
@@ -951,16 +951,16 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     const remaining = Math.max(0, 1 - clamped);
     const remainingPct = Math.round(remaining * 100);
     if (state.compacting) {
-      compactTipMain.textContent = "Compacting...";
-      compactTipSub.textContent = "Replacing history with a handoff primer.";
+      compactTipMain.textContent = "압축 중...";
+      compactTipSub.textContent = "기록을 인계 요약으로 교체하는 중.";
     } else if (state.contextPromptTokens === 0) {
-      compactTipMain.textContent = "Context fully available.";
+      compactTipMain.textContent = "컨텍스트 여유 충분.";
     } else {
       compactTipMain.textContent = `${remainingPct}% context remaining.`;
     }
     if (!state.compacting) compactTipSub.textContent = state.settings?.autoCompaction === false
-      ? "Automatic compaction is off. Click to compact manually."
-      : "Automatic compaction at 84% used. Click to compact now.";
+      ? "자동 압축 꺼짐. 수동으로 압축하려면 클릭."
+      : "사용량 84%에서 자동 압축. 지금 압축하려면 클릭.";
     const canClick = !!state.sessionId && !state.isGenerating && !state.startingSession && !state.compacting;
     compactBtn.disabled = !canClick;
   };
@@ -1018,7 +1018,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       sendBtn.disabled = true;
       cancelBtn.style.display = "none";
       textarea.disabled = true;
-      textarea.placeholder = "Mousey is Dead...";
+      textarea.placeholder = "마우시는 죽었어요...";
       composer.classList.add("la-composer-dead");
       setComposerStatus("");
       sendMode = "disabled";
@@ -1065,10 +1065,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         setComposerStatus(state.sessionId ? "" : "Type a message and press Send. A new session will start automatically.");
       } else if (recoverable) {
         sendMode = "recover";
-        setComposerStatus("Last response failed empty. Press Send to retry it.");
+        setComposerStatus("마지막 응답이 비어서 실패했어요. 보내기를 눌러 다시 시도하세요.");
       } else if (!!state.sessionId && (lastRole === "user" || (statusFresh && (st!.lastAssistantStatus === "errored" || st!.lastAssistantStatus === "cancelled")))) {
         sendMode = "continue";
-        setComposerStatus("Continue from saved progress");
+        setComposerStatus("저장된 진행 지점부터 계속");
       } else {
         // Assistant message last (completed/cancelled), or empty thread with
         // no text: nothing to send.
@@ -1078,7 +1078,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       // Block send until every queued file finishes uploading.
       const uploading = state.fileAttachments.some((a) => a.status === "uploading");
       sendBtn.disabled = sendMode === "disabled" || uploading;
-      if (uploading) setComposerStatus("Uploading attachments…");
+      if (uploading) setComposerStatus("첨부 업로드 중…");
     }
     updateLocks();
     updateCompactButton();
@@ -1177,9 +1177,9 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   // Poke easter egg: only the stock portrait complains, a custom one stays
   // quiet. The count resets on death so the revived Mousey starts fresh.
   const POKE_LINES: ReadonlyArray<{ at: number; text: string }> = [
-    { at: 10, text: "What?" },
-    { at: 20, text: "Hey! Stop that >:(" },
-    { at: 40, text: "If you don't stop... something bad will happen." },
+    { at: 10, text: "왜요?" },
+    { at: 20, text: "야! 그만해요 >:(" },
+    { at: 40, text: "안 멈추면... 나쁜 일이 생길 거예요." },
   ];
   const POKE_DEATH_AT = 55;
   let pokeCount = 0;
@@ -1252,7 +1252,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     if (outcome.kind === "failed") {
       composerStatus.textContent = `Revert failed: ${outcome.error}`;
       composerStatus.classList.add("is-error");
-      // Reset the modal's revert button (stuck on "Reverting…"): only a clean
+      // Reset the modal's revert button (stuck on "되돌리는 중…"): only a clean
       // revert pushes scope_edits_pushed, so a failure leaves it disabled.
       if (state.diffModal) state.diffModal.setEdits(scopeEntries(workshopScope()));
       return;
@@ -1272,10 +1272,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       ? `${outcome.laterEditIds.length} later edit(s) couldn't be re-applied without this one. Force-revert anyway? Affected later edits will also be marked reverted.`
       : `The field has been changed outside the agent since this edit.\n\nCurrent value starts with:\n${outcome.currentSample.slice(0, 200)}\n\nForce-revert anyway (this overwrites the external change)?`;
     const c = await ctx.ui.showConfirm({
-      title: outcome.kind === "superseded" ? "Dependent edits exist" : "External change detected",
+      title: outcome.kind === "superseded" ? "의존하는 수정이 있어요" : "외부 변경 감지됨",
       message,
       variant: "warning",
-      confirmLabel: "Force revert",
+      confirmLabel: "강제 되돌리기",
     });
     if (c.confirmed) {
       // Use the edit's own scope (persona / chat / preset / world_book /
@@ -1325,19 +1325,19 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       },
       onRevertAll: async (scope) => {
         const c = await ctx.ui.showConfirm({
-          title: "Revert all edits",
+          title: "모든 수정 되돌리기",
           message: "Revert every live edit in this scope? Cascade-aware. The ledger keeps history so reverts can be undone individually.",
           variant: "danger",
-          confirmLabel: "Revert all",
+          confirmLabel: "모두 되돌리기",
         });
         if (c.confirmed) sendBackend({ type: "revert_character_all", characterId: scope.id, scope });
       },
       onForget: async (scope) => {
         const c = await ctx.ui.showConfirm({
-          title: "Forget changes",
+          title: "변경 잊기",
           message: "Permanently clear this scope's edit ledger? The underlying data is NOT touched, but you won't be able to revert any of these edits afterwards.",
           variant: "danger",
-          confirmLabel: "Forget",
+          confirmLabel: "잊기",
         });
         if (c.confirmed) sendBackend({ type: "squash_character", characterId: scope.id, scope });
       },
@@ -1402,7 +1402,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     if (thread.contains(emptyState)) thread.removeChild(emptyState);
     renderEditIndex = buildEditIndex(state.edits);
     // Evict every cached message so revert / edit-id splices propagate to
-    // the per-message "Edits" cards. Preserve a bubble in inline-edit mode
+    // the per-message "수정" cards. Preserve a bubble in inline-edit mode
     // so its live textarea's focus and cursor survive the re-sync.
     if (state.editingMessageId) virtualizer.clearExcept(state.editingMessageId);
     else virtualizer.clear();
@@ -1455,8 +1455,8 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       title: `${opts.liveEditCount} character edit${opts.liveEditCount === 1 ? "" : "s"} in this thread`,
       message: tail,
       variant: "warning",
-      confirmLabel: "Revert edits",
-      cancelLabel: "Keep edits",
+      confirmLabel: "수정 되돌리기",
+      cancelLabel: "수정 유지",
     });
     return c.confirmed ? "revert" : "keep";
   };
@@ -1479,7 +1479,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
           title: `Revert ${editIds.length} edit${editIds.length === 1 ? "" : "s"}?`,
           message: "Reverts every live edit in this card. Cascade-affected siblings revert too. Workshop history keeps the records (use Undo revert to restore individual ones).",
           variant: "danger",
-          confirmLabel: "Revert all",
+          confirmLabel: "모두 되돌리기",
         });
         if (!c.confirmed) return;
         // revert_edits_bulk addresses ONE ledger, but a card's edits can span
@@ -1502,10 +1502,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         if (!state.sessionId) return;
         if (isCacheInvalidating(messageId)) {
           const c = await ctx.ui.showConfirm({
-            title: "Editing this message will invalidate the prompt cache",
+            title: "이 메시지를 수정하면 프롬프트 캐시가 무효화돼요",
             message: "This message sits at or before the rolling cache anchor (2 user-turns back). Editing it forces the provider to rebuild ~the entire conversation prefix on the next send. Continue?",
             variant: "danger",
-            confirmLabel: "Edit anyway",
+            confirmLabel: "그래도 수정",
           });
           if (!c.confirmed) return;
         }
@@ -1522,12 +1522,12 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         if (!state.sessionId) return;
         const cacheWarn = isCacheInvalidating(messageId);
         const c = await ctx.ui.showConfirm({
-          title: "Delete message",
+          title: "메시지 삭제",
           message: cacheWarn
             ? "Permanently remove this message. It sits at or before the rolling cache anchor, so deleting it will invalidate the prompt cache and the provider rebuilds the prefix on the next send."
             : "Permanently remove this message from the conversation? Other messages stay in place.",
           variant: "danger",
-          confirmLabel: "Delete",
+          confirmLabel: "삭제",
         });
         if (!c.confirmed) return;
         sendBackend({ type: "delete_message", sessionId: state.sessionId, messageId, editsAction });
@@ -1538,10 +1538,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         const willInvalidate = ownerId ? isCacheInvalidating(ownerId) : false;
         if (willInvalidate) {
           const c = await ctx.ui.showConfirm({
-            title: "Free this tool result",
+            title: "이 도구 결과 비우기",
             message: "This tool result sits at or before the rolling cache anchor, so freeing it invalidates the prompt cache and the provider rebuilds the entire prefix on the next send. Free anyway?",
             variant: "danger",
-            confirmLabel: "Free and rebuild cache",
+            confirmLabel: "비우고 캐시 재생성",
           });
           if (!c.confirmed) return;
         }
@@ -1570,7 +1570,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     const id = rawId === NO_CHARACTER_SENTINEL ? null : rawId;
     if (id === state.characterId) return;
     if (state.isGenerating || state.startingSession) {
-      composerStatus.textContent = "Wait for the current generation to finish before switching characters.";
+      composerStatus.textContent = "캐릭터를 바꾸기 전에 현재 생성이 끝나길 기다려 주세요.";
       composerStatus.classList.add("is-error");
       renderCharOptions();
       return;
@@ -1635,7 +1635,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     onFinished: () => {
       const vw = typeof window !== "undefined" ? window.innerWidth : 1200;
       const vh = typeof window !== "undefined" ? window.innerHeight : 900;
-      const handle = ctx.ui.showModal({ title: "Congrats!", width: Math.floor(vw * 0.96), maxHeight: Math.floor(vh * 0.96) });
+      const handle = ctx.ui.showModal({ title: "축하해요!", width: Math.floor(vw * 0.96), maxHeight: Math.floor(vh * 0.96) });
       const wrap = el("div", "la-meet");
       const img = document.createElement("img");
       img.className = "la-congrats-img";
@@ -1656,7 +1656,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       img.addEventListener("load", () => requestAnimationFrame(sizeRoller));
       requestAnimationFrame(sizeRoller);
       const row = el("div", "la-meet-actions");
-      const thanks = el("button", "la-btn la-meet-yes", "Thanks...") as HTMLButtonElement;
+      const thanks = el("button", "la-btn la-meet-yes", "고마워요...") as HTMLButtonElement;
       thanks.type = "button";
       thanks.addEventListener("click", () => handle.dismiss());
       row.appendChild(thanks);
@@ -1666,10 +1666,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     },
   });
 
-  // First-run / update greeting: "Do you want to meet Mousey?" once, ever.
+  // First-run / update greeting: "마우시를 만나볼래요?" once, ever.
   let meetPromptFired = false;
   const openMeetMouseyModal = (): void => {
-    const handle = ctx.ui.showModal({ title: "A small introduction", width: 420, maxHeight: 680 });
+    const handle = ctx.ui.showModal({ title: "간단한 소개", width: 420, maxHeight: 680 });
     const wrap = el("div", "la-meet");
     const stage = (expr: string, question: string, yesLabel: string, noLabel: string, onNo: () => void): void => {
       wrap.replaceChildren();
@@ -1693,8 +1693,8 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       row.append(yes, no);
       wrap.appendChild(row);
     };
-    stage("bashful", "Do you want to meet Mousey?", "Yes!", "No", () => {
-      stage("pleading", "Are... you sure, you don't want to meet Mousey?", "Okay, let's meet", "I'm sure", () => handle.dismiss());
+    stage("bashful", "마우시를 만나볼래요?", "Yes!", "No", () => {
+      stage("pleading", "정말... 마우시를 안 만날 거예요?", "좋아요, 만날게요", "I'm sure", () => handle.dismiss());
     });
     handle.root.classList.add("la-modal-body");
     handle.root.appendChild(wrap);
@@ -1710,7 +1710,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   // character implicitly "moves us to a new chat" the same way).
   function startNewSession(): void {
     if (state.isGenerating || state.startingSession) {
-      composerStatus.textContent = "Wait for the current generation to finish.";
+      composerStatus.textContent = "현재 생성이 끝나길 기다려 주세요.";
       composerStatus.classList.add("is-error");
       return;
     }
@@ -1794,15 +1794,15 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
 
   const openChatPickerModal = (): void => {
     sendBackend({ type: "list_chats", characterId: state.characterId, ...(state.sessionId ? { sessionId: state.sessionId } : {}) });
-    const handle: SpindleModalHandle = ctx.ui.showModal({ title: "Pin a chat", width: 520, maxHeight: 560 });
+    const handle: SpindleModalHandle = ctx.ui.showModal({ title: "채팅 고정", width: 520, maxHeight: 560 });
     const note = el("p", "la-modal-note", "Pin a chat to avoid the agent having to search your chats to find the right one.");
     const list = el("div", "la-sessions-modal-list");
     const render = (): void => {
       list.innerHTML = "";
       const unpin = el("button", `la-session-item ${state.pinnedChatId === null ? "is-active" : ""}`);
       unpin.append(
-        Object.assign(el("div"), { textContent: "(No chat pinned)" }),
-        el("div", "la-session-item-meta", "Agent has no message-history access."),
+        Object.assign(el("div"), { textContent: "(고정된 채팅 없음)" }),
+        el("div", "la-session-item-meta", "에이전트가 메시지 기록에 접근할 수 없어요."),
       );
       unpin.addEventListener("click", () => {
         pinChatOrQueue(null);
@@ -1810,7 +1810,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       });
       list.appendChild(unpin);
       if (state.chatsForCharacter.length === 0) {
-        list.appendChild(el("div", "la-diff-pane-empty", state.characterId ? "No chats yet for this character." : "No chats available."));
+        list.appendChild(el("div", "la-diff-pane-empty", state.characterId ? "이 캐릭터에 아직 채팅이 없어요." : "사용 가능한 채팅이 없어요."));
         return;
       }
       for (const c of state.chatsForCharacter) {
@@ -1828,8 +1828,8 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
           // modal's "currently loaded" tick — both flag the manually-chosen
           // state. Colour stays the row's; tick adds redundant clarity.
           const tick = el("span", "la-session-item-tick");
-          tick.title = "Currently pinned";
-          tick.setAttribute("aria-label", "Currently pinned");
+          tick.title = "현재 고정됨";
+          tick.setAttribute("aria-label", "현재 고정됨");
           tick.innerHTML = ICON_TICK;
           row.appendChild(tick);
         }
@@ -1863,21 +1863,21 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   chatPinBtn.addEventListener("click", () => openChatPickerModal());
 
   const openSessionsModal = (): void => {
-    const handle: SpindleModalHandle = ctx.ui.showModal({ title: "Sessions", width: 520 });
+    const handle: SpindleModalHandle = ctx.ui.showModal({ title: "세션", width: 520 });
     const picker = mountRecordPicker<(typeof state.sessions)[number] & { id: string }>(handle.root, {
-      label: "Search conversations",
+      label: "대화 검색",
       reload: () => sendBackend({ type: "list_sessions" }),
       search: session => `${session.title ?? ""} ${session.characterName} ${session.sessionId}`,
       render: s => {
         const isCurrent = s.sessionId === state.sessionId;
         const row = el("div", `la-session-item ${isCurrent ? "is-active" : ""}`);
         const main = el("button", "la-session-item-main");
-        main.append(el("div", "la-session-title", s.title || s.characterName || "Conversation"));
+        main.append(el("div", "la-session-title", s.title || s.characterName || "대화"));
         main.append(el("div", "la-session-item-meta", `${s.messageCount} messages · ${s.editCount} changes · ${new Date(s.lastActivityAt).toLocaleDateString()}`));
         const exportBtn = el("button", "la-session-item-delete") as HTMLButtonElement;
         exportBtn.type = "button";
-        exportBtn.title = "Export session as Markdown";
-        exportBtn.setAttribute("aria-label", "Export session as Markdown");
+        exportBtn.title = "세션을 Markdown으로 내보내기";
+        exportBtn.setAttribute("aria-label", "세션을 Markdown으로 내보내기");
         exportBtn.innerHTML = ICON_DOWNLOAD;
         exportBtn.addEventListener("click", (ev) => {
           ev.stopPropagation();
@@ -1885,12 +1885,12 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         });
         const delBtn = el("button", "la-session-item-delete") as HTMLButtonElement;
         delBtn.type = "button";
-        delBtn.title = "Delete session";
-        delBtn.setAttribute("aria-label", "Delete session");
+        delBtn.title = "세션 삭제";
+        delBtn.setAttribute("aria-label", "세션 삭제");
         delBtn.innerHTML = ICON_TRASH;
         delBtn.addEventListener("click", async (ev) => {
           ev.stopPropagation();
-          const r = await ctx.ui.showConfirm({ title: "Delete session", message: "Permanently delete this session? Edits already committed to the card will NOT be reverted; use 'Revert session' first if you want those undone.", variant: "danger", confirmLabel: "Delete" });
+          const r = await ctx.ui.showConfirm({ title: "세션 삭제", message: "Permanently delete this session? Edits already committed to the card will NOT be reverted; use 'Revert session' first if you want those undone.", variant: "danger", confirmLabel: "삭제" });
           if (r.confirmed) {
             delBtn.disabled = true;
             sendBackend({ type: "delete_session", sessionId: s.sessionId });
@@ -1900,8 +1900,8 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         if (isCurrent) {
           // Marker only, no colouring beyond what is-active already provides.
           const tick = el("span", "la-session-item-tick");
-          tick.title = "Active session";
-          tick.setAttribute("aria-label", "Active session");
+          tick.title = "활성 세션";
+          tick.setAttribute("aria-label", "활성 세션");
           tick.innerHTML = ICON_TICK;
           row.appendChild(tick);
         }
@@ -1934,11 +1934,11 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     const res = await ctx.ui.showContextMenu({
       position: { x: rect.left, y: rect.bottom + 4 },
       items: [
-        { key: "icon", label: "Visuals & display name..." },
+        { key: "icon", label: "모양 & 표시 이름..." },
         { key: "tutorial", label: "마우시 만나기" },
-        { key: "capabilities", label: "Show capabilities" },
-        { key: "revert_active", label: "Revert all edits in this session", disabled: !state.sessionId, danger: true },
-        { key: "delete_active", label: "Delete current session", disabled: !state.sessionId, danger: true },
+        { key: "capabilities", label: "기능 보기" },
+        { key: "revert_active", label: "이 세션의 모든 수정 되돌리기", disabled: !state.sessionId, danger: true },
+        { key: "delete_active", label: "현재 세션 삭제", disabled: !state.sessionId, danger: true },
       ],
     });
     if (res.selectedKey === "icon") openIconSettingsModal();
@@ -1947,23 +1947,23 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     else if (res.selectedKey === "revert_active" && state.sessionId) {
       const liveCount = state.edits.filter((e) => !e.reverted).length;
       if (liveCount === 0) {
-        composerStatus.textContent = "No live edits in this session to revert.";
+        composerStatus.textContent = "이 세션에 되돌릴 수정이 없어요.";
         return;
       }
       const c = await ctx.ui.showConfirm({
-        title: "Revert all session edits",
+        title: "세션의 모든 수정 되돌리기",
         message: `Revert every live edit made during this session (${liveCount} edit${liveCount === 1 ? "" : "s"})? This restores the character to what it was before the conversation started. Cascade-aware. Cannot be undone in one click.`,
         variant: "danger",
-        confirmLabel: "Revert all",
+        confirmLabel: "모두 되돌리기",
       });
       if (c.confirmed) sendBackend({ type: "revert_session", sessionId: state.sessionId });
     }
     else if (res.selectedKey === "delete_active" && state.sessionId) {
       const c = await ctx.ui.showConfirm({
-        title: "Delete session",
+        title: "세션 삭제",
         message: "Delete this conversation? Edits already applied to the character are NOT reverted; use the Changes panel to revert individual edits first if needed.",
         variant: "danger",
-        confirmLabel: "Delete",
+        confirmLabel: "삭제",
       });
       if (c.confirmed) sendBackend({ type: "delete_session", sessionId: state.sessionId });
     }
@@ -1984,41 +1984,41 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     // (laptops, side-by-side windows) instead of always hitting the cap.
     const viewportW = typeof window !== "undefined" ? window.innerWidth : 1360;
     const modalWidth = Math.max(280, Math.min(viewportW - 24, 1080));
-    const handle = ctx.ui.showModal({ title: "Agent settings", width: modalWidth, maxHeight: 1080 });
+    const handle = ctx.ui.showModal({ title: "에이전트 설정", width: modalWidth, maxHeight: 1080 });
     const wrap = el("div", "la-agent-settings");
-    wrap.appendChild(el("p", "la-modal-note", "Saves automatically. Applies to your next message."));
+    wrap.appendChild(el("p", "la-modal-note", "자동 저장돼요. 다음 메시지부터 적용돼요."));
 
     // --- Persona ---
-    wrap.appendChild(el("label", "la-settings-label", "Persona"));
+    wrap.appendChild(el("label", "la-settings-label", "페르소나"));
     wrap.appendChild(el("div", "la-settings-hint", "The agent’s identity and voice."));
     const personaArea = document.createElement("textarea");
     personaArea.className = "la-settings-textarea";
     personaArea.rows = 8;
     wrap.appendChild(personaArea);
     const personaResetRow = el("div", "la-settings-reset-row");
-    const personaResetBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "Reset to default") as HTMLButtonElement;
+    const personaResetBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "기본값으로 초기화") as HTMLButtonElement;
     personaResetRow.appendChild(personaResetBtn);
     wrap.appendChild(personaResetRow);
 
     // --- System prompt body ---
-    wrap.appendChild(el("label", "la-settings-label", "System prompt body"));
-    wrap.appendChild(el("div", "la-settings-hint", "Core instructions. Character and tool context is added automatically."));
+    wrap.appendChild(el("label", "la-settings-label", "시스템 프롬프트 본문"));
+    wrap.appendChild(el("div", "la-settings-hint", "핵심 지시문. 캐릭터와 도구 컨텍스트는 자동으로 추가돼요."));
     const promptArea = document.createElement("textarea");
     promptArea.className = "la-settings-textarea la-settings-textarea-tall";
     promptArea.rows = 12;
     wrap.appendChild(promptArea);
     const promptResetRow = el("div", "la-settings-reset-row");
-    const promptResetBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "Reset to default") as HTMLButtonElement;
+    const promptResetBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "기본값으로 초기화") as HTMLButtonElement;
     promptResetRow.appendChild(promptResetBtn);
     wrap.appendChild(promptResetRow);
 
     // --- Samplers ---
-    wrap.appendChild(el("label", "la-settings-label", "Samplers"));
-    wrap.appendChild(el("div", "la-settings-hint", "Leave a value empty to use the connection preset."));
+    wrap.appendChild(el("label", "la-settings-label", "샘플러"));
+    wrap.appendChild(el("div", "la-settings-hint", "값을 비우면 연결 프리셋을 사용해요."));
     const samplersList = el("div", "la-samplers-list");
     wrap.appendChild(samplersList);
     const samplersResetRow = el("div", "la-settings-reset-row");
-    const samplersResetBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "Reset all") as HTMLButtonElement;
+    const samplersResetBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "모두 초기화") as HTMLButtonElement;
     samplersResetRow.appendChild(samplersResetBtn);
     wrap.appendChild(samplersResetRow);
 
@@ -2026,19 +2026,19 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     const jbHead = el("div", "la-settings-section-head");
     jbHead.append(el("label", "la-settings-label", "Jailbreak / prefill"));
     wrap.appendChild(jbHead);
-    wrap.appendChild(el("div", "la-settings-hint", "Optional text injected per message. Leave empty to disable."));
+    wrap.appendChild(el("div", "la-settings-hint", "메시지마다 삽입되는 선택 텍스트. 비우면 꺼져요."));
     const jbArea = document.createElement("textarea");
     jbArea.className = "la-settings-textarea";
     jbArea.rows = 4;
     wrap.appendChild(jbArea);
     const jbPlacementRow = el("div", "la-settings-row");
-    jbPlacementRow.append(el("label", "la-settings-row-label", "Placement"));
+    jbPlacementRow.append(el("label", "la-settings-row-label", "위치"));
     const jbPlacement = document.createElement("select");
     jbPlacement.className = "la-select";
     for (const [val, lbl] of [
-      ["system_suffix", "End of system prompt"],
-      ["user_suffix", "End of message list as user"],
-      ["assistant_prefill", "End of message list as agent (prefill)"],
+      ["system_suffix", "시스템 프롬프트 끝"],
+      ["user_suffix", "메시지 목록 끝 (사용자로)"],
+      ["assistant_prefill", "메시지 목록 끝 (에이전트로, prefill)"],
     ] as const) {
       const opt = document.createElement("option");
       opt.value = val;
@@ -2051,10 +2051,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     wrap.appendChild(el("hr", "la-settings-divider"));
 
     // --- Agent notes shortcut ---
-    wrap.appendChild(el("label", "la-settings-label", "Agent notes"));
+    wrap.appendChild(el("label", "la-settings-label", "에이전트 메모"));
     wrap.appendChild(el("div", "la-settings-hint", "Long-term memory file the agent reads at the start of every session. Anything you put there is preloaded into context."));
     const notesRow = el("div", "la-settings-row");
-    const notesBtn = el("button", "la-btn la-btn-mini", "Open agent notes") as HTMLButtonElement;
+    const notesBtn = el("button", "la-btn la-btn-mini", "에이전트 메모 열기") as HTMLButtonElement;
     notesBtn.addEventListener("click", () => {
       handle.dismiss();
       openWorkshopOnFile("agent/agent.md");
@@ -2065,10 +2065,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     wrap.appendChild(el("hr", "la-settings-divider"));
 
     // --- Storage caps ---
-    wrap.appendChild(el("label", "la-settings-label", "Storage limits"));
-    wrap.appendChild(el("div", "la-settings-hint", "Per-user storage cap for the workspace."));
+    wrap.appendChild(el("label", "la-settings-label", "저장 용량 제한"));
+    wrap.appendChild(el("div", "la-settings-hint", "워크스페이스의 사용자별 저장 용량 한도."));
     const wsCapRow = el("div", "la-settings-row");
-    wsCapRow.append(el("label", "la-settings-row-label", "Workspace cap (MB)"));
+    wsCapRow.append(el("label", "la-settings-row-label", "워크스페이스 한도 (MB)"));
     const wsCapInput = document.createElement("input");
     wsCapInput.type = "number";
     wsCapInput.className = "la-slider-input";
@@ -2077,10 +2077,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     wsCapRow.appendChild(wsCapInput);
     wrap.appendChild(wsCapRow);
 
-    wrap.appendChild(el("label", "la-settings-label", "Tool output cap"));
+    wrap.appendChild(el("label", "la-settings-label", "도구 출력 한도"));
     wrap.appendChild(el("div", "la-settings-hint", "Set to dump any single tool result over that many tokens to a tmp file the agent can grep/read to avoid blowing up context."));
     const toolCapRow = el("div", "la-settings-row");
-    toolCapRow.append(el("label", "la-settings-row-label", "Tool output cap (tk)"));
+    toolCapRow.append(el("label", "la-settings-row-label", "도구 출력 한도 (tk)"));
     const toolCapInput = document.createElement("input");
     toolCapInput.type = "number";
     toolCapInput.className = "la-slider-input";
@@ -2115,10 +2115,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
 
     wrap.appendChild(el("hr", "la-settings-divider"));
 
-    wrap.appendChild(el("label", "la-settings-label", "Change approval"));
+    wrap.appendChild(el("label", "la-settings-label", "변경 승인"));
     wrap.appendChild(el("div", "la-settings-hint", "Pause before each card, chat, lorebook, regex, external-provider, or workspace write so you can approve or reject it."));
     const changeApprovalRow = el("div", "la-settings-row");
-    changeApprovalRow.append(el("label", "la-settings-row-label", "Ask before changes"));
+    changeApprovalRow.append(el("label", "la-settings-row-label", "변경 전에 확인"));
     const changeApprovalInput = document.createElement("input");
     changeApprovalInput.type = "checkbox";
     changeApprovalInput.className = "la-checkbox";
@@ -2127,13 +2127,13 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
 
     wrap.appendChild(el("hr", "la-settings-divider"));
 
-    wrap.appendChild(el("label", "la-settings-label", "Prompt caching"));
+    wrap.appendChild(el("label", "la-settings-label", "프롬프트 캐싱"));
     wrap.appendChild(el("div", "la-settings-hint", "Anthropic-only. OpenAI, Gemini, DeepSeek, and other providers cache the prompt prefix automatically upstream regardless of this setting."));
     const cacheModeRow = el("div", "la-settings-row");
-    cacheModeRow.append(el("label", "la-settings-row-label", "Cache mode"));
+    cacheModeRow.append(el("label", "la-settings-row-label", "캐시 모드"));
     const cacheModeSelect = document.createElement("select");
     cacheModeSelect.className = "la-select";
-    for (const [val, label] of [["full", "Full"], ["system_only", "System only"], ["off", "Off"]] as const) {
+    for (const [val, label] of [["full", "전체"], ["system_only", "시스템만"], ["off", "끔"]] as const) {
       const o = document.createElement("option");
       o.value = val;
       o.textContent = label;
@@ -2143,11 +2143,11 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     wrap.appendChild(cacheModeRow);
 
     const reasoningRow = el("div", "la-settings-row");
-    wrap.appendChild(el("label", "la-settings-label", "Generation"));
-    reasoningRow.append(el("label", "la-settings-row-label", "Reasoning effort"));
+    wrap.appendChild(el("label", "la-settings-label", "생성"));
+    reasoningRow.append(el("label", "la-settings-row-label", "추론 강도"));
     const reasoningSelect = document.createElement("select");
     reasoningSelect.className = "la-select";
-    for (const [val, label] of [["inherit", "Inherit connection"], ["off", "Off"], ["minimal", "Minimal"], ["low", "Low"], ["medium", "Medium"], ["high", "High"], ["max", "Max"]] as const) {
+    for (const [val, label] of [["inherit", "연결 설정 따름"], ["off", "끔"], ["minimal", "최소"], ["low", "낮음"], ["medium", "중간"], ["high", "높음"], ["max", "최대"]] as const) {
       const o = document.createElement("option");
       o.value = val;
       o.textContent = label;
@@ -2158,7 +2158,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     wrap.appendChild(el("div", "la-settings-hint", "Thinking budget for agent turns only. Inherit keeps the connection's own reasoning settings; Off disables thinking on models that allow it."));
 
     const retriesRow = el("div", "la-settings-row");
-    retriesRow.append(el("label", "la-settings-row-label", "Automatic retries"));
+    retriesRow.append(el("label", "la-settings-row-label", "자동 재시도"));
     const retriesInput = document.createElement("input");
     retriesInput.type = "number";
     retriesInput.className = "la-slider-input";
@@ -2170,7 +2170,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     wrap.append(retriesRow, el("div", "la-settings-hint", "Retry failed model requests from saved progress. Completed edits are kept. Default: 3. Set 0 to disable."));
 
     const spendCapRow = el("div", "la-settings-row");
-    spendCapRow.append(el("label", "la-settings-row-label", "Spend cap per message (tk)"));
+    spendCapRow.append(el("label", "la-settings-row-label", "메시지당 소비 한도 (tk)"));
     const spendCapInput = document.createElement("input");
     spendCapInput.type = "number";
     spendCapInput.className = "la-slider-input";
@@ -2192,13 +2192,13 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       wrap.append(row, el("div", "la-settings-hint", hint));
       return input;
     };
-    const askQInput = mkNum("Max questions per call", 1, 20, "Default 4, up to 20.");
-    const askOptInput = mkNum("Max options per question", 2, 12, "Default 4, up to 12. An Other free-text option is always added.");
-    const askHeaderInput = mkNum("Header label max chars", 4, 40, "Default 12, up to 40.");
-    const askTimeoutInput = mkNum("Answer timeout (minutes)", 0, 1440, "Default 10. 0 waits until you answer or close the tab. Typing in the modal keeps the timer alive.");
+    const askQInput = mkNum("호출당 최대 질문 수", 1, 20, "Default 4, up to 20.");
+    const askOptInput = mkNum("질문당 최대 선택지 수", 2, 12, "Default 4, up to 12. An Other free-text option is always added.");
+    const askHeaderInput = mkNum("헤더 라벨 최대 글자수", 4, 40, "Default 12, up to 40.");
+    const askTimeoutInput = mkNum("응답 제한시간 (분)", 0, 1440, "Default 10. 0 waits until you answer or close the tab. Typing in the modal keeps the timer alive.");
 
     wrap.appendChild(el("hr", "la-settings-divider"));
-    wrap.appendChild(el("label", "la-settings-label", "Tool hooks"));
+    wrap.appendChild(el("label", "la-settings-label", "도구 훅"));
     wrap.appendChild(el("div", "la-settings-hint", "JSON array of rules matched against each tool call. Fields: tool (glob), action, path (globs), when (before|after), effect (deny|approve|run), custom_tool (for run), message. Example: [{\"tool\":\"workspace\",\"action\":\"delete\",\"when\":\"before\",\"effect\":\"deny\"}]"));
     const hooksArea = document.createElement("textarea");
     hooksArea.className = "la-textarea la-settings-textarea la-hooks-textarea";
@@ -2211,7 +2211,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     wrap.appendChild(hooksError);
 
     const parallelToolsRow = el("div", "la-settings-row");
-    parallelToolsRow.append(el("label", "la-settings-row-label", "Parallel tool calls"));
+    parallelToolsRow.append(el("label", "la-settings-row-label", "병렬 도구 호출"));
     const parallelToolsInput = document.createElement("input");
     parallelToolsInput.type = "checkbox";
     parallelToolsInput.className = "la-checkbox";
@@ -2220,7 +2220,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     wrap.appendChild(el("div", "la-settings-hint", "Leave ON for Anthropic, OpenAI, Google, most OpenRouter routes. Turn OFF for providers that error on parallel tool emission."));
 
     const autoCompactionRow = el("div", "la-settings-row");
-    autoCompactionRow.append(el("label", "la-settings-row-label", "Automatic compaction"));
+    autoCompactionRow.append(el("label", "la-settings-row-label", "자동 압축"));
     const autoCompactionInput = document.createElement("input");
     autoCompactionInput.type = "checkbox";
     autoCompactionInput.className = "la-checkbox";
@@ -2229,7 +2229,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     wrap.appendChild(el("div", "la-settings-hint", "Compact conversation history at 84% of the configured context size. Turn off to compact only when you click the context ring."));
 
     const debugLogRow = el("div", "la-settings-row");
-    debugLogRow.append(el("label", "la-settings-row-label", "Debug logging"));
+    debugLogRow.append(el("label", "la-settings-row-label", "디버그 로깅"));
     const debugLogInput = document.createElement("input");
     debugLogInput.type = "checkbox";
     debugLogInput.className = "la-checkbox";
@@ -2239,15 +2239,15 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
 
     wrap.appendChild(el("hr", "la-settings-divider"));
 
-    wrap.appendChild(el("label", "la-settings-label", "Extension pairings"));
-    wrap.appendChild(el("div", "la-settings-hint", "Other extensions that can communicate with LumiAgent."));
+    wrap.appendChild(el("label", "la-settings-label", "확장 페어링"));
+    wrap.appendChild(el("div", "la-settings-hint", "LumiAgent와 통신할 수 있는 다른 확장들."));
     const pairingsPanel = el("div", "la-pairings-panel");
-    pairingsPanel.appendChild(el("div", "la-pairings-empty", "Loading..."));
+    pairingsPanel.appendChild(el("div", "la-pairings-empty", "불러오는 중..."));
     wrap.appendChild(pairingsPanel);
     const renderPairings = (pairings: readonly PairingWire[]): void => {
       while (pairingsPanel.firstChild) pairingsPanel.removeChild(pairingsPanel.firstChild);
       if (pairings.length === 0) {
-        pairingsPanel.appendChild(el("div", "la-pairings-empty", "No pairings yet."));
+        pairingsPanel.appendChild(el("div", "la-pairings-empty", "아직 페어링이 없어요."));
         return;
       }
       for (const p of pairings) {
@@ -2267,25 +2267,25 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
           ev.preventDefault();
           const nextAllowed = !p.allowed;
           const c = await ctx.ui.showConfirm({
-            title: nextAllowed ? "Allow this pairing?" : "Block this pairing?",
-            message: `Pairing state is part of the system prompt's External Providers section. Toggling it invalidates the prompt cache on your next message in every active chat. ${nextAllowed ? "Allow" : "Block"} "${p.displayName}"?`,
+            title: nextAllowed ? "이 페어링을 허용할까요?" : "이 페어링을 차단할까요?",
+            message: `Pairing state is part of the system prompt's External Providers section. Toggling it invalidates the prompt cache on your next message in every active chat. ${nextAllowed ? "허용" : "차단"} "${p.displayName}"?`,
             variant: "danger",
-            confirmLabel: nextAllowed ? "Allow" : "Block",
+            confirmLabel: nextAllowed ? "허용" : "차단",
           });
           if (!c.confirmed) return;
           cb.checked = nextAllowed;
           sendBackend({ type: "set_phoneline_pairing", identifier: p.identifier, allowed: nextAllowed });
         });
         toggleLabel.appendChild(cb);
-        toggleLabel.appendChild(el("span", "la-pairing-toggle-label", "Allowed"));
+        toggleLabel.appendChild(el("span", "la-pairing-toggle-label", "허용됨"));
         row.appendChild(toggleLabel);
-        const revokeBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "Forget") as HTMLButtonElement;
+        const revokeBtn = el("button", "la-btn la-btn-mini la-btn-ghost", "잊기") as HTMLButtonElement;
         revokeBtn.addEventListener("click", async () => {
           const c = await ctx.ui.showConfirm({
-            title: "Forget this pairing?",
+            title: "이 페어링을 잊을까요?",
             message: `Removing "${p.displayName}" wipes its stored consent and invalidates the system prompt cache on the next message. You will be re-prompted for consent if the extension dials again.`,
             variant: "danger",
-            confirmLabel: "Forget",
+            confirmLabel: "잊기",
           });
           if (!c.confirmed) return;
           sendBackend({ type: "revoke_phoneline_pairing", identifier: p.identifier });
@@ -2304,7 +2304,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     let pendingSave = false;
     let formDirty = false;
     let formRevision = 0;
-    wrap.addEventListener("input", () => { formDirty = true; formRevision++; status.textContent = "Unsaved changes"; });
+    wrap.addEventListener("input", () => { formDirty = true; formRevision++; status.textContent = "저장 안 된 변경"; });
 
     // Forward-declared so the sampler slider closures can call it. Real impl
     // installs below once all inputs are in scope.
@@ -2321,7 +2321,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       const s = state.settings;
       if (!s) {
         personaArea.value = "";
-        personaArea.placeholder = "Loading...";
+        personaArea.placeholder = "불러오는 중...";
         promptArea.value = "";
         return;
       }
@@ -2372,15 +2372,15 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
 
     // Mirror of state/samplers.ts SAMPLER_DEFS. Keep in sync.
     const SAMPLER_DEFS: ReadonlyArray<{ key: string; label: string; type: "int" | "float"; min: number; max: number; step: number; defaultHint: number }> = [
-      { key: "temperature",       label: "Temperature",  type: "float", min: 0, max: 2,       step: 0.01, defaultHint: 1.0 },
-      { key: "maxTokens",         label: "Max Response", type: "int",   min: 1, max: 128000,  step: 1,    defaultHint: 65536 },
-      { key: "contextSize",       label: "Context Size", type: "int",   min: 1, max: 2000000, step: 1,    defaultHint: 400000 },
+      { key: "temperature",       label: "온도",  type: "float", min: 0, max: 2,       step: 0.01, defaultHint: 1.0 },
+      { key: "maxTokens",         label: "최대 응답", type: "int",   min: 1, max: 128000,  step: 1,    defaultHint: 65536 },
+      { key: "contextSize",       label: "컨텍스트 크기", type: "int",   min: 1, max: 2000000, step: 1,    defaultHint: 400000 },
       { key: "topP",              label: "Top P",        type: "float", min: 0, max: 1,       step: 0.01, defaultHint: 0.95 },
       { key: "minP",              label: "Min P",        type: "float", min: 0, max: 1,       step: 0.01, defaultHint: 0 },
       { key: "topK",              label: "Top K",        type: "int",   min: 0, max: 500,     step: 1,    defaultHint: 0 },
-      { key: "frequencyPenalty",  label: "Freq Penalty", type: "float", min: 0, max: 2,       step: 0.01, defaultHint: 0 },
-      { key: "presencePenalty",   label: "Pres Penalty", type: "float", min: 0, max: 2,       step: 0.01, defaultHint: 0 },
-      { key: "repetitionPenalty", label: "Rep Penalty",  type: "float", min: 0, max: 2,       step: 0.01, defaultHint: 0 },
+      { key: "frequencyPenalty",  label: "빈도 페널티", type: "float", min: 0, max: 2,       step: 0.01, defaultHint: 0 },
+      { key: "presencePenalty",   label: "존재 페널티", type: "float", min: 0, max: 2,       step: 0.01, defaultHint: 0 },
+      { key: "repetitionPenalty", label: "반복 페널티",  type: "float", min: 0, max: 2,       step: 0.01, defaultHint: 0 },
     ];
 
     const buildSamplerSlider = (def: typeof SAMPLER_DEFS[number]): HTMLElement => {
@@ -2400,7 +2400,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       track.type = "range"; track.className = "la-slider-native";
       track.min = String(def.min); track.max = String(def.max); track.step = String(def.step);
       track.setAttribute("aria-label", def.label);
-      const reset = el("button", "la-slider-reset", "Reset");
+      const reset = el("button", "la-slider-reset", "초기화");
       reset.setAttribute("aria-label", `Reset ${def.label}`);
       header.append(reset); row.append(header, track);
 
@@ -2473,7 +2473,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       } catch (err) {
         hooksError.textContent = (err as Error).message;
         hooksError.style.display = "";
-        status.textContent = "Fix the hooks JSON to save.";
+        status.textContent = "저장하려면 훅 JSON을 고쳐주세요.";
         status.classList.add("is-error");
         return;
       }
@@ -2526,17 +2526,17 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         settingsSaveListeners.delete(requestId);
         if (lastCommitted !== key) return;
         pendingSave = false; lastCommitted = "";
-        status.textContent = "Save not confirmed. Try again."; status.classList.add("is-error");
-        const retry = el("button", "la-btn la-btn-mini", "Retry"); retry.onclick = () => commit(); status.append(retry);
+        status.textContent = "저장이 확인되지 않았어요. 다시 시도하세요."; status.classList.add("is-error");
+        const retry = el("button", "la-btn la-btn-mini", "다시 시도"); retry.onclick = () => commit(); status.append(retry);
       }, 15000);
       settingsSaveListeners.set(requestId, error => {
         clearTimeout(timer);
         if (lastCommitted !== key) return;
         pendingSave = false;
         formDirty = !!error || submittedRevision !== formRevision;
-        status.textContent = error ? `Couldn’t save: ${error}` : formDirty ? "Unsaved changes" : promptCacheBroken ? "Saved. Applies to the next message." : "Saved";
+        status.textContent = error ? `Couldn’t save: ${error}` : formDirty ? "저장 안 된 변경" : promptCacheBroken ? "저장됨. 다음 메시지부터 적용돼요." : "저장됨";
         status.classList.toggle("is-error", !!error);
-        if (error) { lastCommitted = ""; const retry = el("button", "la-btn la-btn-mini", "Retry"); retry.onclick = () => commit(); status.append(retry); }
+        if (error) { lastCommitted = ""; const retry = el("button", "la-btn la-btn-mini", "다시 시도"); retry.onclick = () => commit(); status.append(retry); }
       });
       sendBackend({ ...payload, requestId });
       status.classList.remove("is-error");
@@ -2577,7 +2577,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
   const MAX_MOUSEY_BYTES = 4 * 1024 * 1024;
 
   const openIconSettingsModal = (): void => {
-    const handle = ctx.ui.showModal({ title: "Visuals & display name", width: 520, maxHeight: 720 });
+    const handle = ctx.ui.showModal({ title: "모양 & 표시 이름", width: 520, maxHeight: 720 });
     const wrap = el("div", "la-icon-settings");
     const note = el("p", "la-modal-note", "Customise the drawer icon, the sitting character image, and the display name. Stored in your browser. Reload the tab to apply.");
     wrap.appendChild(note);
@@ -2585,7 +2585,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
 
     // --- Display name section ---
     const nameHead = el("div", "la-settings-section-head");
-    nameHead.append(el("label", "la-settings-label", "Display name"));
+    nameHead.append(el("label", "la-settings-label", "표시 이름"));
     wrap.appendChild(nameHead);
     wrap.appendChild(el("div", "la-settings-hint", "What this extension calls itself in the drawer tab + sidebar. Default: LumiAgent."));
     const nameInput = document.createElement("input");
@@ -2597,8 +2597,8 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     nameInput.maxLength = 40;
     wrap.appendChild(nameInput);
     const nameActions = el("div", "la-icon-settings-actions");
-    const nameSaveBtn = el("button", "la-btn la-btn-primary", "Save name") as HTMLButtonElement;
-    const nameResetBtn = el("button", "la-btn", "Reset") as HTMLButtonElement;
+    const nameSaveBtn = el("button", "la-btn la-btn-primary", "이름 저장") as HTMLButtonElement;
+    const nameResetBtn = el("button", "la-btn", "초기화") as HTMLButtonElement;
     nameActions.append(nameSaveBtn, nameResetBtn);
     wrap.appendChild(nameActions);
     nameSaveBtn.addEventListener("click", () => {
@@ -2607,21 +2607,21 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         if (v.length > 0) localStorage.setItem(DISPLAY_NAME_STORAGE_KEY, v);
         else localStorage.removeItem(DISPLAY_NAME_STORAGE_KEY);
       } catch { /* localStorage unavailable */ }
-      status.textContent = "Display name saved. Reload to apply.";
+      status.textContent = "표시 이름 저장됨. 적용하려면 새로고침.";
       status.classList.remove("is-error");
     });
     nameResetBtn.addEventListener("click", () => {
       try { localStorage.removeItem(DISPLAY_NAME_STORAGE_KEY); } catch { /* localStorage unavailable */ }
       nameInput.value = "";
-      status.textContent = "Display name reset. Reload to apply.";
+      status.textContent = "표시 이름 초기화됨. 적용하려면 새로고침.";
       status.classList.remove("is-error");
     });
 
     // --- Drawer icon section ---
     const iconHead = el("div", "la-settings-section-head");
-    iconHead.append(el("label", "la-settings-label", "Drawer icon"));
+    iconHead.append(el("label", "la-settings-label", "드로어 아이콘"));
     wrap.appendChild(iconHead);
-    wrap.appendChild(el("div", "la-settings-hint", "Replaces the icon shown in the Lumiverse sidebar."));
+    wrap.appendChild(el("div", "la-settings-hint", "Lumiverse 사이드바에 보이는 아이콘을 교체해요."));
     const iconPreview = el("div", "la-icon-settings-preview");
     const iconFrame = el("div", "la-icon-settings-frame");
     const setIconPreview = (customUrl: string | null): void => {
@@ -2636,12 +2636,12 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       }
     };
     setIconPreview(resolveCustomIconUrl());
-    const iconCaption = el("div", "la-icon-settings-caption", "Current");
+    const iconCaption = el("div", "la-icon-settings-caption", "현재");
     iconPreview.append(iconCaption, iconFrame);
     wrap.appendChild(iconPreview);
     const iconActions = el("div", "la-icon-settings-actions");
-    const iconPickBtn = el("button", "la-btn la-btn-primary", "Choose image...") as HTMLButtonElement;
-    const iconResetBtn = el("button", "la-btn la-btn-danger", "Reset to default") as HTMLButtonElement;
+    const iconPickBtn = el("button", "la-btn la-btn-primary", "이미지 선택...") as HTMLButtonElement;
+    const iconResetBtn = el("button", "la-btn la-btn-danger", "기본값으로 초기화") as HTMLButtonElement;
     iconActions.append(iconPickBtn, iconResetBtn);
     wrap.appendChild(iconActions);
 
@@ -2664,8 +2664,8 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         const dataUrl = readImageAsDataUrl(file.bytes, file.mimeType || "image/png");
         try { localStorage.setItem(ICON_STORAGE_KEY, dataUrl); } catch { /* localStorage unavailable */ }
         setIconPreview(dataUrl);
-        iconCaption.textContent = "Selected (reload to apply)";
-        status.textContent = "Icon saved. Reload to apply.";
+        iconCaption.textContent = "선택됨 (적용하려면 새로고침)";
+        status.textContent = "아이콘 저장됨. 적용하려면 새로고침.";
       } catch (err) {
         status.textContent = `Failed: ${(err as Error).message}`;
         status.classList.add("is-error");
@@ -2674,14 +2674,14 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     iconResetBtn.addEventListener("click", () => {
       try { localStorage.removeItem(ICON_STORAGE_KEY); } catch { /* localStorage unavailable */ }
       setIconPreview(null);
-      iconCaption.textContent = "Default (reload to apply)";
-      status.textContent = "Icon reset. Reload to apply.";
+      iconCaption.textContent = "기본값 (적용하려면 새로고침)";
+      status.textContent = "아이콘 초기화됨. 적용하려면 새로고침.";
       status.classList.remove("is-error");
     });
 
     // --- Mousey image section ---
     const mouseyHead = el("div", "la-settings-section-head");
-    mouseyHead.append(el("label", "la-settings-label", "Sitting character image"));
+    mouseyHead.append(el("label", "la-settings-label", "앉아있는 캐릭터 이미지"));
     wrap.appendChild(mouseyHead);
     wrap.appendChild(el("div", "la-settings-hint", "The image perched on the composer ledge. Transparent PNG works best. For correct positioning the figure should be sitting around 2/3 of the way down the image."));
     const mouseyPreview = el("div", "la-icon-settings-preview");
@@ -2689,12 +2689,12 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     mouseyImgPreview.src = resolveMouseyImageUrl();
     mouseyImgPreview.alt = "current sitting image";
     mouseyImgPreview.className = "la-icon-settings-image la-icon-settings-image-tall";
-    const mouseyCaption = el("div", "la-icon-settings-caption", "Current");
+    const mouseyCaption = el("div", "la-icon-settings-caption", "현재");
     mouseyPreview.append(mouseyCaption, mouseyImgPreview);
     wrap.appendChild(mouseyPreview);
     const mouseyActions = el("div", "la-icon-settings-actions");
-    const mouseyPickBtn = el("button", "la-btn la-btn-primary", "Choose image...") as HTMLButtonElement;
-    const mouseyResetBtn = el("button", "la-btn la-btn-danger", "Reset to default") as HTMLButtonElement;
+    const mouseyPickBtn = el("button", "la-btn la-btn-primary", "이미지 선택...") as HTMLButtonElement;
+    const mouseyResetBtn = el("button", "la-btn la-btn-danger", "기본값으로 초기화") as HTMLButtonElement;
     mouseyActions.append(mouseyPickBtn, mouseyResetBtn);
     wrap.appendChild(mouseyActions);
 
@@ -2717,10 +2717,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         const dataUrl = readImageAsDataUrl(file.bytes, file.mimeType || "image/png");
         try { localStorage.setItem(MOUSEY_STORAGE_KEY, dataUrl); } catch { /* localStorage unavailable */ }
         mouseyImgPreview.src = dataUrl;
-        mouseyCaption.textContent = "Selected (reload to apply)";
+        mouseyCaption.textContent = "선택됨 (적용하려면 새로고침)";
         // Live-update the actual sitting image on the composer for instant gratification.
         mouseyImg.src = dataUrl;
-        status.textContent = "Sitting image saved. Reload to apply across the rest of the drawer.";
+        status.textContent = "앉은 이미지 저장됨. 드로어 전체에 적용하려면 새로고침.";
       } catch (err) {
         status.textContent = `Failed: ${(err as Error).message}`;
         status.classList.add("is-error");
@@ -2729,9 +2729,9 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     mouseyResetBtn.addEventListener("click", () => {
       try { localStorage.removeItem(MOUSEY_STORAGE_KEY); } catch { /* localStorage unavailable */ }
       mouseyImgPreview.src = MOUSEY_SITTING_DATA_URL;
-      mouseyCaption.textContent = "Default (reload to apply)";
+      mouseyCaption.textContent = "기본값 (적용하려면 새로고침)";
       mouseyImg.src = MOUSEY_SITTING_DATA_URL;
-      status.textContent = "Sitting image reset. Reload to apply.";
+      status.textContent = "앉은 이미지 초기화됨. 적용하려면 새로고침.";
       status.classList.remove("is-error");
     });
 
@@ -2755,7 +2755,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       img.alt = "attachment";
       const rm = el("button", "la-attachment-remove") as HTMLButtonElement;
       rm.type = "button";
-      rm.setAttribute("aria-label", "Remove attachment");
+      rm.setAttribute("aria-label", "첨부 제거");
       rm.textContent = "×";
       rm.addEventListener("click", () => {
         state.attachments = state.attachments.filter((a) => a.id !== att.id);
@@ -2779,7 +2779,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       chip.appendChild(progress);
       const rm = el("button", "la-attachment-remove") as HTMLButtonElement;
       rm.type = "button";
-      rm.setAttribute("aria-label", "Remove file");
+      rm.setAttribute("aria-label", "파일 제거");
       rm.textContent = "×";
       rm.addEventListener("click", () => {
         att.uploadController?.abort();
@@ -3009,7 +3009,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
     // Files upload on attach; block send until they finish. The send button is
     // already disabled while uploading, so this is just a safety net.
     if (state.fileAttachments.some((a) => a.status === "uploading")) {
-      composerStatus.textContent = "Wait for attachments to finish uploading.";
+      composerStatus.textContent = "첨부 업로드가 끝나길 기다려 주세요.";
       composerStatus.classList.add("is-error");
       return;
     }
@@ -3092,8 +3092,8 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
       const chip = el("div", "la-queued-chip");
       const label = el("span", "la-queued-text", text.length > 120 ? `${text.slice(0, 117)}...` : text);
       label.title = text;
-      const steerBtn = el("button", "la-queued-btn", "Steer") as HTMLButtonElement;
-      steerBtn.title = "Stop the current run and send this now";
+      const steerBtn = el("button", "la-queued-btn", "끼어들기") as HTMLButtonElement;
+      steerBtn.title = "현재 실행을 멈추고 지금 보내기";
       steerBtn.addEventListener("click", () => requestSteer(i));
       const editBtn = el("button", "la-queued-btn", "Edit") as HTMLButtonElement;
       editBtn.addEventListener("click", () => {
@@ -3104,7 +3104,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         textarea.focus();
       });
       const delBtn = el("button", "la-queued-btn", "×") as HTMLButtonElement;
-      delBtn.setAttribute("aria-label", "Discard queued message");
+      delBtn.setAttribute("aria-label", "대기 중인 메시지 버리기");
       delBtn.addEventListener("click", () => {
         queuedMessages.splice(i, 1);
         renderQueue();
@@ -3601,7 +3601,7 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         // session; surface a toast so they know it landed and can open it
         // via the Sessions menu. Critically we do NOT load the fork or touch
         // the current session's llmHistory/cache here.
-        showToast("Forked into a new session. Open Sessions to switch to it.");
+        showToast("새 세션으로 분기했어요. 세션 목록에서 전환할 수 있어요.");
         sendBackend({ type: "list_sessions" });
         break;
       }
@@ -3738,10 +3738,10 @@ export function mountDrawer(ctx: SpindleFrontendContext): () => void {
         if (!hasFailedAssistant) {
         const errBlock = el("div", "la-error-banner");
         const errHeader = el("div", "la-error-banner-header");
-        const errTitle = el("div", "la-error-banner-title", "Generation failed");
+        const errTitle = el("div", "la-error-banner-title", "생성 실패");
         const errDismiss = el("button", "la-error-banner-dismiss", "✕") as HTMLButtonElement;
-        errDismiss.setAttribute("aria-label", "Dismiss error");
-        errDismiss.title = "Dismiss";
+        errDismiss.setAttribute("aria-label", "오류 닫기");
+        errDismiss.title = "닫기";
         errDismiss.addEventListener("click", () => { errBlock.remove(); });
         errHeader.append(errTitle, errDismiss);
         const errBody = el("pre", "la-error-banner-body", msg.error);

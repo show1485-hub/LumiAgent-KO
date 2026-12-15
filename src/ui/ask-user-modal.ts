@@ -36,7 +36,7 @@ export interface AskUserOptions {
   readonly onActivity?: () => void;
 }
 
-const OTHER_LABEL = "Other";
+const OTHER_LABEL = "기타";
 const OTHER_MAX_ROWS = 14;
 
 function el(tag: string, cls?: string, text?: string): HTMLElement {
@@ -56,7 +56,7 @@ export function showAskUserQuestion(input: AskUserInput, opts: AskUserOptions = 
     const overlay = el("div", "la-modal-overlay la-ask-overlay");
     const modal = el("div", "la-modal la-ask-modal");
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-label", "Your input");
+    modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-label", "입력");
     overlay.appendChild(modal);
 
     const selections = new Map<string, string | Set<string>>();
@@ -66,10 +66,10 @@ export function showAskUserQuestion(input: AskUserInput, opts: AskUserOptions = 
 
     const header = el("div", "la-ask-header");
     const titleRow = el("div", "la-ask-title-row");
-    titleRow.appendChild(el("div", "la-ask-title", input.questions.length > 1 ? `Mousey has ${input.questions.length} questions` : "Mousey has a question"));
-    const minimizeBtn = el("button", "la-btn la-btn-ghost la-ask-minimize", "Minimize") as HTMLButtonElement;
+    titleRow.appendChild(el("div", "la-ask-title", input.questions.length > 1 ? `Mousey has ${input.questions.length} questions` : "마우시가 질문이 있어요"));
+    const minimizeBtn = el("button", "la-btn la-btn-ghost la-ask-minimize", "최소화") as HTMLButtonElement;
     minimizeBtn.type = "button";
-    minimizeBtn.title = "Hide this for now. Your choices and typed text are kept.";
+    minimizeBtn.title = "잠시 숨겨요. 선택과 입력한 내용은 유지돼요.";
     titleRow.appendChild(minimizeBtn);
     header.appendChild(titleRow);
     header.appendChild(el("div", "la-ask-subtitle", "The assistant is waiting for your answer. Minimize to keep working; Cancel sends no answer."));
@@ -89,12 +89,12 @@ export function showAskUserQuestion(input: AskUserInput, opts: AskUserOptions = 
       const optionsWrap = el("div", "la-ask-options" + (q.multiSelect ? " is-multi" : ""));
       const allOptions: AskOption[] = [
         ...q.options,
-        { label: OTHER_LABEL, description: "Type a custom answer.", preview: "" },
+        { label: OTHER_LABEL, description: "직접 답을 입력하세요.", preview: "" },
       ];
 
       const otherInput = el("textarea") as HTMLTextAreaElement;
       otherInput.className = "la-ask-other-input";
-      otherInput.placeholder = "Type a custom answer...";
+      otherInput.placeholder = "직접 답을 입력하세요...";
       otherInput.rows = 2;
       otherInput.style.display = "none";
       otherInput.addEventListener("input", () => {
@@ -162,10 +162,10 @@ export function showAskUserQuestion(input: AskUserInput, opts: AskUserOptions = 
     }
 
     const footer = el("div", "la-ask-footer");
-    const cancelBtn = el("button", "la-btn la-btn-ghost", "Cancel") as HTMLButtonElement;
-    const submitBtn = el("button", "la-btn la-btn-primary", "Submit") as HTMLButtonElement;
+    const cancelBtn = el("button", "la-btn la-btn-ghost", "취소") as HTMLButtonElement;
+    const submitBtn = el("button", "la-btn la-btn-primary", "제출") as HTMLButtonElement;
     cancelBtn.type = "button";
-    cancelBtn.title = "Dismiss without answering. The assistant will pick a default.";
+    cancelBtn.title = "답하지 않고 닫아요. 어시스턴트가 기본값을 고릅니다.";
     submitBtn.type = "button";
     footer.append(cancelBtn, submitBtn);
     const error = el("div", "la-form-error"); error.setAttribute("role", "alert"); modal.append(error);
@@ -175,8 +175,8 @@ export function showAskUserQuestion(input: AskUserInput, opts: AskUserOptions = 
     // every input stay alive underneath.
     const pill = el("button", "la-ask-pill") as HTMLButtonElement;
     pill.type = "button";
-    pill.textContent = input.questions.length > 1 ? "Answer Mousey's questions" : "Answer Mousey's question";
-    pill.title = "Reopen the question";
+    pill.textContent = input.questions.length > 1 ? "마우시의 질문에 답하기" : "마우시의 질문에 답하기";
+    pill.title = "질문 다시 열기";
     pill.style.display = "none";
     let minimized = false;
     const setMinimized = (v: boolean): void => {
@@ -236,7 +236,7 @@ export function showAskUserQuestion(input: AskUserInput, opts: AskUserOptions = 
       for (const q of input.questions) {
         const raw = selections.get(q.question);
         if (raw === undefined || (raw instanceof Set && raw.size === 0)) {
-          error.textContent = "Choose an option for each question.";
+          error.textContent = "각 질문에 대해 선택하세요.";
           modal.querySelector<HTMLInputElement>(`input[name="q-${input.questions.indexOf(q)}"]`)?.focus();
           return;
         }
@@ -251,11 +251,11 @@ export function showAskUserQuestion(input: AskUserInput, opts: AskUserOptions = 
               parts.push(label);
             }
           }
-          if (parts.length === 0) { error.textContent = "Enter your answer."; return; }
+          if (parts.length === 0) { error.textContent = "답을 입력하세요."; return; }
           answer = parts.join(", ");
         } else if (raw === OTHER_LABEL) {
           const txt = (otherText.get(q.question) ?? "").trim();
-          if (!txt) { error.textContent = "Enter your answer."; return; }
+          if (!txt) { error.textContent = "답을 입력하세요."; return; }
           answer = txt;
           notes[q.question] = "custom answer";
         } else {
